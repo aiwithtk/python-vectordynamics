@@ -1,0 +1,126 @@
+---
+title: "Les boucles"
+description: "Répéter des instructions avec for et range, contrôler une boucle avec while, break et continue, et parcourir une liste."
+---
+> Une boucle permet à trois lignes de code de faire le travail de mille.
+
+## La boucle for avec range
+
+Quand tu sais combien de fois répéter un travail, utilise `for` avec la
+fonction `range()`, qui produit une suite de nombres :
+
+```python
+for i in range(3):
+    print(f"Tentative numéro {i}")
+
+# Affiche :
+# Tentative numéro 0
+# Tentative numéro 1
+# Tentative numéro 2
+```
+
+La variable `i` prend successivement chaque valeur produite par `range(3)` :
+0, 1, 2 — mais **pas** 3. `range` s'arrête juste avant sa borne, une convention
+régulière en Python. Trois formes utiles :
+
+```python
+list(range(4))        # [0, 1, 2, 3]      : de 0 inclus à 4 exclu
+list(range(2, 5))     # [2, 3, 4]         : début inclus, fin exclue
+list(range(0, 10, 2)) # [0, 2, 4, 6, 8]   : avec un pas de 2
+```
+
+## Parcourir une liste
+
+La vraie force de `for` est de parcourir directement les éléments d'une
+collection, sans calcul d'index :
+
+```python
+students = ["Awa", "Moussa", "Fatou"]
+
+for student in students:
+    print(f"Élève : {student}")
+
+# Affiche : Élève : Awa / Élève : Moussa / Élève : Fatou
+```
+
+À chaque tour de boucle, `student` contient l'élément suivant de la liste.
+C'est ce que tu feras bientôt avec les lignes d'un fichier ou les résultats
+d'une API.
+
+## La boucle while
+
+`while` répète tant qu'une condition reste vraie — idéal quand on ne connaît
+pas le nombre de tours à l'avance :
+
+```python
+count = 0
+while count < 3:
+    print(f"Tour numéro {count}")
+    count += 1                 # indispensable pour progresser vers la sortie
+
+# Affiche : Tour numéro 0 / 1 / 2
+```
+
+<Warning>
+
+Oublier de modifier la variable testée crée une **boucle infinie** : le
+programme ne se termine jamais. Si ça t'arrive, interromps avec `Ctrl+C`
+puis vérifie que la condition finit par devenir fausse.
+</Warning>
+
+## break et continue
+
+Deux instructions contrôlent le déroulement d'une boucle :
+
+- `break` sort **immédiatement** de la boucle entière ;
+- `continue` saute à **l'itération suivante**.
+
+```python
+scores = [12, 0, 15, 7, 0, 19]
+
+for score in scores:
+    if score == 0:
+        continue          # on ignore les scores nuls
+    if score >= 19:
+        print("Score excellent trouvé, on arrête")
+        break             # inutile de continuer
+    print(f"Score : {score}")
+
+# Affiche : Score : 12 / Score : 15 / Score excellent trouvé, on arrête
+```
+
+<Tip>
+
+Par défaut, préfère un `for` qui parcourt les éléments. N'utilise `while`
+que pour les attentes, les saisies répétées ou les calculs dont la durée
+est inconnue — c'est la boucle la plus propice aux bugs.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+`range` est paresseux : il ne construit pas la liste complète en mémoire
+mais produit les nombres à la demande. `list(range(...))` ne sert qu'à les
+afficher pour comprendre son fonctionnement.
+
+</Accordion>
+
+## À retenir
+
+- `for i in range(n)` répète `n` fois, avec `i` de 0 à n-1.
+- `for element in une_liste` parcourt directement les valeurs, sans index.
+- `while condition` tourne tant que la condition reste vraie : assure la sortie.
+- `break` quitte la boucle ; `continue` passe au tour suivant.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les types de données" href="/types-de-donnees/index.md" icon="circle-arrow-right">
+
+Tu manipules déjà des nombres et des chaînes : explorons chaque type en profondeur.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,9 @@
+{
+  "title": "Dépendances modernes",
+  "pages": [
+    "index",
+    "pourquoi-uv",
+    "utiliser-uv",
+    "setup-complet"
+  ]
+}

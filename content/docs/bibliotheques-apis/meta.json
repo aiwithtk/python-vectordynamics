@@ -1,0 +1,9 @@
+{
+  "title": "Bibliothèques et API",
+  "pages": [
+    "index",
+    "importer-modules",
+    "consommer-une-api",
+    "analyser-donnees"
+  ]
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Python pour l'IA — Vector Dynamics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0d1a"/>
+      <stop offset="1" stop-color="#0f2a1d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#07C983"/>
+      <stop offset="1" stop-color="#16A34A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.2" r="0.6">
+      <stop offset="0" stop-color="#07C983" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#07C983" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g fill="none" stroke="#16A34A" stroke-opacity="0.18">
+    <path d="M0 540 C 200 480, 380 560, 600 500 S 1000 460, 1200 520"/>
+    <path d="M0 580 C 220 520, 400 600, 620 540 S 1020 500, 1200 560"/>
+  </g>
+  <g transform="translate(90,150)" font-family="ui-monospace, Menlo, monospace">
+    <rect x="0" y="0" width="640" height="330" rx="16" fill="#10141f" stroke="#16A34A" stroke-opacity="0.35"/>
+    <circle cx="28" cy="28" r="7" fill="#16A34A"/>
+    <circle cx="52" cy="28" r="7" fill="#15803D"/>
+    <circle cx="76" cy="28" r="7" fill="#0f4d2e"/>
+    <text x="32" y="90" font-size="24" fill="#9ca3af">$ python premier_fichier.py</text>
+    <text x="32" y="140" font-size="24" fill="#e5e7eb">modele = "vector-dynamics"</text>
+    <text x="32" y="180" font-size="24" fill="#e5e7eb">print(f"Bonjour, {modele} !")</text>
+    <text x="32" y="240" font-size="24" fill="#07C983">Bonjour, vector-dynamics !</text>
+    <text x="32" y="290" font-size="24" fill="#6b7280"># Étape 1 : les bases ✅</text>
+  </g>
+  <g font-family="Inter, system-ui, sans-serif">
+    <text x="90" y="80" font-size="34" font-weight="700" fill="#ffffff">Python pour l'IA <tspan fill="url(#accent)">— cours pour débutants</tspan></text>
+    <text x="770" y="560" font-size="26" fill="#9ca3af">De zéro à votre première application d'IA</text>
+    <text x="770" y="596" font-size="22" fill="#07C983">python.vectordynamics.fr</text>
+  </g>
+</svg>

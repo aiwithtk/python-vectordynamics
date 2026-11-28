@@ -1,0 +1,10 @@
+{
+  "title": "Git et GitHub",
+  "pages": [
+    "index",
+    "controle-version",
+    "compte-github",
+    "cloner-creer",
+    "vscode-git"
+  ]
+}

@@ -1,0 +1,118 @@
+---
+title: "L'héritage"
+description: "Réutiliser une classe parente avec class Enfant(Parent) et super() pour éviter la duplication."
+---
+> Écrire la partie commune une seule fois, puis spécialiser : c'est tout l'esprit de l'héritage.
+
+## Le principe
+
+L'**héritage** permet à une classe *enfant* de récupérer automatiquement
+tous les attributs et méthodes d'une classe *parent*. On l'indique entre
+parenthèses après le nom de la classe :
+
+```python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        print(f"{self.name} fait un bruit.")
+
+class Dog(Animal):          # Dog hérite d'Animal
+    pass
+
+rex = Dog("Rex")
+rex.speak()                 # Affiche : Rex fait un bruit.
+```
+
+`Dog` n'a défini **aucune** méthode, mais `rex.speak()` fonctionne :
+la classe enfant hérite de tout ce que le parent sait faire. La relation
+se lit « Dog **est un** Animal ».
+
+## Surcharger une méthode
+
+L'enfant peut **redéfinir** (surcharger) une méthode héritée pour
+l'adapter à son cas :
+
+```python
+class Cat(Animal):
+    def speak(self):                 # remplace la version du parent
+        print(f"{self.name} fait miaou.")
+
+cat = Cat("Mistigri")
+cat.speak()                          # Affiche : Mistigri fait miaou.
+```
+
+Chaque sous-classe garde ce qui convient et change ce qui diffère : pas
+besoin de recopier `__init__` ni les méthodes communes.
+
+## super() : compléter plutôt que remplacer
+
+Souvent, la version de l'enfant veut **faire tout ce que fait le parent**,
+plus quelque chose en plus. `super()` appelle la méthode du parent :
+
+```python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+class AthleteStudent(Student):
+    def __init__(self, name, grade, sport):
+        super().__init__(name, grade)   # initialise name et grade
+        self.sport = sport              # attribut supplémentaire
+
+student = AthleteStudent("Thierno", 14, "basketball")
+print(student.name)                     # Affiche : Thierno
+print(student.sport)                    # Affiche : basketball
+```
+
+Sans l'appel `super().__init__(...)`, les attributs `name` et `grade`
+n'existeraient pas : l'enfant doit d'abord laisser le parent faire son
+travail, puis ajouter le sien.
+
+<Tip>
+
+Utilise l'héritage quand tu peux dire « X **est un** Y » avec un sens
+naturel : un `Cat` est un `Animal`, un `LinearModel` est un `Model`.
+Si tu ne peux former cette phrase, l'héritage est probablement
+inadapté.
+</Tip>
+
+<Warning>
+
+Ne crée pas des chaînes d'héritage profondes (Parent → Enfant →
+Petit-enfant → ...) : chaque couche rend le comportement plus dur à
+prédire. Une ou deux niveaux suffisent dans l'immense majorité des cas.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Une classe peut hériter de plusieurs parents (`class A(B, C)`) :
+c'est l'héritage multiple. Python détermine l'ordre de recherche des
+méthodes avec le *MRO* (Method Resolution Order), consultable via
+`NomClasse.__mro__`. C'est un sujet avancé : garde-le pour plus tard.
+
+</Accordion>
+
+## À retenir
+
+- `class Enfant(Parent):` hérite de tous les attributs et méthodes du parent.
+- L'enfant peut surcharger une méthode pour changer son comportement.
+- `super().methode(...)` appelle la version du parent, à compléter par la suite.
+- Utilise l'héritage seulement quand « X est un Y » a du sens.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Quand utiliser une classe ?" href="/avance/classes/quand-utiliser.md" icon="scale-balanced">
+
+Les classes sont puissantes, mais pas toujours nécessaires : apprends
+à choisir entre classe et fonctions simples.
+
+</Card>
+
+</CardGroup>
+

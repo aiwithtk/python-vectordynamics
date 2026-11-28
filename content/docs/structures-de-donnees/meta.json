@@ -1,0 +1,10 @@
+{
+  "title": "Structures de données",
+  "pages": [
+    "index",
+    "listes",
+    "dictionnaires",
+    "tuples",
+    "ensembles"
+  ]
+}

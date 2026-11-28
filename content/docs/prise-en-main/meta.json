@@ -1,0 +1,19 @@
+{
+  "title": "Prise en main",
+  "pages": [
+    "index",
+    "quest-ce-que-python",
+    "installer-python",
+    "installer-python-windows",
+    "installer-python-macos",
+    "installer-python-linux",
+    "vscode-introduction",
+    "installer-vscode",
+    "creer-projets",
+    "premier-fichier",
+    "ressources",
+    "environnements-virtuels",
+    "packages-pip",
+    "python-interactif"
+  ]
+}

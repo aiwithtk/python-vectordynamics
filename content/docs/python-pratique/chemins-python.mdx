@@ -1,0 +1,109 @@
+---
+title: "Chemins et pathlib"
+description: "Maîtrise le répertoire courant, la différence entre chemins relatifs et absolus, et écris des chemins robustes avec pathlib et Path(__file__).parent."
+---
+> Un chemin codé en dur qui marche sur ta machine, c'est un bug en attente d'un autre ordinateur.
+
+## Répertoire courant et types de chemins
+
+Quand tu lances un script, Python travaille à partir d'un dossier appelé le **répertoire courant**. Tous les chemins que tu écris sans le début d'un disque sont résolus à partir de là. On distingue deux familles :
+
+- Un **chemin relatif** (`data/cours.csv`) part du répertoire courant. Il est court mais dépend de là où tu lances la commande.
+- Un **chemin absolu** (`/home/awa/mon-projet/data/cours.csv`) part de la racine du disque. Il ne dépend pas du répertoire courant… mais il est propre à ta machine.
+
+```python
+import os
+
+print(os.getcwd())  # Affiche : /home/awa/mon-projet (répertoire courant)
+```
+
+Voici le piège classique : si tu lances `python main.py` depuis la racine du projet, le chemin `data/cours.csv` fonctionne. Mais si tu lances le même script depuis un autre dossier — ou si ton éditeur change le répertoire courant — Python ne trouve plus le fichier.
+
+## Les bons réflexes avec pathlib
+
+La bibliothèque standard propose **`pathlib`**, l'approche moderne et multiplateforme des chemins. Son objet central est `Path`, qui s'assemble avec l'opérateur `/` et marche aussi bien sous Windows, macOS que Linux :
+
+```python
+from pathlib import Path
+
+dossier_data = Path("data")
+fichier = dossier_data / "cours.csv"   # Assemblage propre, sans concaténation
+
+print(fichier.exists())                # Affiche : True ou False
+print(fichier.suffix)                  # Affiche : .csv
+print(fichier.name)                    # Affiche : cours.csv
+```
+
+Fini les chaînes collées à la main avec des `"\\\\"` pour Windows : `Path` gère les séparateurs pour toi.
+
+## La solution aux chemins codés en dur
+
+Le problème du chemin relatif pur, c'est qu'il dépend du répertoire courant, pas de l'endroit où se trouve ton fichier. La solution est d'**ancrer les chemins sur l'emplacement du script lui-même** :
+
+```python
+from pathlib import Path
+
+# Dossier qui contient CE fichier
+BASE_DIR = Path(__file__).parent
+
+# Le dossier data/ est garanti voisin du script, où qu'on lance le programme
+CHEMIN_COURS = BASE_DIR / "data" / "cours.csv"
+
+print(CHEMIN_COURS)  # Affiche : /home/awa/mon-projet/data/cours.csv
+```
+
+`Path(__file__)` est le chemin du fichier Python en cours d'exécution ; `.parent` remonte à son dossier. En définissant ces constantes une seule fois (par exemple dans un module `config.py`), tout le projet utilise des chemins fiables.
+
+<Tip>
+
+Définis une constante `BASE_DIR = Path(__file__).parent` dans un module de configuration, et construis tous tes chemins par rapport à elle. C'est le réflexe des projets professionnels.
+</Tip>
+
+## Créer et parcourir des dossiers
+
+`Path` sait aussi préparer le terrain avant d'écrire des fichiers :
+
+```python
+from pathlib import Path
+
+sorties = Path(__file__).parent / "data" / "sorties"
+sorties.mkdir(parents=True, exist_ok=True)  # Crée les dossiers manquants
+
+for fichier_csv in sorties.glob("*.csv"):   # Liste les fichiers qui matchent
+    print(fichier_csv.name)
+```
+
+`mkdir(parents=True, exist_ok=True)` ne se plaint ni si un dossier parent manque, ni s'il existe déjà — contrairement à `mkdir` nu, qui lève une erreur dans les deux cas.
+
+<Warning>
+
+Ne construis jamais un chemin en concaténant des chaînes : `"data/" + nom` casse sur Windows. Et n'utilise `os.chdir()` pour « réparer » un script : tu déplaces le problème ailleurs. Ancrer les chemins avec `Path(__file__)` est plus robuste.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+`Path` remplace la plupart du module `os.path` : `fichier.read_text()`, `fichier.write_text("contenu")` et `fichier.unlink()` (suppression) couvrent les cas simples sans même ouvrir de fichier. On verra `open` proprement dit dans la page suivante.
+
+</Accordion>
+
+## À retenir
+
+- Le répertoire courant est le point de départ de tout chemin relatif ; il dépend de l'endroit où tu lances le script.
+- Chemin absolu : part de la racine, propre à une machine. Chemin relatif : dépend du contexte d'exécution.
+- `pathlib.Path` est la façon moderne d'assembler et manipuler des chemins, multiplateforme.
+- `Path(__file__).parent` ancre tes chemins sur l'emplacement du script : la clé des chemins fiables.
+- Utilise `mkdir(parents=True, exist_ok=True)` avant d'écrire dans un dossier.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Lire et écrire des fichiers" href="/python-pratique/fichiers.md" icon="file-code">
+
+Chemins maîtrisés, place au contenu : ouvre, lis et écris tes premiers fichiers de données.
+
+</Card>
+
+</CardGroup>
+

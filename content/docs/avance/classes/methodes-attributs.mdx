@@ -1,0 +1,132 @@
+---
+title: "Méthodes et attributs"
+description: "Méthodes d'instance, différence entre attribut de classe et attribut d'instance, et affichage avec __str__."
+---
+> Un objet sans méthode est une simple boîte de données : donne-lui du comportement.
+
+## Les méthodes d'instance
+
+Une **méthode d'instance** est une fonction définie dans la classe qui
+opère sur un objet précis. Comme `__init__`, son premier paramètre est
+toujours `self`, et Python le remplit automatiquement :
+
+```python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def is_passing(self):
+        return self.grade >= 10
+
+    def celebrate(self):
+        if self.is_passing():
+            print(f"{self.name} a validé avec {self.grade}/20 !")
+        else:
+            print(f"{self.name} doit retravailler.")
+
+student = Student("Awa", 15)
+student.celebrate()  # Affiche : Awa a validé avec 15/20 !
+```
+
+Remarque : une méthode peut **appeler une autre méthode** du même objet
+via `self` (`self.is_passing()`). C'est comme cela que l'on évite de
+dupliquer une logique.
+
+## Attribut de classe vs attribut d'instance
+
+Il existe deux niveaux d'attributs :
+
+- l'**attribut d'instance** est propre à chaque objet (défini via
+  `self.attribut`, souvent dans `__init__`) ;
+- l'**attribut de classe** est partagé par **toutes** les instances
+  (défini directement dans le corps de la classe).
+
+```python
+class Student:
+    school = "Lycée Vecteur"        # attribut de classe : partagé
+
+    def __init__(self, name):
+        self.name = name            # attribut d'instance : individuel
+
+a = Student("Thierno")
+b = Student("Awa")
+print(a.school)  # Affiche : Lycée Vecteur
+print(b.school)  # Affiche : Lycée Vecteur (même valeur)
+
+Student.school = "IA Academy"    # Changement au niveau de la classe
+print(a.school)                  # Affiche : IA Academy
+```
+
+Règle simple : une donnée qui **varie d'un objet à l'autre** (nom, note)
+est un attribut d'instance ; une constante **commune à tous** (nom de
+l'école, nombre de côtés d'un triangle) est un attribut de classe.
+
+<Warning>
+
+Écrire `self.school = ...` dans une méthode **crée un attribut
+d'instance** qui masque l'attribut de classe pour cet objet seulement.
+Pour modifier l'attribut partagé, écris `NomClasse.attribut = ...`.
+</Warning>
+
+## __str__ : un affichage lisible
+
+Par défaut, `print(un_objet)` affiche quelque chose d'illisible comme
+`<__main__.Student object at 0x7f...>`. La méthode `__str__` définit
+le texte affiché quand on convertit l'objet en chaîne :
+
+```python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+    def __str__(self):
+        return f"Student(name={self.name!r}, grade={self.grade})"
+
+student = Student("Awa", 15)
+print(student)      # Affiche : Student(name='Awa', grade=15)
+print(f"Fiche : {student}")
+```
+
+C'est particulièrement précieux pour déboguer : tes objets s'affichent
+comme des données compréhensibles.
+
+<Tip>
+
+Ajoute un `__str__` à chaque classe dès sa création. Le coût est de
+deux lignes, et le gain en lisibilité lors du débogage est immense.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Il existe aussi `__repr__`, destiné aux développeurs (affiché dans le
+terminal interactif et les listes). Une convention courante : `__repr__`
+détaillé et sans ambiguïté, `__str__` court et orienté utilisateur.
+Si `__repr__` est défini mais pas `__str__`, Python utilise `__repr__`.
+
+</Accordion>
+
+## À retenir
+
+- Une méthode d'instance prend `self` en premier paramètre et peut appeler
+  les autres méthodes via `self`.
+- L'attribut d'instance est propre à chaque objet ; l'attribut de classe
+  est partagé par toutes les instances.
+- Pour modifier un attribut de classe, utilise `NomClasse.attribut`, pas `self`.
+- `__str__` contrôle l'affichage de l'objet avec `print()` et les f-strings.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="L'héritage" href="/avance/classes/heritage.md" icon="chart-line">
+
+Et si deux classes se ressemblent beaucoup ? L'héritage permet
+d'écrire la partie commune une seule fois.
+
+</Card>
+
+</CardGroup>
+

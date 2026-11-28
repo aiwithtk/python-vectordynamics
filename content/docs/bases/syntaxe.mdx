@@ -1,0 +1,122 @@
+---
+title: "La syntaxe de Python"
+description: "Indentation, blocs, casse et erreurs d'indentation classiques : les règles d'écriture que Python impose."
+---
+> En Python, la présentation n'est pas décorative : l'indentation fait partie du langage.
+
+## L'indentation
+
+La plupart des langages entourent les blocs de code avec des accolades `{ }`.
+Python, lui, utilise l'**indentation** : les lignes décalées vers la droite
+appartiennent au bloc de la ligne au-dessus. C'est la règle la plus
+caractéristique du langage.
+
+```python
+age = 20
+
+if age >= 18:
+    print("Tu es majeur.")       # indenté : appartient au if
+    print("Bienvenue !")         # indenté : aussi dans le bloc
+print("Fin du programme")        # non indenté : exécuté dans tous les cas
+```
+
+La convention (issue de la PEP 8, que nous verrons bientôt) est d'utiliser
+**4 espaces** par niveau d'indentation. Après un `:` déclencheur (`if`,
+`for`, `def`...), tout ce qui suit doit être décalé d'un niveau pour faire
+partie du bloc.
+
+<Warning>
+
+Ne mélange jamais espaces et tabulations : les deux sont invisibles à
+l'œil nu mais différents pour Python. Configure ton éditeur (VS Code le
+fait par défaut) pour transformer la touche Tab en 4 espaces.
+</Warning>
+
+## Les blocs et leurs déclencheurs
+
+Un bloc commence toujours par une ligne se terminant par `:` et continue tant
+que l'indentation reste la même. Les constructions qui créent des blocs :
+
+- `if` / `elif` / `else` : exécuter du code selon une condition ;
+- `for` et `while` : répéter des instructions ;
+- `def` : définir une fonction ;
+- `with` : ouvrir proprement une ressource (fichier, connexion).
+
+Un bloc peut lui-même contenir des sous-blocs, indentés d'un niveau
+supplémentaire :
+
+```python
+score = 75
+
+if score > 50:
+    print("Bon score")
+    if score > 70:
+        print("Excellent !")     # deux niveaux d'indentation
+```
+
+## Une instruction par ligne, et la casse
+
+Deux autres règles de base :
+
+- **Une instruction par ligne.** Python n'a pas besoin de point-virgule en fin
+  de ligne ; le retour à la ligne marque la fin de l'instruction.
+- **La casse compte.** `name`, `Name` et `NAME` sont trois noms différents.
+  Par convention, les variables s'écrivent en minuscules (`snake_case`).
+
+```python
+total_price = 12.5
+print(total_price)   # Affiche : 12.5
+print(Total_price)   # NameError : ce nom n'existe pas (majuscule != minuscule)
+```
+
+<Tip>
+
+Quand tu tapes un `:` dans VS Code et que tu appuies sur Entrée, l'éditeur
+indente automatiquement la ligne suivante. Fais-lui confiance : c'est un
+bon signal que tu démarres un bloc.
+</Tip>
+
+## Erreurs d'indentation classiques
+
+```python
+# Erreur 1 : ligne attendue après le deux-points
+if age >= 18:
+print("Majeur")          # IndentationError : expected an indented block
+
+# Erreur 2 : indentation trop grande au même niveau
+for i in range(3):
+    print(i)
+      print("done")      # IndentationError : too many levels of indentation
+```
+
+Si Python affiche `IndentationError`, regarde la ligne indiquée et celle du
+dessus : l'une des deux est mal alignée par rapport à son bloc.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Une instruction très longue peut être coupée sur plusieurs lignes en
+l'entourant de parenthèses ; Python autorise alors les retours à la ligne
+à l'intérieur, sans symbole de continuation.
+
+</Accordion>
+
+## À retenir
+
+- L'indentation (4 espaces) délimite les blocs : elle est obligatoire, pas décorative.
+- Un bloc commence par une ligne terminée par `:` et suit un niveau d'indentation.
+- Une instruction par ligne ; le retour à la ligne remplace le point-virgule.
+- Python distingue majuscules et minuscules dans les noms.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Lire et corriger les erreurs" href="/bases/erreurs.md" icon="circle-arrow-right">
+
+Ta première erreur de syntaxe ne sera pas la dernière : apprends à les lire comme un professionnel.
+
+</Card>
+
+</CardGroup>
+

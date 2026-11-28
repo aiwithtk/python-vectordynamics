@@ -1,0 +1,15 @@
+{
+  "title": "Les bases",
+  "pages": [
+    "index",
+    "quest-ce-que-programmer",
+    "syntaxe",
+    "erreurs",
+    "formatage",
+    "variables",
+    "commentaires",
+    "operateurs",
+    "manipulation-chaines",
+    "boucles"
+  ]
+}

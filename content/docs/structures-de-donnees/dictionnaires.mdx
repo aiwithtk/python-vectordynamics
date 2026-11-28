@@ -1,0 +1,120 @@
+---
+title: "Les dictionnaires"
+description: "Stocke des paires clé/valeur et retrouve chaque information par son nom."
+---
+> Un dictionnaire associe chaque valeur à une clé : tu ne cherches plus par position, tu cherches par nom.
+
+## Créer et lire un dictionnaire
+
+Un dictionnaire s'écrit avec des accolades `{...}` : chaque entrée est une paire `"clé": valeur`. La clé (souvent une chaîne de caractères) sert d'adresse pour retrouver la valeur.
+
+```python
+model = {"name": "knn", "k": 5, "accuracy": 0.92}
+
+print(model["name"])      # Affiche : knn
+print(model["accuracy"])  # Affiche : 0.92
+```
+
+Python retrouve la valeur instantanément grâce à la clé, quelle que soit la taille du dictionnaire. C'est le même réflexe qu'un annuaire : le nom te donne le numéro.
+
+## Ajouter et modifier
+
+Un dictionnaire est *mutable* : il grandit simplement en affectant une nouvelle clé.
+
+```python
+config = {}
+
+config["learning_rate"] = 0.01   # Nouvelle paire clé/valeur
+config["epochs"] = 20
+config["epochs"] = 30            # La clé existante est remplacée
+
+print(config)  # Affiche : {'learning_rate': 0.01, 'epochs': 30}
+```
+
+Affecter une clé existante remplace sa valeur ; affecter une clé absente la crée. C'est le mécanisme central pour accumuler des résultats au fil d'un script.
+
+<Warning>
+
+Lire une clé absente avec `config["batch_size"]` lève une `KeyError` et arrête le programme. Pour tester sans risque, utilise `.get()` ci-dessous.
+</Warning>
+
+## Accès sûr avec .get()
+
+La méthode `.get()` renvoie la valeur si la clé existe, et une valeur par défaut sinon :
+
+```python
+config = {"epochs": 20}
+
+print(config.get("epochs"))         # Affiche : 20
+print(config.get("batch_size"))     # Affiche : None (pas d'erreur)
+print(config.get("batch_size", 32)) # Affiche : 32 (valeur par défaut)
+```
+
+`.get()` est la façon propre de dire : « donne-moi cette information, et si elle n'existe pas, utilise celle-ci ». Idéal pour des configurations incomplètes.
+
+## Parcourir un dictionnaire
+
+Trois parcours possibles : les clés, les valeurs, ou les deux avec `.items()`.
+
+```python
+scores = {"knn": 0.92, "tree": 0.88}
+
+for name, score in scores.items():
+    print(f"Modèle {name} : précision {score}")
+# Affiche :
+# Modèle knn : précision 0.92
+# Modèle tree : précision 0.88
+```
+
+`.items()` fournit chaque paire sous forme de tuple, déballé dans les deux variables `name` et `score`. C'est le parcours que tu utiliseras le plus.
+
+## Cas d'usage : config et réponses d'API
+
+Deux situations où le dictionnaire est irremplaçable : les paramètres d'un entraînement, et les réponses JSON d'une API (qu'on lira à la section bibliothèques).
+
+```python
+# 1. Une configuration d'entraînement, lisible au premier coup d'œil
+config = {
+    "model": "tree",
+    "max_depth": 5,
+    "random_state": 42,
+}
+
+# 2. Une réponse d'API, avec accès sûr aux champs
+response = {"status": "ok", "result": 0.94}
+if response.get("status") == "ok":
+    print(f"Résultat : {response['result']}")  # Affiche : Résultat : 0.94
+```
+
+<Tip>
+
+Garde tes clés en anglais (`name`, `rows`, `status`) : tu suivras ainsi les conventions des bibliothèques et des API que tu rencontreras.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Un dictionnaire peut contenir n'importe quelle valeur : une liste, un autre dictionnaire, etc. Par exemple `{"user": {"name": "amina", "tags": ["ia", "python"]}}`. On y accède en enchaînant : `data["user"]["name"]`.
+
+</Accordion>
+
+## À retenir
+
+- Un dictionnaire associe des clés à des valeurs : `{"k": 5, "accuracy": 0.92}`.
+- `d[clé]` lit ou crée ; une clé absente à la lecture lève une `KeyError`.
+- `.get(clé, défaut)` lit sans risque, avec une valeur par défaut.
+- `for clé, valeur in d.items()` parcourt les paires.
+- Formats typiques : configuration d'entraînement, réponse d'API JSON.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les tuples" href="/structures-de-donnees/tuples.md" icon="lock">
+
+Et si certaines données ne devaient jamais changer ? Découvre le tuple, la collection immuable.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,120 @@
+---
+title: "Manipuler les chaînes"
+description: "Concaténer du texte, formater avec les f-strings, utiliser les méthodes upper, lower, strip, replace et split, et indexer les caractères."
+---
+> Le texte est partout : fichiers, pages web, réponses d'API. Savoir le transformer est une compétence quotidienne.
+
+## La concaténation
+
+Coller deux chaînes l'une à l'autre se fait avec l'opérateur `+` — mais avec
+une contrainte : on ne mélange pas texte et nombres sans conversion.
+
+```python
+first_name = "Thierno"
+greeting = "Bonjour " + first_name + " !"
+print(greeting)               # Affiche : Bonjour Thierno !
+
+age = 25
+# print("Âge : " + age)       # TypeError : on ne colle pas un int à un str
+print("Âge : " + str(age))    # Affiche : Âge : 25
+```
+
+Cette écriture devient vite lourde dès qu'il y a plusieurs valeurs. Heureusement,
+Python propose bien mieux.
+
+## Les f-strings : le formatage moderne
+
+Une **f-string** est une chaîne préfixée par `f`, dans laquelle tu places des
+expressions entre accolades `{ }`. Python évalue chaque expression et insère
+le résultat dans le texte :
+
+```python
+name = "Thierno"
+age = 25
+total_price = 12.5
+
+print(f"Bonjour {name} !")                    # Affiche : Bonjour Thierno !
+print(f"{name} a {age} ans.")                 # Affiche : Thierno a 25 ans.
+print(f"Total : {total_price} €")             # Affiche : Total : 12.5 €
+```
+
+Les accolades acceptent n'importe quelle expression, y compris un calcul ou un
+appel de fonction :
+
+```python
+print(f"L'an prochain, {name} aura {age + 1} ans.")   # Thierno aura 26 ans.
+print(f"En majuscules : {name.upper()}")              # En majuscules : THIERNO
+```
+
+<Tip>
+
+Les f-strings savent aussi formater les nombres :
+`f"{total_price:.2f}"` affiche toujours deux décimales (`12.50`).
+</Tip>
+
+## Les méthodes essentielles
+
+Une chaîne est un objet qui embarque des **méthodes**, c'est-à-dire des
+fonctions attachées à la valeur, appelées avec un point :
+
+```python
+text = "  Bonjour le Monde  "
+
+print(text.strip())                    # Affiche : Bonjour le Monde
+print(text.upper())                    # Affiche :   BONJOUR LE MONDE  
+print(text.lower())                    # Affiche :   bonjour le monde  
+print(text.replace("Monde", "cours"))  # Affiche :   Bonjour le cours  
+print(text.split())                    # Affiche : ['Bonjour', 'le', 'Monde']
+```
+
+- `strip()` retire les espaces (et tabulations) au début et à la fin —
+  indispensable après une saisie utilisateur.
+- `upper()` et `lower()` changent la casse — pratique pour comparer du texte
+  sans se soucier des majuscules.
+- `replace(ancien, nouveau)` substitue un morceau par un autre.
+- `split()` découpe la chaîne en liste de morceaux ; par défaut sur les espaces.
+
+<Warning>
+
+Les chaînes ne se modifient pas sur place : `text.upper()` renvoie une
+nouvelle chaîne sans toucher à `text`. Pour garder le résultat, écris
+`text = text.upper()`.
+</Warning>
+
+## Indexation légère
+
+Chaque caractère d'une chaîne possède une position, numérotée à partir de
+**0**. On y accède avec des crochets :
+
+```python
+word = "Python"
+
+print(word[0])    # Affiche : P
+print(word[5])    # Affiche : n
+print(word[-1])   # Affiche : n (compte depuis la fin)
+print(len(word))  # Affiche : 6 (nombre de caractères)
+```
+
+Nous approfondirons l'indexation avec les listes ; pour l'instant, retiens
+l'accès à un caractère unique et la longueur avec `len()`.
+
+## À retenir
+
+- `+` concatène les chaînes, mais exige que tout soit de type `str`.
+- Les f-strings avec `{expression}` sont le moyen moderne d'insérer des valeurs dans du texte.
+- `upper`, `lower`, `strip`, `replace`, `split` sont les méthodes du quotidien.
+- Les méthodes renvoient une nouvelle chaîne : il faut affecter le résultat.
+- L'indexation `[0]` commence à zéro ; `len()` donne la longueur.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les boucles" href="/bases/boucles.md" icon="circle-arrow-right">
+
+Et si tu pouvais traiter mille chaînes avec trois lignes de code ?
+
+</Card>
+
+</CardGroup>
+

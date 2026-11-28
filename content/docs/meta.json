@@ -1,0 +1,22 @@
+{
+  "title": "Python pour l'IA",
+  "pages": [
+    "index",
+    "introduction",
+    "prise-en-main",
+    "bases",
+    "types-de-donnees",
+    "flux-de-controle",
+    "structures-de-donnees",
+    "fonctions",
+    "bibliotheques-apis",
+    "python-pratique",
+    "avance/gestion-erreurs",
+    "avance/classes",
+    "outils/git",
+    "outils/environnement",
+    "outils/qualite-code",
+    "outils/dependances",
+    "prochaines-etapes"
+  ]
+}

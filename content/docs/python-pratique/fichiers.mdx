@@ -1,0 +1,127 @@
+---
+title: "Lire et écrire des fichiers"
+description: "Ouvre, lis et écris des fichiers texte avec open et with, puis persiste tes données en JSON avec json.load/dump et en CSV avec le module csv."
+---
+> Un programme qui ne sauvegarde rien oublie tout à chaque exécution : les fichiers sont la mémoire longue durée de tes projets.
+
+## Ouvrir un fichier avec with
+
+La fonction `open()` renvoie un objet fichier, avec deux paramètres essentiels : le chemin et le **mode** — `"r"` pour lire (*read*), `"w"` pour écrire en écrasant (*write*), `"a"` pour ajouter à la fin (*append*). On l'utilise toujours avec `with`, qui referme automatiquement le fichier même si une erreur survient :
+
+```python
+from pathlib import Path
+
+chemin = Path(__file__).parent / "notes.txt"
+
+chemin.write_text("Première ligne\nDeuxième ligne\n")  # Écriture simple
+
+with open(chemin, "r", encoding="utf-8") as fichier:
+    for ligne in fichier:
+        print(ligne.strip())  # strip() enlève le saut de ligne
+        # Affiche : Première ligne
+        #           Deuxième ligne
+```
+
+Trois façons de lire, selon le besoin : `fichier.read()` renvoie tout le contenu d'un coup, `fichier.readlines()` une liste de lignes, et la boucle `for ligne in fichier` lit ligne par ligne — la plus efficace pour les gros fichiers.
+
+<Tip>
+
+Passe toujours `encoding="utf-8"` à `open`. Sans lui, Python utilise l'encodage par défaut du système, et ton script peut lire différemment le même fichier selon la machine.
+</Tip>
+
+## Écrire correctement
+
+```python
+with open(chemin, "w", encoding="utf-8") as fichier:
+    fichier.write("Résultat final : 42\n")
+
+with open(chemin, "a", encoding="utf-8") as fichier:  # "a" ajoute sans écraser
+    fichier.write("Ajout ultérieur.\n")
+```
+
+Attention au mode `"w"` : il **efface tout** le contenu existant dès l'ouverture. Si tu veux conserver l'historique, utilise `"a"`.
+
+## JSON : sauvegarder des données structurées
+
+Pour conserver des listes et des dictionnaires, le format JSON est idéal — c'est le même module que pour les APIs :
+
+```python
+import json
+from pathlib import Path
+
+cours = [
+    {"titre": "Variables", "duree_min": 20},
+    {"titre": "Boucles", "duree_min": 35},
+]
+chemin = Path(__file__).parent / "data" / "cours.json"
+
+# Écriture : dump (le fichier est l'objet, les données l'argument)
+with open(chemin, "w", encoding="utf-8") as fichier:
+    json.dump(cours, fichier, indent=2, ensure_ascii=False)
+
+# Lecture : load renvoie directement la structure Python
+with open(chemin, "r", encoding="utf-8") as fichier:
+    chargees = json.load(fichier)
+
+print(chargees[0]["titre"])  # Affiche : Variables
+```
+
+Retiens la paire : `json.dump(donnees, fichier)` pour écrire, `json.load(fichier)` pour lire. (`ensure_ascii=False` garde les accents tels quels au lieu de les encoder.)
+
+<Warning>
+
+Ne confonds pas `dump`/`load` (avec fichier) et `dumps`/`loads` (avec chaîne de caractères, le « s » final signifiant *string*). Utiliser `loads` sur un objet fichier est une erreur fréquente.
+</Warning>
+
+## CSV : le format des tableaux
+
+Le CSV est le format d'échange universel des données tabulaires. Le module `csv` de la bibliothèque standard gère les subtilités (guillemets, virgules dans les valeurs) à ta place :
+
+```python
+import csv
+from pathlib import Path
+
+chemin = Path(__file__).parent / "data" / "cours.csv"
+
+# Écriture d'un tableau
+with open(chemin, "w", encoding="utf-8", newline="") as fichier:
+    ecrivain = csv.writer(fichier)
+    ecrivain.writerow(["titre", "duree_min"])   # Ligne d'en-tête
+    ecrivain.writerow(["Variables", 20])
+    ecrivain.writerow(["Boucles", 35])
+
+# Lecture ligne à ligne, chaque ligne devient une liste de chaînes
+with open(chemin, "r", encoding="utf-8", newline="") as fichier:
+    for ligne in csv.reader(fichier):
+        print(ligne)  # Affiche : ['titre', 'duree_min'] puis les suivantes
+```
+
+Le `newline=""` est important : il évite les lignes vides parasites sous Windows. Pour lire un CSV comme des dictionnaires (plus lisible), utilise `csv.DictReader(fichier)` : chaque ligne devient alors un dict dont les clés sont les en-têtes.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+`Path.read_text()` et `Path.write_text()` suffisent pour de petits fichiers texte sans gestion de mode. Et quand tes données deviennent volumineuses, pandas (`pd.read_csv`, `pd.read_json`) lira et analysera ces mêmes formats en une ligne — teaser de la partie Analyse de données.
+
+</Accordion>
+
+## À retenir
+
+- `open(chemin, mode, encoding="utf-8")` avec `with` : le fichier se referme tout seul.
+- Modes à connaître : `"r"` (lecture), `"w"` (écriture, écrase tout), `"a"` (ajout).
+- `json.dump`/`json.load` perservent listes et dictionnaires dans un fichier.
+- `csv.writer` et `csv.reader` (ou `DictReader`) gèrent les tableaux proprement.
+- Toujours `encoding="utf-8"`, et `newline=""` pour le CSV.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Organiser son code" href="/python-pratique/organiser-code.md" icon="puzzle-piece">
+
+Tes données sont maintenant persistées : apprends à découper ton code en fonctions et modules dignes d'un vrai projet.
+
+</Card>
+
+</CardGroup>
+

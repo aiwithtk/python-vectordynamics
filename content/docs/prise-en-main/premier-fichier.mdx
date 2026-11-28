@@ -1,0 +1,132 @@
+---
+title: "Ton premier fichier Python"
+description: "Créer hello.py, afficher « Bonjour le monde ! », exécuter depuis VS Code et le terminal, et écrire une première f-string."
+---
+> Le moment que tu attends depuis le début : ton premier programme, du code
+> tapé par toi jusqu'au résultat à l'écran.
+
+## Créer le fichier
+
+Ton projet `mon-premier-projet` est ouvert dans VS Code (si non, ouvre-le :
+Fichier → Ouvrir le dossier). Dans l'Explorateur, clique sur le nom de ton
+dossier, puis sur l'icône **Nouveau fichier**. Nomme-le exactement :
+
+```text
+hello.py
+```
+
+L'extension `.py` signale à VS Code et à Python qu'il s'agit d'un fichier
+Python : la coloration et l'autocomplétion s'activent immédiatement.
+
+## Ton premier programme
+
+Tape (à la main, c'est la règle) dans `hello.py` :
+
+```python
+name = "Thierno"
+print(f"Bonjour {name} !")  # Affiche : Bonjour Thierno !
+```
+
+Deux lignes, déjà deux notions :
+
+- **Ligne 1** : on crée une *variable* `name` qui mémorise le texte
+  `"Thierno"`. Les guillemets délimitent une *chaîne de caractères*.
+- **Ligne 2** : la fonction `print(...)` affiche à l'écran. Le `f` devant
+  les guillemets en fait une **f-string** : tout ce qui est entre accolades
+  `{}` est remplacé par la valeur de la variable.
+
+Sauvegarde avec ++ctrl+s++ (l'encoche blanche sur l'onglet disparaît quand
+le fichier est sauvegardé).
+
+## Exécuter depuis VS Code
+
+Trois méthodes possibles, choisis la tienne :
+
+<Tabs>
+<Tab title="Le bouton lecture">
+
+Clique sur l'icône ▷ en haut à droite du fichier. Le terminal intégré
+s'ouvre et affiche le résultat.
+
+</Tab>
+<Tab title="Clic droit">
+
+Clic droit dans l'éditeur → « Exécuter le fichier Python dans le terminal ».
+
+</Tab>
+<Tab title="Raccourci">
+
+++ctrl+shift+p++ (palette de commandes), tape « Run Python », choisis
+« Python : Exécuter le fichier Python dans le terminal ».
+
+</Tab>
+</Tabs>
+
+Tu dois voir, dans le panneau du bas :
+
+```text
+Bonjour Thierno !
+```
+
+## Exécuter depuis le terminal
+
+Maintenant la méthode universelle, celle qui marche sur toute machine.
+Dans le terminal intégré, vérifie que tu es dans le dossier du projet
+(c'est le cas par défaut dans VS Code), puis tape :
+
+```bash
+python3 hello.py
+# Bonjour Thierno !
+```
+
+La commande signifie : « Python, exécute le fichier `hello.py` ». Sous
+Windows, `python hello.py` fonctionne aussi selon ton installation.
+
+<Tip>
+
+Utilise la touche ++arrow-up++ du terminal pour rappeler la dernière
+commande : après chaque modification, ++arrow-up++ puis ++enter++ suffit.
+</Tip>
+
+## Joue avec la f-string
+
+La f-string est l'outil d'affichage que tu utiliseras dans tout le cours.
+Modifie ton fichier pour t'exercer :
+
+```python
+name = "Thierno"
+age = 25
+print(f"Bonjour {name} !")       # Affiche : Bonjour Thierno !
+print(f"Tu as {age} ans.")       # Affiche : Tu as 25 ans.
+print(f"L'an prochain : {age + 1} ans.")  # Affiche : L'an prochain : 26 ans.
+```
+
+Remarque : entre accolades, tu peux même faire un calcul — Python l'évalue
+avant d'afficher.
+
+<Warning>
+
+Oublier le `f` est l'erreur la plus courante : `print("Bonjour {name} !")`
+affiche littéralement `{name}` au lieu de la valeur. Toujours le `f`
+avant le premier guillemet.
+</Warning>
+
+## À retenir
+
+- Un fichier Python se termine par `.py` et s'ouvre dans un dossier projet.
+- `print(...)` affiche ; une variable mémorise une valeur.
+- La f-string `f"... {variable} ..."` insère des valeurs dans du texte.
+- Exécution : bouton ▷ dans VS Code, ou `python3 hello.py` au terminal.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Ressources et fiches" href="/prise-en-main/ressources.md" icon="book-open">
+
+Les commandes essentielles au propre, à garder sous la main.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,113 @@
+---
+title: "Définir des fonctions"
+description: "Écris ta première fonction avec def, un corps indenté et un appel par son nom."
+---
+> Définir une fonction, c'est donner un nom à un bloc de code pour l'appeler quand tu en as besoin — autant de fois que tu veux.
+
+## Définir et appeler
+
+Le mot-clé `def` introduit une fonction : son nom, ses paramètres entre parenthèses, puis deux-points et un **corps indenté**. Définir ne fait rien exécuter : c'est l'appel qui déclenche le code.
+
+```python
+def greet():
+    print("Bonjour !")       # Le corps est indenté de 4 espaces
+    print("Bienvenue dans ce cours.")
+
+greet()   # Appel : exécute les deux lignes du corps
+greet()   # On peut appeler autant de fois qu'on veut
+```
+
+Ligne par ligne :
+- `def greet():` **définit** la fonction nommée `greet`, sans paramètre.
+- Les deux lignes indentées forment le **corps** : elles ne s'exécutent qu'à l'appel.
+- `greet()` **appelle** la fonction : les parenthèses sont obligatoires, même sans argument.
+
+<Warning>
+
+Oublier les parenthèses à l'appel (`greet` au lieu de `greet()`) ne fait rien : Python renvoie alors l'objet fonction sans l'exécuter, et ton programme continue sans message.
+</Warning>
+
+## Les paramètres : rendre la fonction flexible
+
+Une fonction sans paramètre fait toujours la même chose. Les *paramètres* sont des variables que l'appel remplit, ce qui rend la fonction réutilisable avec des données différentes.
+
+```python
+def greet(name):
+    print(f"Bonjour {name} !")
+
+greet("Thierno")   # Affiche : Bonjour Thierno !
+greet("Amina")     # Affiche : Bonjour Amina !
+```
+
+Ici, `name` est un paramètre ; `"Thierno"` et `"Amina"` sont les *arguments* passés à chaque appel. Une même fonction, deux résultats différents : c'est tout l'intérêt.
+
+## Réutiliser au lieu de copier-coller
+
+Compare l'avant/après sur un calcul répété :
+
+```python
+# Avant : du code dupliqué, long à maintenir
+price1 = 100 * 1.2
+price2 = 250 * 1.2
+price3 = 80 * 1.2
+
+# Après : une seule fonction, un seul endroit à corriger
+def with_tax(price):
+    return price * 1.2
+
+print(with_tax(100))   # Affiche : 120.0
+print(with_tax(250))   # Affiche : 300.0
+```
+
+Si le taux de TVA change demain, tu corriges **une ligne** au lieu de trois. Plus ton projet grandit, plus ce bénéfice s'accumule : en IA, chaque étape du pipeline devient une fonction que tu réutilises d'un notebook à l'autre.
+
+## Une fonction appelle une autre fonction
+
+Les fonctions se combinent : une fonction peut appeler d'autres fonctions, ce qui construit des programmes lisibles comme une suite d'étapes.
+
+```python
+def load_data():
+    return [10, 20, 30]
+
+def show_summary(data):
+    print(f"{len(data)} valeurs, total : {sum(data)}")
+
+def run():
+    data = load_data()      # Appelle une première fonction
+    show_summary(data)      # Puis une seconde
+
+run()   # Affiche : 3 valeurs, total : 60
+```
+
+<Tip>
+
+Nomme tes fonctions avec un verbe : `load_data`, `clean_text`, `train_model`. On comprend ce qu'elles font sans lire leur code.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Une fonction peut avoir une *docstring*, une chaîne placée juste sous le `def` qui documente son rôle : `def with_tax(price):\n    """Renvoie le prix TTC à 20 %."""`. Les éditeurs comme VS Code l'affichent en info-bulle.
+
+</Accordion>
+
+## À retenir
+
+- `def nom():` définit une fonction ; le corps est indenté de 4 espaces.
+- Définir ne fait rien : c'est l'appel `nom()` qui exécute le code.
+- Les paramètres rendent la fonction réutilisable avec des données différentes.
+- Une fonction évite le copier-coller : la correction se fait en un seul endroit.
+- Les fonctions se combinent pour construire un pipeline d'étapes lisibles.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les paramètres" href="/fonctions/parametres.md" icon="sliders">
+
+Approfondis les arguments : positionnels, nommés, valeurs par défaut — et l'ordre à respecter.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,99 @@
+---
+title: "Les commentaires"
+description: "Commenter son code avec #, savoir quand commenter (le pourquoi, pas l'évidence) et écrire des docstrings courtes."
+---
+> Un bon commentaire explique pourquoi le code existe ; le code lui-même explique déjà ce qu'il fait.
+
+## Le symbole #
+
+Tout ce qui suit un `#` sur une ligne est ignoré par Python : c'est un
+**commentaire**, destiné uniquement aux humains. Tu peux l'utiliser sur une
+ligne entière ou à la fin d'une ligne de code :
+
+```python
+# Calcul du prix total avec la remise
+total = price * quantity
+total -= discount          # remise fidélité appliquée après le calcul
+```
+
+Les commentaires ne ralentissent pas le programme : ils n'existent plus au
+moment de l'exécution. Ils ne coûtent donc rien techniquement — seulement
+quelques secondes à les écrire.
+
+## Quand commenter — et quand s'abstenir
+
+La règle d'or : **commente le pourquoi, pas le quoi**. Un code bien écrit se
+suffit pour dire ce qu'il fait ; le commentaire sert à expliquer le contexte,
+l'intention ou une décision qui n'apparaît pas dans les lignes elles-mêmes.
+
+```python
+# À ne pas faire : reformuler le code
+total = price * quantity    # multiplier price par quantity
+
+# Bien : expliquer l'intention ou la contrainte
+total = price * quantity    # la remise ne s'applique qu'au montant hors taxes
+```
+
+Commente en priorité :
+
+- **Les choix non évidents** : « on arrondit vers le bas car l'API attend un entier » ;
+- **Les références externes** : une règle métier, un format imposé ;
+- **Les zones signalées** : un contournement temporaire, une simplification assumée.
+
+Abstiens-toi quand le nom de la variable et de la fonction suffisent
+(`students_count` n'a besoin d'aucune explication). Un commentaire obsolète ou
+faux est pire que pas de commentaire : quand tu changes le code, change ses
+commentaires en même temps.
+
+## Les docstrings courtes
+
+Pour documenter une fonction, Python a une convention spécifique : une chaîne
+de caractères placée juste sous le `def`, appelée **docstring**. Les outils
+(éditeurs, documentation automatique) la lisent pour afficher l'aide de la
+fonction.
+
+```python
+def apply_discount(price, rate):
+    """Renvoie le prix après application du taux de remise."""
+    return price * (1 - rate)
+```
+
+Pour une fonction simple, une seule ligne suffit. Tu peux l'afficher avec
+l'aide intégrée :
+
+```python
+help(apply_discount)        # affiche la docstring dans le terminal
+```
+
+<Tip>
+
+Avant d'écrire un commentaire, demande-toi : « un meilleur nom de variable
+ou une structure plus simple rendrait-il ce commentaire inutile ? » Si oui,
+améliore le code plutôt que de commenter.
+</Tip>
+
+<Warning>
+
+N'utilise jamais les commentaires pour garder du vieux code « au cas où » :
+Git conserve tout l'historique. Supprime franchement les lignes mortes.
+</Warning>
+
+## À retenir
+
+- `#` démarre un commentaire, ignoré par Python jusqu'à la fin de la ligne.
+- Commente le pourquoi et les contraintes, jamais l'évidence.
+- Une docstring courte sous un `def` documente une fonction pour les outils.
+- Un commentaire obsolète doit être corrigé ou supprimé au même rythme que le code.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les opérateurs" href="/bases/operateurs.md" icon="circle-arrow-right">
+
+Variables en main ? Place aux calculs, comparaisons et conditions.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,50 @@
+---
+title: "Les types de données"
+description: "Comprendre les types fondamentaux de Python — nombres, chaînes et booléens — et savoir les convertir."
+---
+> Chaque valeur en Python possède un type, et le type détermine ce qu'on peut en faire.
+
+## Ce que tu vas apprendre
+
+Dans la section précédente, tu as utilisé des nombres et des textes sans y
+penser davantage. Ici, nous prenons le temps de comprendre chaque type
+fondamental : comment il se comporte, quand le convertir, et quels pièges il
+réserve. Cette maîtrise est indispensable avant d'aborder les collections et
+les structures de contrôle avancées.
+
+<CardGroup cols={3}>
+
+<Card title="Les nombres" href="/types-de-donnees/nombres.md" icon="scale-balanced">
+
+`int` et `float`, conversions avec `int()` et `float()`, et le piège de `0.1 + 0.2`.
+
+</Card>
+
+<Card title="Les chaînes de caractères" href="/types-de-donnees/chaines.md" icon="book-open">
+
+Le type `str` en détail : guillemets, échappements, longueur et immuabilité.
+
+</Card>
+
+<Card title="Les booléens" href="/types-de-donnees/booleens.md" icon="circle-check">
+
+`True` et `False`, les valeurs considérées comme fausses et les comparaisons.
+
+</Card>
+
+</CardGroup>
+
+
+## Pourquoi les types comptent
+
+Python devine le type d'une valeur pour toi, mais il ne l'oublie jamais :
+chaque opération vérifie que les types sont compatibles. Multiplier deux
+nombres fonctionne ; coller un nombre à une chaîne avec `+` provoque un
+`TypeError`. Connaître ses types, c'est anticiper la moitié des erreurs
+d'exécution.
+
+<Tip>
+
+En cas de doute sur une valeur, une ligne suffit : `print(type(ma_variable))`.
+Fais-en un réflexe pendant tes débogages.
+</Tip>

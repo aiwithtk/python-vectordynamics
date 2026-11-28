@@ -1,0 +1,127 @@
+---
+title: "Les opérateurs"
+description: "Calculer avec les opérateurs arithmétiques, comparer des valeurs et combiner des conditions avec and, or et not."
+---
+> Un opérateur est un symbole qui combine des valeurs pour en produire une nouvelle.
+
+## Les opérateurs arithmétiques
+
+Les opérateurs arithmétiques fonctionnent comme à l'école, avec deux
+particularités : `**` pour la puissance, et trois façons de diviser.
+
+```python
+print(7 + 3)    # Affiche : 10  (addition)
+print(7 - 3)    # Affiche : 4   (soustraction)
+print(7 * 3)    # Affiche : 21  (multiplication)
+print(7 / 3)    # Affiche : 2.3333333333333335  (division « vraie », résultat décimal)
+print(7 // 3)   # Affiche : 2   (division entière : on arrondit vers le bas)
+print(7 % 3)    # Affiche : 1   (modulo : le reste de la division entière)
+print(2 ** 8)   # Affiche : 256 (puissance)
+```
+
+Deux pièges fréquents :
+
+- `/` donne toujours un résultat décimal, même quand la division tombe juste :
+  `10 / 2` vaut `5.0`, pas `5`. Utilise `//` si tu veux un entier.
+- `%` (modulo) est très utile pour tester les multiples : `n % 2 == 0` signifie
+  « n est pair ».
+
+```python
+print(10 / 2)     # Affiche : 5.0
+print(10 // 2)    # Affiche : 5
+print(17 % 5)     # Affiche : 2   (17 = 3 × 5 + 2)
+```
+
+## Les comparaisons
+
+Un opérateur de comparaison ne calcule pas un nombre : il produit un
+**booléen**, `True` ou `False`. C'est la matière première des conditions.
+
+```python
+age = 20
+
+print(age >= 18)      # Affiche : True
+print(age == 20)      # Affiche : True   (égalité : DEUX signes =)
+print(age != 20)      # Affiche : False  (différent de)
+print(age < 18)       # Affiche : False
+```
+
+Attention au piège classique : `=` affecte une valeur, `==` compare deux
+valeurs. Écrire `if age = 20:` est une erreur de syntaxe.
+
+<Tip>
+
+Python permet les comparaisons en chaîne, très lisibles :
+`if 0 <= score <= 100:` teste les deux bornes d'un coup.
+</Tip>
+
+## Les opérateurs logiques
+
+`and`, `or` et `not` combinent des booléens — donc des comparaisons — pour
+exprimer des conditions riches :
+
+```python
+age = 22
+has_license = True
+
+# Les deux conditions doivent être vraies
+print(age >= 18 and has_license)          # Affiche : True
+
+# Au moins une condition suffit
+print(age < 18 or has_license)            # Affiche : True
+
+# Inverse la valeur
+print(not has_license)                    # Affiche : False
+```
+
+Lecture utile pour ton code : `a and b` se prononce « a ET b », `a or b` se
+prononce « a OU b (ou les deux) ».
+
+## La priorité des opérateurs
+
+Comme en mathématiques, certains opérateurs s'appliquent avant les autres :
+puissance, puis `*`, `/`, `//`, `%`, puis `+` et `-`. Les comparaisons viennent
+ensuite, et `not` prime sur `and`, lui-même prioritaire sur `or`.
+
+```python
+print(2 + 3 * 4)          # Affiche : 14  (pas 20)
+print((2 + 3) * 4)        # Affiche : 20  (les parenthèses changent tout)
+print(1 + 2 > 2 and 3 > 2)  # True : calculs, puis comparaison, puis and
+```
+
+<Warning>
+
+Ne compte pas sur ta mémoire des priorités : ajoute des parenthèses dès
+qu'une expression mélange plus de deux opérateurs. Elles ne coûtent rien
+et rendent l'intention immédiatement visible.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Python écrit `and`, `or` et `not` en toutes lettres, contrairement à
+`&&`, `||` et `!` utilisés dans de nombreux autres langages. Un choix
+assumé pour la lisibilité.
+
+</Accordion>
+
+## À retenir
+
+- `/` divise en décimal, `//` en entier, `%` donne le reste, `**` calcule une puissance.
+- Toute comparaison produit un booléen `True` ou `False`.
+- `==` compare, `=` affecte : confondre les deux est une erreur fréquente.
+- `and` exige toutes les conditions, `or` une seule, `not` inverse.
+- Les parenthèses rendent la priorité explicite et le code lisible.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Manipuler les chaînes" href="/bases/manipulation-chaines.md" icon="circle-arrow-right">
+
+Les nombres n'ont plus de secret : place au texte, omniprésent en IA comme ailleurs.
+
+</Card>
+
+</CardGroup>
+

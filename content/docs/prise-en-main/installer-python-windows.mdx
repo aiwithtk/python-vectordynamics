@@ -1,0 +1,94 @@
+---
+title: "Installer Python sur Windows"
+description: "Installer Python sous Windows avec l'installateur de python.org et l'option « Add to PATH », puis vérifier dans PowerShell."
+---
+> Une seule case à cocher au bon moment sépare une installation réussie
+> d'une semaine de galère : on ne la ratera pas.
+
+## Télécharger et lancer l'installateur
+
+1. Va sur **python.org**, section téléchargements, et récupère la dernière
+   version stable de Python 3 (3.12 ou plus) pour Windows — l'installateur
+   « 64-bit » convient à la quasi-totalité des machines récentes.
+2. Lance le fichier `.exe` téléchargé : l'installateur s'ouvre.
+
+Avant de cliquer sur « Install Now », regarde le bas de la première fenêtre :
+c'est là que tout se joue.
+
+## La case « Add to PATH » : obligatoire
+
+Coche bien la case **« Add python.exe to PATH »** en bas de la fenêtre
+d'installation, **avant** de cliquer sur « Install Now ».
+
+Qu'est-ce que ça veut dire ? Le *PATH* est la liste des dossiers où Windows
+cherche les programmes quand tu tapes une commande dans le terminal. Sans
+cette case, le terminal ne trouvera pas Python et répondra « commande
+introuvable » — le piège numéro 1 des débutants sous Windows.
+
+```text
+✅ Add python.exe to PATH   →  python3 --version fonctionne partout
+❌ Case non cochée          →  « python3 n'est pas reconnu » au terminal
+```
+
+Si tu as oublié la case : le plus simple est de relancer l'installateur,
+choisir « Modify », puis cocher l'option. Pas besoin de désinstaller.
+
+<Tip>
+
+Le reste des options de l'installateur peut rester par défaut. « Install
+Now » pour tout le monde, l'exploration des options avancées attendra.
+</Tip>
+
+## Vérifier l'installation
+
+Ferme toutes les fenêtres de terminal ouvertes (elles ne prennent le nouveau
+PATH qu'au démarrage), puis ouvre **PowerShell** (++win+r++, tape
+`powershell`) et tape :
+
+```powershell
+python3 --version
+# ou, selon l'installateur :
+python --version
+```
+
+Tu dois voir quelque chose comme :
+
+```text
+Python 3.12.4
+```
+
+Profite-en pour vérifier que `pip`, le gestionnaire de packages que tu
+utiliseras plus tard, est présent lui aussi :
+
+```powershell
+python3 -m pip --version
+```
+
+Si les deux commandes répondent, ton installation est complète.
+
+<Warning>
+
+Ne laisse jamais PowerShell te proposer d'installer Python depuis le
+Microsoft Store : ces versions sont limitées et perturbent l'apprentissage.
+Ignore ce raccourci, ton installation python.org est la bonne.
+</Warning>
+
+## À retenir
+
+- Télécharge Python depuis python.org, version 64-bit.
+- Coche « Add python.exe to PATH » **avant** « Install Now ».
+- Vérifie avec `python3 --version` dans un PowerShell fraîchement ouvert.
+- Oublié la case ? « Modify » dans l'installateur corrige le tir.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Installer Python sur macOS" href="/prise-en-main/installer-python-macos.md" icon="apple">
+
+Sur Mac, deux chemins possibles : l'installateur officiel ou Homebrew.
+
+</Card>
+
+</CardGroup>
+

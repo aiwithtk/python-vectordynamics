@@ -1,0 +1,105 @@
+---
+title: "Les fichiers .env"
+description: "Stocke tes variables d'environnement dans un fichier .env grâce à python-dotenv, sans jamais le publier."
+---
+> Un fichier `.env` par projet, une ligne `pip install python-dotenv`, et tes secrets restent simples et locaux.
+
+Faire un `export` à chaque session devient vite pénible, et les variables permanentes sont globales à toute la machine : le projet A et le projet B se disputent la même clé d'API. La solution des développeurs Python est le fichier `.env` : un petit fichier de texte à la racine du projet, une variable par ligne, chargé automatiquement par la bibliothèque `python-dotenv`.
+
+## Installer et charger
+
+Ouvre un terminal dans ton environnement virtuel et installe le package :
+
+```bash
+pip install python-dotenv
+```
+
+Crée ensuite un fichier nommé exactement `.env` à la racine de ton projet :
+
+```text
+MA_CLE_API=abc123votre-cle
+DEBUG=true
+LANGUE=fr
+```
+
+Trois règles de format : pas d'espace autour du signe `=`, pas de guillemets obligatoires (mais ils sont tolérés), et pas d'espaces avant le nom. Les commentaires se marquent avec `#` en début de ligne.
+
+Dans ton script, charge ce fichier **avant** de lire les variables :
+
+```python
+import os
+from dotenv import load_dotenv
+
+load_dotenv()  # Charge le fichier .env dans os.environ
+
+cle_api = os.environ["MA_CLE_API"]
+print(f"Clé chargée : {cle_api[:4]}***")  # Affiche : Clé chargée : abc1***
+```
+
+`load_dotenv()` cherche le fichier `.env` à partir du dossier courant et de ses parents, puis copie chaque ligne dans `os.environ`. Après cet appel, ton code se lit exactement comme au chapitre précédent : `os.environ` et `os.environ.get` fonctionnent normalement. Une variable déjà définie dans le système garde la priorité, ce qui te permet de surcharger localement sans toucher au fichier.
+
+<Tip>
+
+Appelle `load_dotenv()` tout en haut de ton point d'entrée (par exemple dans `main.py`), avant tout autre module qui lirait les variables. C'est la première ligne exécutée, et le reste du programme peut se fier à `os.environ`.
+</Tip>
+
+## Protéger le fichier avec .gitignore
+
+Un fichier `.env` doit rester local : il contient précisément ce que tu ne veux pas publier. Si tu utilises Git, ajoute une ligne à ton fichier `.gitignore` à la racine du dépôt :
+
+```text
+.env
+```
+
+Git ignorera alors ce fichier : il n'apparaît ni dans `git status`, ni dans `git add .`, ni dans tes commits. Vérifie toujours avant de pousser : si `.env` apparaît dans `git status` malgré tout, la ligne est mal orthographiée ou le fichier a déjà été suivi (dans ce cas, `git rm --cached .env` le retire du suivi sans l'effacer du disque).
+
+<Warning>
+
+Un fichier déjà commité dans l'historique Git y reste, même s'il est supprimé ensuite. Si tu as déjà poussé une clé d'API par accident, révoque-la et demande-en une nouvelle : c'est la seule vraie correction. Le `.gitignore` prévient, il ne répare pas.
+</Warning>
+
+## Le modèle .env.example
+
+Voici la convention universelle : chaque projet publie un fichier `.env.example` qui montre **quelles** variables sont attendues, avec des valeurs factices ou vides. Ce modèle, lui, se versionne dans Git sans danger.
+
+```text
+# Copie ce fichier en .env et remplis les valeurs réelles.
+# Clé d'API du service météo (obligatoire)
+MA_CLE_API=
+
+# Mode de l'application : dev ou prod (facultatif)
+MODE=dev
+```
+
+Tu documentes ainsi les variables attendues pour un collègue, un futur toi, ou un agent qui reprendra ton projet. La règle complète :
+
+- `.env` → valeurs réelles, ignoré par Git, jamais publié.
+- `.env.example` → modèle vide, versionné, publié avec le projet.
+- `.gitignore` → contient la ligne `.env`.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+La bibliothèque expose aussi une validation pratique : en écrivant des classes de configuration avec `pydantic-settings`, tu peux transformer le `.env` en objet typé dont les champs manquants lèvent une erreur au démarrage. Garde ça pour plus tard : `load_dotenv()` suffit largement pour débuter.
+
+</Accordion>
+
+## À retenir
+
+- `python-dotenv` charge un fichier `.env` dans `os.environ` avec un simple `load_dotenv()`.
+- Ajoute `.env` à ton `.gitignore` avant le premier commit, pas après.
+- Publie un `.env.example` comme modèle pour documenter les variables attendues.
+- Une clé exposée doit être révoquée, pas seulement supprimée du code.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="La qualité de code" href="/outils/qualite-code/index.md" icon="circle-arrow-right">
+
+Tes secrets sont en sécurité : place au linter Ruff, qui nettoie et uniformise ton code avant chaque commit.
+
+</Card>
+
+</CardGroup>
+

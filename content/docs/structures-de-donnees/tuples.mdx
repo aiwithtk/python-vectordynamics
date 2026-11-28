@@ -1,0 +1,107 @@
+---
+title: "Les tuples"
+description: "Regroupe des valeurs fixes et non modifiables, et déballe-les en une ligne."
+---
+> Un tuple est une liste scellée : même ordre, mêmes valeurs, mais impossible de les modifier après création.
+
+## Créer un tuple
+
+Un tuple s'écrit avec des parenthèses `(...)`. Il ressemble à une liste, mais il est **immuable** : une fois créé, on ne peut ni ajouter, ni retirer, ni remplacer d'élément.
+
+```python
+position = (48.8566, 2.3522)   # Latitude, longitude
+
+print(position[0])   # Affiche : 48.8566
+print(len(position)) # Affiche : 2
+```
+
+L'indexation fonctionne comme pour les listes. La différence apparaît dès qu'on essaie de modifier : `position[0] = 10` lève une `TypeError`. C'est une protection volontaire : tes données ne peuvent pas être corrompues par accident.
+
+<Info>
+**Quand choisir un tuple ?**
+
+
+Utilise un tuple pour des valeurs qui vont toujours ensemble et dont le nombre est fixé : des coordonnées (x, y), une date (année, mois, jour), une précision et un rappel calculés ensemble.
+</Info>
+
+## Déballage (unpacking)
+
+La force du tuple : affecter ses éléments à plusieurs variables en une seule ligne, dans l'ordre.
+
+```python
+point = (3, 7)
+
+x, y = point
+print(x)  # Affiche : 3
+print(y)  # Affiche : 7
+```
+
+Python « déballe » le tuple : `x` reçoit le premier élément, `y` le second. Le nombre de variables doit correspondre au nombre d'éléments, sinon Python lève une erreur — ce qui protège des oublis.
+
+<Tip>
+
+L'unpacking marche aussi avec une liste : `first, second = [10, 20]`. Tu peux même échanger deux variables sans variable temporaire : `a, b = b, a`.
+</Tip>
+
+## Retour multiple de fonction
+
+C'est le grand classique : une fonction renvoie plusieurs résultats en les emballant dans un tuple, que l'appelant déballe immédiatement.
+
+```python
+def evaluate(model_name):
+    # ... calculs fictifs de précision et de rappel ...
+    precision = 0.91
+    recall = 0.87
+    return precision, recall   # Renvoie en réalité le tuple (0.91, 0.87)
+
+p, r = evaluate("tree")
+print(f"Précision : {p}, rappel : {r}")
+# Affiche : Précision : 0.91, rappel : 0.87
+```
+
+`return precision, recall` construit un tuple à la volée. L'appelant choisit les noms qu'il veut : le résultat reste lisible et évite de renvoyer des valeurs dans un ordre oublié.
+
+## Une liste de tuples : des lignes de données
+
+Combinés avec des listes, les tuples deviennent des lignes de données compactes et sûres :
+
+```python
+results = [
+    ("knn", 0.92),
+    ("tree", 0.88),
+]
+
+for name, score in results:        # Déballage directement dans la boucle
+    print(f"{name} : {score}")
+# Affiche :
+# knn : 0.92
+# tree : 0.88
+```
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Quand tu ne veux déballer qu'une partie d'un tuple, utilise l'étoile : `first, *rest = (1, 2, 3, 4)` met `1` dans `first` et `[2, 3, 4]` dans `rest`. Pratique pour séparer la première valeur du reste.
+
+</Accordion>
+
+## À retenir
+
+- Un tuple `(a, b)` est ordonné mais immuable : aucune modification possible après création.
+- L'unpacking `x, y = point` affecte chaque élément à une variable en une ligne.
+- `return a, b` renvoie plusieurs valeurs : la fonction construit un tuple.
+- Une liste de tuples représente naturellement des lignes de données.
+- Choisis un tuple quand le nombre et le sens des valeurs sont fixés.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les ensembles" href="/structures-de-donnees/ensembles.md" icon="circle-check">
+
+Dernière structure de la section : l'ensemble, la collection qui élimine les doublons pour toi.
+
+</Card>
+
+</CardGroup>
+

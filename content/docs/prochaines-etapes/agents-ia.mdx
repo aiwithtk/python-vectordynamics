@@ -1,0 +1,107 @@
+---
+title: "Et maintenant ? Construire un mini-agent IA"
+description: "Un teaser de ce que tu peux construire avec ce cours : un mini-agent, puis pandas, FastAPI et le RAG."
+---
+# Construire un mini-agent IA
+
+> Tu connais Python, les API, les environnements et uv. Il ne manque qu'une idée pour assembler tout ça : construire ton premier agent.
+
+Le titre du cours est « Python pour l'IA », et jusqu'ici l'IA était surtout une source d'exemples : clés d'API, requêtes HTTP, gestion des secrets. Ce dernier chapitre te montre que tu as déjà **tout le socle technique** pour construire un vrai programme d'IA — et te donne un aperçu des prochains sujets qui l'élargiront.
+
+## Ton socle technique est complet
+
+Reprends la liste de ce que tu maîtrises : variables, fonctions, dictionnaires, boucles, gestion d'erreurs, classes, appels HTTP avec `requests`, secrets dans `.env`, projet géré avec uv. Ce sont exactement les briques d'une application d'IA moderne. Il n'y a rien de magique au-dessus : des fonctions qui s'appellent, des données qui circulent, et des erreurs bien gérées.
+
+## L'idée : un mini-agent en conversation
+
+Un agent IA, dans sa version la plus simple, c'est une **boucle de conversation** : l'utilisateur écrit, le texte part à l'API d'un modèle de langage, la réponse s'affiche, et le contexte (l'historique des échanges) est renvoyé à chaque tour pour que le modèle « se souvienne ». Voici le squelette, que tu peux lire avec tout ce que tu as appris :
+
+```python
+import os
+import sys
+
+from dotenv import load_dotenv
+import requests
+
+load_dotenv()
+
+historique = []  # Le contexte : une liste de messages
+
+
+def boucle_conversation():
+    """Boucle principale : l'utilisateur écrit, l'agent répond."""
+    cle = os.environ.get("API_KEY")
+    if not cle:
+        sys.exit("Erreur : définis API_KEY dans ton fichier .env.")
+
+    print("Agent prêt. Tape 'quit' pour sortir.")
+    while True:
+        message = input("Toi : ")
+        if message.strip().lower() == "quit":
+            print("Au revoir !")
+            break
+
+        historique.append({"role": "utilisateur", "contenu": message})
+        reponse = envoyer_a_modele(historique, cle)
+        historique.append({"role": "agent", "contenu": reponse})
+        print(f"Agent : {reponse}")
+
+
+def envoyer_a_modele(messages, cle):
+    """Appelle l'API du modèle avec l'historique complet."""
+    print("... appel du modèle (à implémenter avec ton fournisseur) ...")
+    return "(réponse du modèle)"
+
+
+if __name__ == "__main__":
+    boucle_conversation()
+```
+
+Remarque ce que tu reconnais : chargement du `.env`, vérification de la clé, liste de dictionnaires pour l'historique, boucle `while True` avec une condition de sortie, fonctions séparées, code sous `if __name__ == "__main__"`. Il ne reste qu'à remplir `envoyer_a_modele` avec l'appel HTTP réel du fournisseur de ton choix — la structure ne changera pas.
+
+<Tip>
+
+Projets d'exercice pour tester ton squelette : un agent qui résume un texte collé par l'utilisateur, un correcteur orthographique, un traducteur ligne à ligne. Tous tiennent dans un seul `main.py` avec `uv add requests`.
+</Tip>
+
+## Les prochains sujets du parcours
+
+Trois extensions naturelles transformeront ce mini-agent en application sérieuse :
+
+- **pandas** : la bibliothèque standard pour lire, nettoyer et analyser des données tabulaires (CSV, Excel). C'est le passage des listes et dictionnaires faits main aux vraies données du monde réel — souvent la première brique d'un projet d'IA.
+- **FastAPI** : transformer ton agent en service web, avec une URL que d'autres programmes (ou un front-end) peuvent appeler. Tu y réutiliseras tout : fonctions, classes, validation d'erreurs, variables d'environnement.
+- **RAG** (*Retrieval-Augmented Generation*) : donner à ton agent accès à tes propres documents, pour qu'il réponde en s'appuyant sur eux plutôt que sur sa seule mémoire. C'est l'une des architectures les plus utilisées aujourd'hui.
+
+Chacun de ces sujets mérite son propre chapitre : les fondations de ce cours sont pensées pour t'y préparer directement.
+
+<Warning>
+
+Un agent qui appelle une API de modèle consomme du crédit à chaque requête, et un modèle peut se tromper avec assurance. Garde une clé de test avec une limite de dépense, et ne transmets jamais de données sensibles à un service tiers sans vérifier ses conditions.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Les agents plus avancés ajoutent des *outils* : le modèle décide d'appeler une fonction de ton programme (chercher sur le web, lire un fichier, exécuter un calcul) avant de répondre. C'est exactement le mécanisme des assistants modernes — et le point de départ des chapitres à venir.
+
+</Accordion>
+
+## À retenir
+
+- Tu as déjà toutes les briques techniques d'une application d'IA : API, secrets, structures de données, uv.
+- Un mini-agent est une boucle de conversation avec un historique de dictionnaires.
+- Les prochains sujets : pandas (données), FastAPI (services web), RAG (documents).
+- Garde une clé de test limitée et ne transmets pas de données sensibles.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Retour au début du parcours" href="/introduction/index.md" icon="circle-arrow-right">
+
+Une boucle comme dans un agent : retourne à l'introduction pour revoir le parcours avec un œil nouveau — ou pour réviser un chapitre précis.
+
+</Card>
+
+</CardGroup>
+

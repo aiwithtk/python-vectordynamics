@@ -1,0 +1,124 @@
+---
+title: "Les nombres"
+description: "Comprendre int et float, convertir avec int() et float(), et gérer la précision des décimaux avec round()."
+---
+> Derrière chaque modèle d'IA, il y a d'abord des nombres : autant comprendre comment Python les gère.
+
+## Les deux types de nombres
+
+Python distingue deux familles de nombres :
+
+- **`int`** : les entiers, sans virgule (`42`, `-7`, `0`). Ils peuvent être
+  arbitrairement grands, sans limite de taille.
+- **`float`** : les nombres décimaux (`3.14`, `-0.5`, `2.0`). La virgule
+  s'écrit avec un point, comme dans la plupart des langages.
+
+```python
+count = 42           # int
+price = 12.99        # float
+big_number = 10 ** 100   # int : aucun débordement
+
+print(type(count))   # Affiche : <class 'int'>
+print(type(price))   # Affiche : <class 'float'>
+```
+
+Le type d'une division décide déjà d'une grande partie de ton arithmétique :
+`/` produit toujours un `float`, même entre deux entiers, tandis que `//` et
+`%` conservent le type de leurs opérandes.
+
+## Convertir avec int() et float()
+
+Les fonctions `int()` et `float()` transforment une valeur en nombre. Elles
+acceptent notamment des chaînes et des nombres entre eux :
+
+```python
+print(int("25"))      # Affiche : 25
+print(float("3.14"))  # Affiche : 3.14
+print(int(3.99))      # Affiche : 3   (tranche, n'arrondit pas !)
+print(float(7))       # Affiche : 7.0
+```
+
+Le point clé de `int(3.99)` : Python **tronque** la partie décimale vers zéro,
+il n'arrondit pas. Pour arrondir, utilise `round()`.
+
+C'est exactement ce dont tu as besoin pour les saisies utilisateur ou les
+valeurs lues dans un fichier : elles arrivent en texte, et il faut les
+convertir avant de calculer.
+
+```python
+raw = "7"
+total = int(raw) * 2      # sinon : TypeError, "7" * 2 vaudrait "77"
+print(total)              # Affiche : 14
+```
+
+<Warning>
+
+`int("3.14")` échoue avec un `ValueError` : `int()` n'accepte qu'une
+chaîne représentant un entier. Passe par `float("3.14")` puis `int(...)`
+si besoin.
+</Warning>
+
+## La précision des flottants
+
+Voici un résultat qui surprend tout débutant :
+
+```python
+print(0.1 + 0.2)             # Affiche : 0.30000000000000004
+print(0.1 + 0.2 == 0.3)      # Affiche : False
+```
+
+Ce n'est pas un bug de Python : les `float` sont stockés en binaire, et certaines
+valeurs décimales simples (comme 0.1) n'ont pas de représentation binaire
+exacte — un peu comme 1/3 en décimal (0.3333...). L'erreur est minuscule, mais
+elle suffit à faire échouer une comparaison d'égalité.
+
+La solution quotidienne est la fonction `round()`, qui arrondit à un nombre
+de décimales choisi :
+
+```python
+result = 0.1 + 0.2
+print(round(result, 2))          # Affiche : 0.3
+print(round(result, 2) == 0.3)   # Affiche : True
+
+print(round(2.567, 1))           # Affiche : 2.6
+print(round(1234.5678, -2))      # Affiche : 1200.0 (arrondi à la centaine)
+```
+
+Pour comparer deux flottants en toute sécurité, compare leurs arrondis, ou
+vérifie que leur différence est négligeable.
+
+<Tip>
+
+Pour l'argent ou tout calcul exigeant une précision exacte, évite les
+`float` : Python offre le type `Decimal` du module `decimal`, conçu pour
+ces cas. Nous y reviendrons dans la section avancée.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Tu peux afficher la représentation exacte d'un flottant avec
+`print(f"{0.1:.20f}")` : tu verras que « 0.1 » est en réalité
+0.10000000000000000555..., stocké sur un nombre fini de bits.
+
+</Accordion>
+
+## À retenir
+
+- `int` pour les entiers (taille illimitée), `float` pour les décimaux.
+- `/` donne toujours un `float` ; `int()` tronque, `round()` arrondit.
+- Convertis les valeurs textuelles avant de calculer avec elles.
+- `0.1 + 0.2` ne vaut pas exactement `0.3` : arrondis avant de comparer.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les chaînes de caractères" href="/types-de-donnees/chaines.md" icon="circle-arrow-right">
+
+Les conversions que tu viens d'apprendre relient les nombres au type le plus omniprésent : le texte.
+
+</Card>
+
+</CardGroup>
+

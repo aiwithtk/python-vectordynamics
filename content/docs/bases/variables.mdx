@@ -1,0 +1,121 @@
+---
+title: "Les variables"
+description: "Créer et réaffecter des variables, respecter le nommage snake_case et construire des exemples progressifs."
+---
+> Une variable est une étiquette que tu poses sur une valeur pour la retrouver plus tard.
+
+## Créer une variable
+
+Créer une variable se fait en une seule ligne : un nom, le signe `=`, une
+valeur. Pas de déclaration de type à écrire : Python déduit le type tout seul
+à partir de la valeur. On dit que le langage est **dynamiquement typé**.
+
+```python
+name = "Thierno"       # une chaîne de caractères
+age = 25               # un nombre entier
+height = 1.78          # un nombre décimal
+```
+
+Tu peux ensuite utiliser le nom partout où tu aurais utilisé la valeur :
+
+```python
+print(age)             # Affiche : 25
+print(age + 1)         # Affiche : 26
+```
+
+## Réaffecter une variable
+
+Le signe `=` n'est pas une équation mathématique : c'est une **affectation**.
+Tu peux remplacer la valeur d'une variable autant de fois que tu veux ; la
+nouvelle valeur remplace l'ancienne, sans garder de mémoire de celle-ci.
+
+```python
+score = 0
+score = 10             # score vaut maintenant 10
+score = score + 5      # on relit l'ancienne valeur pour calculer la nouvelle
+print(score)           # Affiche : 15
+```
+
+La dernière ligne se lit de droite à gauche : Python évalue d'abord
+`score + 5` (donc `15`), puis range le résultat dans `score`. Ce motif est si
+fréquent qu'il a un raccourci :
+
+```python
+score += 5             # équivalent à score = score + 5
+score -= 2             # équivalent à score = score - 2
+print(score)           # Affiche : 18
+```
+
+## Choisir un nom : snake_case
+
+Une bonne variable se lit comme une phrase : elle décrit le contenu, pas le
+type. Les conventions Python (vues dans la page sur le formatage) :
+
+```python
+# Bien : descriptif, snake_case, en minuscules
+total_price = 42.5
+students_count = 32
+is_active = True
+
+# À éviter : trop courts ou sans signification
+tp = 42.5
+x = 32
+data = True
+```
+
+Quelques règles dures, imposées par le langage : le nom commence par une lettre
+ou un tiret du bas, ne contient pas d'espace ni de tiret, et distingue
+majuscules et minuscules. `total_price` fonctionne, `total-price` ou
+`Total Price` provoquent une erreur.
+
+<Tip>
+
+Pour les booléens, préfixe le nom par `is_` ou `has_` (`is_valid`,
+`has_permission`) : la lecture du code devient une question qui se répond.
+</Tip>
+
+## Exemple progressif
+
+Assemblons tout cela dans un petit calcul de panier :
+
+```python
+unit_price = 3.50          # prix d'un café
+quantity = 4
+
+total = unit_price * quantity   # total provisoire : 14.0
+discount = 2.0                  # remise fidélité
+
+total -= discount               # réaffectation : 12.0
+print(f"À payer : {total} €")   # Affiche : À payer : 12.0 €
+```
+
+Chaque ligne crée, lit ou réaffecte une variable. Observe qu'on n'a jamais eu
+à préciser « c'est un nombre » : Python a tout déduit.
+
+<Warning>
+
+Utiliser une variable avant de l'avoir créée déclenche un `NameError`.
+Et si tu réaffectes un nom déjà utilisé (par exemple `print = 5`), tu
+masques la fonction d'origine : évite de nommer tes variables avec des
+mots réservés de Python.
+</Warning>
+
+## À retenir
+
+- `nom = valeur` crée la variable ; le type est déduit automatiquement.
+- `=` est une affectation, pas une égalité : on peut réaffecter librement.
+- `x += 1` est le raccourci de `x = x + 1`.
+- Les noms suivent la convention `snake_case` et doivent être descriptifs.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les commentaires" href="/bases/commentaires.md" icon="circle-arrow-right">
+
+Bien nommer ses variables aide déjà ; les commentaires expliquent le reste.
+
+</Card>
+
+</CardGroup>
+

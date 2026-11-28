@@ -1,0 +1,120 @@
+---
+title: "Quand utiliser une classe ?"
+description: "Reconnaître les situations où une classe aide vraiment et celles où un dictionnaire et des fonctions suffisent."
+---
+> La meilleure classe est parfois... aucune classe : choisis l'outil le plus simple.
+
+## Quand une classe aide vraiment
+
+Une classe est justifiée quand tu manipules des données et des
+comportements qui **vont toujours ensemble** et que tu répètes à plusieurs
+endroits. Signaux d'alarme typiques :
+
+- tu passes les **mêmes variables** en paramètres à plusieurs fonctions ;
+- des fonctions modifient un état commun (une file d'attente, un compteur,
+  une connexion) ;
+- tu veux **plusieurs variantes** d'un même comportement (parfait pour
+  l'héritage) ;
+- tu définis un type de données qui reviendra dans tout le projet
+  (un `Dataset`, un `Model`, un `Student`).
+
+```python
+class ShoppingCart:
+    def __init__(self):
+        self.items = []               # état interne
+
+    def add(self, name, price):
+        self.items.append({"name": name, "price": price})
+
+    def total(self):
+        return sum(item["price"] for item in self.items)
+
+cart = ShoppingCart()
+cart.add("clavier", 45)
+cart.add("câble", 8)
+print(cart.total())                   # Affiche : 53
+```
+
+Ici, `items` est un état partagé par toutes les méthodes : le regrouper
+dans une classe évite de le passer partout en paramètre.
+
+## Quand dict + fonctions suffisent
+
+À l'inverse, beaucoup de besoins sont plus simples qu'il n'y paraît.
+Si tes données ne **portent aucun comportement** et ne changent pas
+d'état, un dictionnaire et une ou deux fonctions font le travail :
+
+```python
+student = {"name": "Awa", "grade": 15}
+
+def is_passing(student):
+    return student["grade"] >= 10
+
+print(is_passing(student))            # Affiche : True
+```
+
+Autres cas où tu peux rester simple :
+
+- un **script unique** qui tourne une fois : des fonctions bien nommées
+  suffisent largement ;
+- une structure de données figée (une configuration, un résultat de
+  calcul) : un dict ou un tuple est plus direct ;
+- une fonction pure qui transforme une entrée en sortie sans état :
+  inutile de l'enfermer dans une classe.
+
+## Trois règles simples
+
+1. **Commence simple.** Fonctions et dictionnaires d'abord ; passe à la
+   classe quand tu sens de la duplication ou de l'état partagé.
+2. **Refactorise, ne prédis pas.** Transformer un dict + fonctions en
+   classe prend dix minutes ; supprimer une mauvaise abstraction coûte
+   bien plus cher.
+3. **Une classe = une responsabilité.** Si tu peines à décrire ta classe
+   en une phrase, découpe-la.
+
+<Tip>
+
+Test de décision express : « Ai-je plusieurs fonctions qui opèrent sur
+le même groupe de variables ? » Si oui, crée une classe. Sinon,
+garde tes fonctions libres.
+</Tip>
+
+<Warning>
+
+Les débutants tombent souvent dans l'excès inverse : des classes
+vides qui ne contiennent qu'un dict et deux méthodes passerelles
+(`get_data()`, `set_data()`). Si la classe n'ajoute ni état ni
+comportement cohérent, elle n'ajoute rien du tout.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Entre le dict brut et la classe complète, Python propose aussi
+`dataclass` (module `dataclasses`) : tu déclares les attributs et
+Python génère `__init__` et `__repr__` pour toi. Idéal pour les
+structures de données pures.
+
+</Accordion>
+
+## À retenir
+
+- Une classe aide quand données et comportements voyagent ensemble et
+  partagent un état.
+- Un dict + fonctions suffisent pour des données sans comportement ni état.
+- Commence simple, refactorise vers une classe quand la duplication apparaît.
+- Une classe doit avoir une seule responsabilité, décrite en une phrase.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Git : le contrôle de version" href="/outils/git/index.md" icon="terminal">
+
+Ton code devient solide ; maintenant, protège-le avec Git et GitHub,
+les outils de versioning indispensables.
+
+</Card>
+
+</CardGroup>
+

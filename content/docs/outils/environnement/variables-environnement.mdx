@@ -1,0 +1,125 @@
+---
+title: "Les variables d'environnement"
+description: "Lis et définis des variables d'environnement avec os.environ pour garder tes secrets hors du code."
+---
+> Une variable d'environnement est un réglage du système, pas du code : idéal pour les clés d'API et les mots de passe.
+
+Imagine que tu écris un script qui utilise une API météo. L'API te donne une clé d'API : si tu la colles directement dans ton fichier Python, elle suit le code partout. Tu la copies sur GitHub, tu la partages avec un ami, tu changes de projet... et n'importe qui peut utiliser ton compte. Une variable d'environnement sépare ce secret du code : le programme demande la valeur au moment où il démarre, et seul ton ordinateur la connaît.
+
+## Lire avec os.environ
+
+Le module standard `os` contient un objet spécial : `os.environ`. Il se comporte comme un dictionnaire dont les clés sont les noms des variables déjà définies sur ta machine.
+
+```python
+import os
+
+# Lire une variable d'environnement
+home = os.environ["HOME"]
+print(f"Ton dossier personnel : {home}")  # Affiche : Ton dossier personnel : /Users/toi
+
+# Un nom qui n'existe pas lève une erreur, sauf si tu fournis une valeur par défaut
+langue = os.environ.get("MA_LANGUE", "français")
+print(f"Langue : {langue}")  # Affiche : Langue : français
+```
+
+`os.environ["HOME"]` fait une recherche directe : si la variable n'existe pas, Python lève une `KeyError`. C'est ce que tu veux pour une clé d'API obligatoire : mieux vaut un message d'erreur clair que de continuer sans secret. `os.environ.get("NOM", defaut)` est plus souple : il renvoie la valeur par défaut si la variable est absente, ce qui convient aux réglages facultatifs.
+
+<Warning>
+
+Si tu modifies une variable dans ton script (`os.environ["MA_CLE"] = "abc"`), cela ne change que ton processus : la variable n'est pas sauvegardée dans le système et disparaît quand le script se termine. Pour la définir de façon durable, passe par le système (section suivante).
+</Warning>
+
+## Définir une variable sur ton système
+
+Tu peux créer une variable d'environnement temporaire, valable uniquement pour la session de terminal en cours. La méthode dépend de ton système d'exploitation.
+
+<Tabs>
+<Tab title="Windows">
+
+Dans **PowerShell** :
+
+```powershell
+$env:MA_CLE_API = "votre-cle-ici"
+```
+
+Dans l'invite de commandes classique (cmd) :
+
+```bat
+set MA_CLE_API=votre-cle-ici
+```
+
+La variable existe jusqu'à la fermeture de la fenêtre. Ton script Python la voit immédiatement.
+
+</Tab>
+<Tab title="macOS">
+
+Dans le terminal :
+
+```bash
+export MA_CLE_API="votre-cle-ici"
+```
+
+`export` rend la variable visible par les programmes lancés depuis ce terminal, y compris Python.
+
+</Tab>
+<Tab title="Linux">
+
+Dans le terminal, c'est identique à macOS :
+
+```bash
+export MA_CLE_API="votre-cle-ici"
+```
+
+</Tab>
+</Tabs>
+
+Pour rendre la variable permanente (définie à chaque ouverture de terminal), ajoute la ligne `export MA_CLE_API="..."` à la fin du fichier `~/.bashrc` ou `~/.zshrc`. Sur Windows, utilise le menu « Variables d'environnement » des paramètres système, ou la commande `setx MA_CLE_API "votre-cle-ici"`.
+
+## Exemple complet : une clé d'API
+
+Voici le schéma que tu réutiliseras dans presque tous tes projets d'IA.
+
+```python
+import os
+import sys
+
+def appeler_api_meteo(ville):
+    """Prépare la requête avec la clé lue dans l'environnement."""
+    cle_api = os.environ.get("MA_CLE_API")
+    if not cle_api:
+        # Message clair plutôt qu'un plantage inexplicable
+        sys.exit("Erreur : définis la variable MA_CLE_API avant de lancer le script.")
+
+    print(f"Requête météo pour {ville} avec la clé (masquée) : {cle_api[:3]}***")
+
+appeler_api_meteo("Lyon")  # Affiche : Requête météo pour Lyon avec la clé (masquée) : vot***
+```
+
+Deux réflexes à noter. D'abord, le script vérifie la présence de la clé et donne une instruction claire si elle manque : le futur toi (ou un collègue) comprend tout de suite quoi faire. Ensuite, on n'affiche jamais la clé complète, même dans un message de débogage : un log contenant un secret est un secret qui fuit.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Les variables d'environnement servent aussi à différencier les environnements de travail : `MODE=dev` ou `MODE=prod` pour activer un comportement différent, `DATABASE_URL` pour pointer vers une base de test ou de production. C'est une convention universelle, utilisée par tous les outils que tu rencontreras (uv, serveurs web, plateformes de déploiement).
+
+</Accordion>
+
+## À retenir
+
+- Les secrets (clés d'API, mots de passe) ne vivent jamais dans le code.
+- `os.environ["NOM"]` lit une variable obligatoire ; `os.environ.get("NOM", defaut)` tolère une variable absente.
+- On définit une variable avec `export` (macOS/Linux) ou `$env:` (PowerShell), pour la session en cours.
+- Un script qui vérifie ses variables au démarrage échoue tôt et avec un message utile.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les fichiers .env" href="/outils/environnement/fichiers-env.md" icon="circle-arrow-right">
+
+Écrire tes variables dans un fichier `.env` par projet : plus pratique que les `export`, et protégé par `.gitignore`.
+
+</Card>
+
+</CardGroup>
+

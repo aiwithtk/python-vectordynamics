@@ -1,0 +1,139 @@
+---
+title: "Importer des modules"
+description: "Réutilise du code déjà écrit grâce à import et from...import, et découvre les modules standards indispensables comme math, random, datetime, json et os."
+---
+> Écrire un programme, ce n'est pas tout réinventer : c'est surtout savoir assembler les bonnes briques.
+
+## Qu'est-ce qu'un module ?
+
+Un **module** est simplement un fichier Python qui contient du code réutilisable : des fonctions, des constantes, parfois des classes. Python en embarque des centaines avec lui — c'est la **bibliothèque standard**. Pour utiliser un module, il faut l'*importer* en tête de fichier avec le mot-clé `import`.
+
+```python
+import math  # On importe le module math, une seule fois en haut du fichier
+
+rayon = 2.5
+aire = math.pi * rayon ** 2  # math.pi est une constante fournie par le module
+print(f"Aire du cercle : {aire:.2f}")  # Affiche : Aire du cercle : 19.63
+```
+
+Après `import math`, toutes les fonctions du module sont accessibles via le préfixe `math.`. C'est un avantage de lisibilité : on voit immédiatement d'où vient `pi`.
+
+## from ... import et les alias
+
+Quand tu n'utilises qu'une ou deux choses d'un module, tu peux les importer directement :
+
+```python
+from math import sqrt, pi  # On importe seulement sqrt et pi
+
+print(sqrt(16))  # Affiche : 4.0 — plus besoin d'écrire math.sqrt
+```
+
+Tu peux aussi renommer un import avec `as`, surtout pour les modules au nom long :
+
+```python
+import datetime as dt
+
+maintenant = dt.datetime.now()
+print(maintenant.year)  # Affiche : 2026 (l'année en cours)
+```
+
+<Tip>
+
+Garde tous tes imports tout en haut du fichier, un module par ligne. C'est la convention universelle en Python, et les outils comme Ruff vérifient même leur ordre.
+</Tip>
+
+## Les modules standard à connaître
+
+Voici cinq modules que tu utiliseras constamment en IA et en data :
+
+<Tabs>
+<Tab title="math">
+
+```python
+import math
+
+print(math.sqrt(81))    # Affiche : 9.0 (racine carrée)
+print(math.floor(3.7))  # Affiche : 3 (arrondi vers le bas)
+print(math.ceil(3.2))   # Affiche : 4 (arrondi vers le haut)
+```
+
+</Tab>
+<Tab title="random">
+
+```python
+import random
+
+print(random.randint(1, 6))     # Un entier au hasard entre 1 et 6
+print(random.choice(["pierre", "papier", "ciseaux"]))
+random.shuffle(["a", "b", "c"])  # Mélange la liste sur place
+```
+
+</Tab>
+<Tab title="datetime">
+
+```python
+from datetime import date
+
+aujourdhui = date.today()
+print(aujourdhui.isoformat())  # Affiche : 2026-11-28
+```
+
+</Tab>
+<Tab title="json">
+
+```python
+import json
+
+texte = '{"nom": "Awa", "age": 25}'
+donnees = json.loads(texte)   # JSON -> dictionnaire Python
+print(donnees["nom"])         # Affiche : Awa
+print(json.dumps(donnees))    # Dictionnaire -> chaîne JSON
+```
+
+</Tab>
+<Tab title="os">
+
+```python
+import os
+
+print(os.getcwd())  # Le répertoire courant
+print(os.environ.get("HOME"))  # Une variable d'environnement
+```
+
+</Tab>
+</Tabs>
+
+Le module `json` mérite une attention particulière : il convertit entre les dictionnaires Python et le format JSON, le langage universel des APIs. Tu le retrouveras dans la page suivante.
+
+<Warning>
+
+N'appelle jamais ton propre fichier `math.py`, `random.py` ou `json.py` : Python importerait ton fichier au lieu du module officiel, avec des erreurs très déroutantes. Évite aussi de nommer une variable `json` ou `os`.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Tu peux aussi importer une fonction depuis **ton propre** fichier : si tu as un fichier `outils.py` dans le même dossier, `from outils import ma_fonction` fonctionne exactement pareil. C'est la base pour organiser un vrai projet, qu'on approfondira dans la section Python pratique.
+
+</Accordion>
+
+## À retenir
+
+- Un module est un fichier Python réutilisable ; `import` le rend disponible.
+- `from ... import ...` cible des éléments précis, `import ... as ...` renomme.
+- La bibliothèque standard couvre déjà énormément de besoins courants.
+- `json` convertit entre JSON (le format des APIs) et les dictionnaires Python.
+- Range tous tes imports en haut du fichier.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Consommer une API" href="/bibliotheques-apis/consommer-une-api.md" icon="rocket">
+
+Passe à la vitesse supérieure : installe ton premier package avec pip et parle à un serveur web pour récupérer de vraies données.
+
+</Card>
+
+</CardGroup>
+

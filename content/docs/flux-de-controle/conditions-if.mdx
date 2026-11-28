@@ -1,0 +1,140 @@
+---
+title: "Les conditions : if, elif, else"
+description: "Fais choisir ton programme avec if, elif, else et des conditions combinées."
+---
+> Un `if`, c'est une question posée au programme : si la réponse est vraie, il agit ; sinon, il passe son chemin.
+
+## Le principe du if
+
+Une condition exécute un bloc de code **seulement si** une expression est vraie. En Python, le bloc est délimité par les deux-points `:` et l'**indentation** (4 espaces) : c'est la seule structure de bloc du langage, donc habitue-toi tout de suite.
+
+```python
+temperature = 31
+
+if temperature > 30:
+    print("Il fait très chaud aujourd'hui.")  # Exécuté car 31 > 30
+    print("Pense à boire de l'eau.")
+
+print("Fin du script")  # Toujours exécuté, il est hors du bloc
+```
+
+Les deux lignes indentées forment le bloc : elles ne s'exécutent que si `temperature > 30` est vrai. La dernière ligne, non indentée, sort du bloc et s'exécute dans tous les cas.
+
+## Les comparaisons de base
+
+Le test après `if` utilise des opérateurs de comparaison, qui renvoient `True` ou `False` :
+
+```python
+age = 20
+print(age >= 18)   # Affiche : True
+print(age == 21)   # Affiche : False (== compare, = affecte !)
+print(age != 21)   # Affiche : True (différent de)
+```
+
+<Warning>
+
+Le piège numéro un du débutant : `=` affecte une valeur, `==` compare deux valeurs. Écrire `if age = 18:` est une erreur de syntaxe ; il faut `if age == 18:`.
+</Warning>
+
+## elif et else : plusieurs chemins
+
+Avec `elif` (« sinon si ») et `else` (« sinon »), tu décris une suite de cas, testés dans l'ordre. Dès qu'un test est vrai, Python exécute son bloc et **saute tous les autres**.
+
+```python
+note = 14
+
+if note >= 16:
+    print("Très bien !")
+elif note >= 10:
+    print("C'est validé, continue comme ça.")  # Exécuté : 14 >= 10
+else:
+    print("Il faut réviser un peu plus.")
+```
+
+Ordre de lecture : `note >= 16` est faux, `note >= 10` est vrai → seul ce bloc s'exécute. L'ordre compte : si tu testais `note >= 10` en premier, un élève à 17 recevrait le mauvais message.
+
+<Tip>
+
+Range tes tests du plus spécifique au plus général. Le `else` final sert de filet de sécurité pour tous les cas non prévus.
+</Tip>
+
+## Combiner plusieurs conditions
+
+Tu peux assembler des tests avec `and` (les deux doivent être vrais), `or` (au moins un doit être vrai) et `not` (inverse le résultat).
+
+```python
+age = 22
+has_ticket = True
+
+if age >= 18 and has_ticket:
+    print("Entrée autorisée.")  # Exécuté : les deux conditions sont vraies
+
+if age < 13 or age > 64:
+    print("Tarif réduit possible.")
+
+if not has_ticket:
+    print("Veuillez acheter un billet.")
+```
+
+Pour des combinaisons longues, des parenthèses rendent l'intention lisible : `if (age >= 18 and has_ticket) or is_vip:`.
+
+## Imbrication légère
+
+Un `if` peut vivre à l'intérieur d'un autre `if`. C'est utile, mais deux niveaux suffisent : au-delà, préfère une condition combinée avec `and`.
+
+```python
+user = {"name": "amina", "age": 25, "subscribed": True}
+
+if user["age"] >= 18:
+    if user["subscribed"]:
+        print(f"{user['name']} accède au contenu premium.")
+    else:
+        print(f"{user['name']} doit s'abonner.")
+```
+
+Cette structure se lit naturellement : majeur ? puis abonné ? Pour un seul résultat, la version aplatie `if user["age"] >= 18 and user["subscribed"]:` est souvent plus lisible.
+
+## Un exemple concret : filtrer des données
+
+Les conditions servent à filtrer, ce que tu feras sans arrêt avec des données :
+
+```python
+sales = [1200, 850, 2400, 90, 3100]
+good_months = []
+
+for amount in sales:            # Parcourt chaque montant
+    if amount > 1000:           # Teste une condition sur la valeur
+        good_months.append(amount)
+
+print(good_months)  # Affiche : [1200, 2400, 3100]
+```
+
+Ici, le `if` agit comme un filtre : seuls les montants supérieurs à 1000 passent. Tu retrouveras exactement ce schéma dans les notebooks d'analyse de données.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Tu peux aussi tester directement la « véracité » d'une valeur : `if name:` est vrai si la chaîne n'est pas vide, `if items:` si la liste n'est pas vide. On dit que Python évalue la valeur en contexte booléen. Pratique pour éviter d'écrire `if len(name) > 0:`.
+
+</Accordion>
+
+## À retenir
+
+- `if` / `elif` / `else` permettent au programme de choisir un chemin selon une condition.
+- Le bloc de code se marque par `:` et une indentation de 4 espaces.
+- `=` affecte, `==` compare : ne les confonds jamais.
+- `and`, `or`, `not` combinent plusieurs tests en une seule condition.
+- Les tests sont évalués dans l'ordre, et un seul bloc s'exécute.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les structures de données" href="/structures-de-donnees/index.md" icon="puzzle-piece">
+
+Maintenant que ton programme sait décider, apprends-lui à organiser ses données : listes, dictionnaires, tuples et ensembles.
+
+</Card>
+
+</CardGroup>
+

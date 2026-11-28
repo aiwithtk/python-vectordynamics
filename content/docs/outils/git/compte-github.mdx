@@ -1,0 +1,108 @@
+---
+title: "Créer un compte GitHub"
+description: "Ouvrir un compte GitHub, soigner son profil et comprendre la notion de dépôt distant via HTTPS."
+---
+> GitHub, c'est le cloud de ton code : une sauvegarde en ligne et une vitrine pour tes projets.
+
+## Qu'est-ce que GitHub ?
+
+Git fonctionne parfaitement en local, mais tes commits ne vivent que sur
+ta machine : un disque dur mort, et l'historique disparaît. **GitHub**
+([github.com](https://github.com)) héberge des dépôts Git en ligne. Tu y
+gagnes trois choses : une **sauvegarde** distante, un **partage** facile
+(collaborateurs, recruteurs) et une **visibilité** sur ton travail —
+les projets d'IA open source y vivent tous.
+
+## Créer ton compte et ton profil
+
+1. Va sur [github.com](https://github.com) et clique sur *Sign up*.
+2. Choisis un nom d'utilisateur sobre et professionnel : il apparaîtra
+   dans toutes les URL de tes dépôts (`github.com/ton-nom/mon-projet`).
+3. Confirme ton adresse e-mail.
+
+Puis personnalise ton profil (menu *Your profile*, onglet *Edit profile*) :
+
+- une photo et une courte biographie ;
+- ton nom affiché réel ;
+- tes liens (site, LinkedIn si tu veux).
+
+Un profil soigné fait la différence quand un recruteur parcourt tes
+projets de données.
+
+## Dépôt local vs dépôt distant
+
+Deux mondes qui se synchronisent :
+
+- le **dépôt local** est le dossier `.git` sur ton ordinateur : tu
+  commits dessus à toute vitesse, même sans Internet ;
+- le **dépôt distant** (*remote*) est la copie hébergée sur GitHub : elle
+  sert de sauvegarde et de référence partagée.
+
+Les commandes de synchronisation : `git push` **envoie** tes commits
+locaux vers GitHub, `git pull` **récupère** les changements distants.
+Tu continueras à travailler en local ; le push n'est que l'envoi
+périodique de ton travail.
+
+## L'authentification par HTTPS
+
+GitHub ne permet plus d'envoyer du code avec un simple mot de passe.
+Par HTTPS, tu utiliseras un **personal access token** : une chaîne de
+caractères qui remplace le mot de passe lors des push.
+
+1. Sur GitHub, va dans *Settings* → *Developer settings* →
+   *Personal access tokens*.
+2. Crée un token (variante *classic* ou *fine-grained*) avec l'accès aux
+   dépôts (*repo*) et une date d'expiration raisonnable.
+3. Copie-le immédiatement : il ne sera plus affiché ensuite.
+
+Au premier `git push`, Git demandera ton nom d'utilisateur puis ce token.
+Un gestionnaire d'identifiants (intégré à Git et VS Code) le mémorise
+pour la suite.
+
+<Tip>
+
+Une fois ton compte créé, ajoute la vérification en deux étapes
+(*Settings* → *Password and authentication*) : ton dépôt contiendra
+peut-être un jour du travail professionnel.
+</Tip>
+
+<Warning>
+
+Ne colle **jamais** un token dans un fichier de ton projet ni dans un
+commit : les tokens publiés sont automatiquement détectés et
+révoqués — et n'importe qui pourrait alors écrire dans tes dépôts.
+Laisse Git et son gestionnaire d'identifiants s'en occuper.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+L'authentification par clé **SSH** évite de saisir un token à chaque
+push : tu génères une paire de clés (`ssh-keygen`) et déclares la clé
+publique dans *Settings* → *SSH and GPG keys*. Les URL des dépôts
+prennent alors la forme `git@github.com:...`. Le guide reste en HTTPS,
+plus simple pour débuter.
+
+</Accordion>
+
+## À retenir
+
+- GitHub héberge des dépôts Git en ligne : sauvegarde, partage et visibilité.
+- Le dépôt local est ton espace de travail ; le dépôt distant est sa copie de référence.
+- `git push` envoie tes commits, `git pull` récupère les changements.
+- Par HTTPS, l'authentification se fait avec un personal access token, jamais ton mot de passe.
+- Soigne ton profil : c'est ta vitrine professionnelle.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Cloner et publier un dépôt" href="/outils/git/cloner-creer.md" icon="download">
+
+Passons à la pratique : récupérer un projet existant et publier le
+tien sur GitHub.
+
+</Card>
+
+</CardGroup>
+

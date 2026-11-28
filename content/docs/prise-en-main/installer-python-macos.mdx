@@ -1,0 +1,95 @@
+---
+title: "Installer Python sur macOS"
+description: "Installer Python sous macOS via l'installateur de python.org ou via Homebrew, puis vérifier dans le Terminal."
+---
+> Sur Mac, deux routes mènent au même Python : l'installateur officiel
+> (simple) ou Homebrew (plus pro). Choisis la tienne.
+
+## D'abord, vérifie ce qui existe déjà
+
+Ouvre le **Terminal** (++cmd+espace++, tape « Terminal ») et lance :
+
+```bash
+python3 --version
+```
+
+macOS fournit souvent un Python 3, mais parfois une version ancienne (3.9
+ou moins). Pour ce cours, il te faut **3.12 ou plus**. Si la version
+affichée est trop vieille, suis l'une des deux méthodes ci-dessous.
+
+## Méthode 1 : l'installateur de python.org
+
+La voie la plus directe :
+
+1. Va sur **python.org**, section téléchargements, et récupère la dernière
+   version stable pour macOS — choisis « 64-bit universal installer »,
+   compatible avec les Mac Intel et Apple Silicon.
+2. Ouvre le fichier `.pkg` téléchargé et suis l'assistant : continue,
+   accepte, installe. Aucune option à modifier.
+3. Une fois terminé, ouvre un **nouveau** Terminal et vérifie :
+
+```bash
+python3 --version
+# Python 3.12.4
+```
+
+L'installateur place tout au bon endroit et met à jour le PATH lui-même :
+rien d'autre à faire.
+
+## Méthode 2 : via Homebrew
+
+**Homebrew** est le gestionnaire de packages préféré des développeurs macOS :
+il installe des logiciels en une commande. Si tu comptes faire du
+développement sur le long terme, c'est un investissement rentable.
+
+1. Installe Homebrew en suivant les instructions de sa page officielle
+   (**brew.sh**) — une commande à copier dans le Terminal.
+2. Puis installe Python :
+
+```bash
+brew install python
+```
+
+3. Vérifie :
+
+```bash
+python3 --version
+# Python 3.12.4
+```
+
+Avec Homebrew, les mises à jour futures se font avec `brew upgrade`, sans
+retélécharger d'installateur.
+
+<Tip>
+
+Si tu hésites : prends l'installateur python.org pour ce cours, et
+installe Homebrew plus tard quand tu voudras d'autres outils
+développeur. Les deux méthodes aboutissent au même Python utilisable.
+</Tip>
+
+<Warning>
+
+Ne supprime et ne remplace jamais le `python3` fourni par le système :
+certains outils de macOS s'en servent. Installer une nouvelle version
+*à côté* est sans risque ; écraser celle du système, non.
+</Warning>
+
+## À retenir
+
+- Vérifie d'abord `python3 --version` : macOS en fournit souvent un, parfois vieux.
+- Il faut 3.12+ pour ce cours.
+- python.org : installateur `.pkg` sans option ; Homebrew : `brew install python`.
+- Ne touche jamais au Python fourni par le système.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Installer Python sur Linux" href="/prise-en-main/installer-python-linux.md" icon="linux">
+
+Sous Linux, souvent déjà installé — sinon, une commande suffit.
+
+</Card>
+
+</CardGroup>
+

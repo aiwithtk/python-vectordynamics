@@ -1,0 +1,103 @@
+---
+title: "Git dans VS Code"
+description: "Stager, committer et synchroniser depuis le panneau Source Control de VS Code, sans mémoriser de commandes."
+---
+> VS Code transforme le cycle Git en quelques clics : plus d'excuse pour ne pas committer.
+
+## Ouvrir le panneau Source Control
+
+VS Code intègre Git nativement : si un dossier contient un dépôt, l'icône
+de branchement dans la barre latérale gauche (ou `Ctrl+Shift+G` sous
+Windows/Linux, `Cmd+Shift+G` sous macOS) ouvre le panneau **Source
+Control**. Il affiche d'emblée l'état du dépôt :
+
+- la branche active et le bouton de synchronisation ;
+- la liste des fichiers modifiés (**Changes**), marqués `M` (modifié),
+  `U` (nouveau) ou `D` (supprimé) ;
+- la zone de message de commit en haut.
+
+## Stager et committer en un clic
+
+Le panneau reproduit le cycle `add` → `commit` visuellement :
+
+1. Clique sur le **+** à droite d'un fichier pour le stager (équivalent
+   de `git add` : le fichier passe dans la section **Staged Changes**).
+   Le bouton **+** sur la ligne *Changes* stage tout d'un coup.
+2. Tape ton message dans le champ en haut du panneau.
+3. Clique sur **Commit** (ou `Ctrl+Entrée` / `Cmd+Entrée`).
+
+Tu peux aussi sauter l'étape de staging : taper le message puis cliquer
+sur **Commit** stage automatiquement tous les changements, exactement
+comme `git commit -am`.
+
+Un filet de sécurité appréciable : ouvre un fichier modifié depuis le
+panneau pour voir la **différence** côte à côte — lignes vertes ajoutées,
+rouges supprimées — avant de committer.
+
+## Synchroniser avec le dépôt distant
+
+Une fois un commit créé, le bouton **Sync Changes** apparaît en bas de
+la fenêtre, dans la barre d'état :
+
+- **Sync Changes** enchaîne `git pull` puis `git push` : idéal au quotidien ;
+- l'indicateur `1↑ 0↓` signifie « 1 commit local non poussé, 0 commit
+  distant à récupérer ».
+
+Au premier push d'un dépôt créé localement, VS Code te propose de
+**publier la branche** (*Publish Branch*) et peut même créer le dépôt
+GitHub correspondant pour toi (commande `Publish to GitHub`). Il gère
+aussi l'authentification : une fenêtre navigateur s'ouvre au premier
+push pour autoriser l'accès.
+
+<Tip>
+
+Garde la barre d'état sous les yeux : le nom de branche et les
+flèches `↑`/`↓` te disent à tout moment si tu dois pousser ou tirer.
+</Tip>
+
+<Warning>
+
+Commencer le message de commit puis changer de fichier sélectionné
+peut effacer le champ. Rédige le message au dernier moment, juste
+avant de cliquer sur **Commit**.
+</Warning>
+
+## Quand utiliser l'interface ou le terminal ?
+
+L'interface couvre le quotidien : stage, commit, sync, branches simples,
+consultation de l'historique (extension *GitLens* en option). Le terminal
+reste ton outil pour les opérations avancées : rebase, résolution de
+conflits délicats, commandes rares. Les deux vivent dans la même fenêtre —
+profite-en pour t'entraîner en parallèle.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+La palette de commandes (`Ctrl/Cmd+Shift+P`) regroupe tout : tape
+`Git:` pour voir les dizaines d'actions disponibles — créer une
+branche, comparer des commits, annuler le dernier commit. Tout ce que
+fait l'interface existe aussi sous forme de commande.
+
+</Accordion>
+
+## À retenir
+
+- Le panneau Source Control (`Ctrl/Cmd+Shift+G`) centralise stage, commit et sync.
+- Le **+** stage un fichier ; le message + **Commit** enregistre la photo.
+- **Sync Changes** fait un pull puis un push en un clic.
+- Les diffs colorés permettent de relire chaque changement avant de committer.
+- L'interface pour le quotidien, le terminal pour les opérations avancées.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="L'environnement de développement" href="/outils/environnement/index.md" icon="terminal">
+
+Git est en place : dernière étape de ta boîte à outils, la mise en
+place d'un environnement de travail Python professionnel.
+
+</Card>
+
+</CardGroup>
+

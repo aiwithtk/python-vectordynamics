@@ -1,0 +1,100 @@
+---
+title: "Créer tes projets"
+description: "Organiser son travail : un dossier par projet, le workspace VS Code et les conventions de nommage des dossiers."
+---
+> Un développeur organisé code deux fois plus vite. La première habitude
+> professionnelle tient en une phrase : un projet, un dossier.
+
+## Un dossier par projet, toujours
+
+Un *projet*, c'est simplement un dossier qui regroupe tout ce qui concerne
+un même programme : ses fichiers Python, ses données, sa documentation.
+Un projet par dossier, pas un grand fourre-tout pour tout.
+
+```text
+Documents/
+├── projets-python/
+│   ├── mon-premier-projet/
+│   │   └── hello.py
+│   ├── convertisseur-devise/
+│   │   └── convert.py
+│   └── quiz-capitales/
+│       └── quiz.py
+```
+
+Pourquoi c'est important :
+
+- **Tu retrouves tout** : six mois plus tard, tes fichiers sont là où tu les
+  as laissés.
+- **Les outils fonctionnent** : VS Code, les environnements virtuels et Git
+  (dans la suite du cours) supposent un dossier par projet.
+- **Tu peux partager proprement** : envoyer un projet = envoyer un dossier
+  complet, rien de plus, rien de moins.
+
+Garde tous tes projets sous un même dossier parent, par exemple
+`projets-python`. Un seul endroit à retenir pour tout ton travail.
+
+## Le workspace dans VS Code
+
+Dans VS Code, ouvrir un dossier crée ce qu'on appelle un *workspace*. Le
+workspace mémorise, pour ce dossier :
+
+- les fichiers ouverts et leur disposition ;
+- les réglages propres au projet (dans un dossier `.vscode`) ;
+- le terminal, qui s'ouvre directement à la racine du dossier.
+
+Reflexe à prendre : **menu Fichier → Ouvrir le dossier**, et toujours le bon
+dossier avant de coder. Pour passer d'un projet à l'autre, menu
+Fichier → Ouvrir récent.
+
+## Conventions de nommage des dossiers
+
+Des noms de dossiers bien choisis évitent bien des ennuis, surtout en ligne
+de commande :
+
+- **tout en minuscules** : `Mon Projet` devient `mon-projet` ;
+- **sans espaces ni accents** : un espace complique les commandes du
+  terminal (`cd mon-projet` est simple, `cd "Mon Projet"` demande des guillemets) ;
+- **des tirets pour les dossiers** : `analyse-ventes-2026` ;
+- **des noms explicites** : `quiz-capitales` plutôt que `test`, `new`, `final_v2_bon`.
+
+```text
+✅ convertisseur-devise
+❌ Convertisseur de devise (espaces + majuscules)
+❌ projet2_copie_final (nom vide de sens)
+```
+
+<Tip>
+
+À l'intérieur des fichiers Python, on nommera plutôt avec des
+underscores (`ma_variable`). Règle simple à retenir : tirets pour les
+dossiers, underscores dans le code.
+</Tip>
+
+<Warning>
+
+Évite de nommer un fichier ou un dossier du même nom qu'un module
+Python existant (par exemple `random.py`) : Python pourrait confondre
+ton fichier avec la bibliothèque officielle et provoquer des erreurs
+incompréhensibles.
+</Warning>
+
+## À retenir
+
+- Un projet = un dossier, tous les projets sous un même dossier parent.
+- Ouvre toujours le bon workspace dans VS Code avant de coder.
+- Dossiers : minuscules, sans espaces ni accents, tirets, noms explicites.
+- Ne nomme jamais tes fichiers comme des modules Python existants.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Ton premier fichier Python" href="/prise-en-main/premier-fichier.md" icon="lightbulb">
+
+Le grand moment : écrire et exécuter `hello.py`.
+
+</Card>
+
+</CardGroup>
+

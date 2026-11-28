@@ -1,0 +1,107 @@
+---
+title: "Installer Python"
+description: "Vérifier si Python est déjà installé avec python3 --version, et vue d'ensemble des méthodes d'installation par système."
+---
+> Avant de télécharger quoi que ce soit, vérifions si Python ne dort pas
+> déjà quelque part sur ta machine.
+
+## Étape 1 : vérifier si Python est déjà là
+
+Ouvre un terminal :
+
+<Tabs>
+<Tab title="Windows">
+
+Appuie sur ++win+r++, tape `powershell` puis ++enter++.
+
+</Tab>
+<Tab title="macOS">
+
+Ouvre **Terminal** via Spotlight : ++cmd+espace++, tape « Terminal », ++enter++.
+
+</Tab>
+<Tab title="Linux">
+
+La plupart des environnements l'ouvrent avec ++ctrl+alt+t++.
+
+</Tab>
+</Tabs>
+
+Tape ensuite cette commande et appuie sur ++enter++ :
+
+```bash
+python3 --version
+```
+
+Deux issues possibles :
+
+```text
+Python 3.12.4        # Python est installé : parfait !
+```
+
+ou bien :
+
+```text
+command not found    # Python 3 n'est pas (encore) installé
+```
+
+<Warning>
+
+Sur Windows, la commande `python --version` (sans le `3`) peut afficher
+une version 3 OU ouvrir le Microsoft Store sans rien installer. Fie-toi
+toujours au résultat exact affiché, et préfère `python3` quand il
+fonctionne.
+</Warning>
+
+<Tip>
+
+Il faut une version **3.12 ou plus récente** pour ce cours. Si tu vois
+`Python 3.9` ou moins, suis l'installation pour mettre à jour.
+</Tip>
+
+## Étape 2 : comprendre comment on l'installe
+
+Python s'installe différemment selon ton système, mais l'objectif est
+identique partout : disposer de l'interpréteur, exécutable depuis le
+terminal. Trois pages détaillées t'attendent, une par système :
+
+- **Windows** : l'installateur officiel de python.org, avec la fameuse case
+  « Add to PATH » à ne pas oublier.
+- **macOS** : au choix, l'installateur de python.org ou le gestionnaire
+  Homebrew.
+- **Linux** : Python est souvent déjà présent ; sinon, une commande `apt`
+  ou `dnf` suffit.
+
+Une fois installé, tu pourras vérifier l'installation avec la même commande
+`python3 --version` que ci-dessus. Si elle affiche une version 3.12+, tu
+seras prêt pour la suite du cours.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Tu entendras peut-être parler d'**uv**, un gestionnaire moderne de Python
+qui installe et gère plusieurs versions à la fois. C'est un excellent
+outil pour la suite de ta carrière, mais pour apprendre, l'installateur
+classique est plus simple à comprendre.
+
+</Accordion>
+
+## À retenir
+
+- Vérifie d'abord avec `python3 --version` : Python est peut-être déjà là.
+- Il faut une version 3.12+ pour suivre ce cours.
+- L'installation diffère selon ton système, mais le résultat est le même.
+- Choisis ta page d'installation ci-dessous.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Installer Python sur Windows" href="/prise-en-main/installer-python-windows.md" icon="windows">
+
+L'installateur officiel, étape par étape, case PATH incluse.
+
+</Card>
+
+</CardGroup>
+

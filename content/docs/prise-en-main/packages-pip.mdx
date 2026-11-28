@@ -1,0 +1,132 @@
+---
+title: "Packages avec pip"
+description: "Installer des packages depuis PyPI avec pip, lister ses installations et gérer un fichier requirements.txt."
+---
+> Pourquoi réécrire ce que des milliers de développeurs ont déjà parfait ?
+> Un package est un sac de briques prêtes à l'emploi.
+
+## Qu'est-ce qu'un package ?
+
+Un **package** (ou bibliothèque) est un ensemble de code réutilisable écrit
+par d'autres : envoyer une requête HTTP, lire un fichier Excel, appeler une
+API d'IA... Quelqu'un l'a fait, l'a testé, l'a partagé.
+
+Tous ces packages se trouvent sur **PyPI** (Python Package Index,
+*pypi.org*), le catalogue officiel : des centaines de milliers de
+bibliothèques, gratuites et téléchargeables en une commande. Ton
+environnement virtuel étant activé (le préfixe `(.venv)` est visible ?),
+ce que tu installes reste propre au projet.
+
+## Installer avec pip
+
+**pip** est l'outil officiel d'installation, livré avec Python. Dans ton
+terminal, venv activé, lance par exemple :
+
+```bash
+pip install requests
+# Successfully installed requests-2.32.3 ...
+```
+
+En quelques secondes, `requests` (la bibliothèque de requêtes HTTP la plus
+utilisée de Python) est installée dans ton venv. Tu peux l'utiliser
+immédiatement :
+
+```python
+import requests  # On importe le package installé
+
+reponse = requests.get("https://pypi.org", timeout=5)
+print(reponse.status_code)  # Affiche : 200 (le serveur a répondu)
+```
+
+La ligne `import` rend le package disponible dans ton script ; la suite
+utilise ses fonctions. Tu peux installer plusieurs packages d'un coup :
+
+```bash
+pip install requests pandas
+```
+
+## Lister et vérifier ce qui est installé
+
+Pour voir l'inventaire de ton venv :
+
+```bash
+pip list
+```
+
+```text
+Package    Version
+---------- -------
+pip        24.0
+requests   2.32.3
+```
+
+Pour vérifier une version précise ou chercher une erreur de nom :
+
+```bash
+pip show requests
+```
+
+## Le fichier requirements.txt
+
+Un problème pratique : comment transmettre à un·e collègue (ou à ton futur
+toi) la liste exacte des packages d'un projet ? Réponse : le fichier
+**requirements.txt**, la liste figée des dépendances.
+
+Génère-le depuis ton venv actif :
+
+```bash
+pip freeze > requirements.txt
+```
+
+Le fichier contient, par exemple :
+
+```text
+requests==2.32.3
+```
+
+Et de l'autre côté, quiconque récupère le projet (lui-même sans venv,
+rappele-toi) le reconstitue en deux commandes :
+
+```bash
+python3 -m venv .venv
+pip install -r requirements.txt
+```
+
+C'est ce couple venv + requirements.txt que tu retrouveras dans tous les
+projets Python professionnels.
+
+<Tip>
+
+Installe par petits paquets : un `pip install` quand le besoin arrive,
+puis `pip freeze > requirements.txt` juste après. Ta liste reste
+exacte et tu sais à quoi correspond chaque package.
+</Tip>
+
+<Warning>
+
+Ne colle jamais directement le contenu de requirements.txt dans
+l'interpréteur, et n'installe pas un package nommé à peine différemment
+de ce que tu cherches : des paquets imités (typosquatting) existent.
+Vérifie le nom exact sur pypi.org.
+</Warning>
+
+## À retenir
+
+- Un package est du code réutilisable, installé depuis PyPI.
+- `pip install nom-du-package`, toujours avec le venv activé.
+- `pip list` et `pip show` font l'inventaire des installations.
+- `pip freeze > requirements.txt` exporte les dépendances ;
+  `pip install -r requirements.txt` les restaure.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Le mode interactif" href="/prise-en-main/python-interactif.md" icon="terminal">
+
+Le REPL : tester du Python sans même créer un fichier.
+
+</Card>
+
+</CardGroup>
+

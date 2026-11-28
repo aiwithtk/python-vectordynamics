@@ -1,0 +1,121 @@
+---
+title: "Les concepts du contrôle de version"
+description: "Comprendre dépôt, commit, historique et branche, puis utiliser git init, add, commit, log et status."
+---
+> Git photographie ton projet à chaque étape : tu peux toujours revenir à une photo précédente.
+
+## Les quatre concepts clés
+
+- **Dépôt** (*repository*) : le dossier de ton projet, surveillé par Git.
+  Git y stocke l'historique complet dans un sous-dossier caché `.git`.
+- **Commit** : une « photo » de l'état du projet à un instant donné, avec
+  un message qui explique ce qui a changé.
+- **Historique** : la chaîne de tous les commits, dans l'ordre. C'est ta
+  machine à remonter le temps.
+- **Branche** : une ligne de travail parallèle. La branche principale
+  s'appelle `main` ; une branche permet d'expérimenter sans risquer le
+  code stable.
+
+## Vérifier l'installation et se présenter
+
+Avant tout, Git doit savoir qui tu es (ces informations sont intégrées à
+chaque commit) :
+
+```bash
+git --version
+# Affiche par exemple : git version 2.45.0
+
+git config --global user.name "Thierno Diallo"
+git config --global user.email "thierno@example.com"
+```
+
+## Créer un dépôt : git init
+
+Place-toi dans ton dossier de projet et transforme-le en dépôt :
+
+```bash
+cd mon-projet
+git init
+# Affiche : Initialized empty Git repository in .../mon-projet/.git/
+```
+
+## Le cycle de base : status, add, commit
+
+Git distingue trois zones : ton **dossier de travail**, la **zone de
+staging** (les modifications choisies pour la prochaine photo) et
+l'**historique**. Le cycle est toujours le même :
+
+```bash
+git status                 # Affiche : On branch main / Untracked files: app.py
+git add app.py             # Prépare app.py pour le commit
+git commit -m "Ajoute le script principal"
+# Affiche : [main (root-commit) a1b2c3d] Ajoute le script principal
+```
+
+- `git status` montre ce qui a changé et ce qui est déjà préparé.
+- `git add <fichier>` place un fichier dans la zone de staging
+  (`git add .` prend tout le dossier).
+- `git commit -m "message"` enregistre la photo avec son message.
+
+Astuce de message : écris une phrase courte au présent qui décrit le
+*pourquoi* ou le *quoi* : « Corrige le calcul du total », « Ajoute le
+nettoyage des données ».
+
+## Consulter l'historique : git log
+
+```bash
+git log --oneline
+# Affiche :
+# a1b2c3d (HEAD -> main) Ajoute le script principal
+# e4f5g6h Premier commit
+```
+
+Chaque commit a un identifiant unique (`a1b2c3d`) : il sert à naviguer
+dans l'historique. `git log` sans option affiche tous les détails
+(auteur, date, message complet).
+
+<Tip>
+
+Committe souvent, avec de petits commits. Un historique riche est une
+assurance-vie : revenir en arrière cinq minutes après une erreur est
+indolore.
+</Tip>
+
+<Warning>
+
+`git init` dans un dossier ne versionne pas automatiquement son
+contenu : tant que tu n'as pas fait `git add` puis `git commit`,
+aucun changement n'est enregistré.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Pour revenir en arrière, `git checkout <identifiant> -- fichier`
+restaure une version d'un fichier, et `git restore` (versions
+récentes de Git) annule les modifications non commitées. Explore ces
+commandes sur un projet de test avant de les utiliser sérieusement.
+
+</Accordion>
+
+## À retenir
+
+- Un dépôt Git stocke l'historique complet du projet dans `.git`.
+- Le cycle de base : `status` → `add` → `commit` avec un message clair.
+- Un commit est une photo datée et signée de l'état du projet.
+- `git log --oneline` affiche l'historique de façon compacte.
+- Configure `user.name` et `user.email` avant ton premier commit.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Créer un compte GitHub" href="/outils/git/compte-github.md" icon="github">
+
+Ton historique vit pour l'instant sur ta machine : découvre comment
+le sauvegarder en ligne avec GitHub.
+
+</Card>
+
+</CardGroup>
+

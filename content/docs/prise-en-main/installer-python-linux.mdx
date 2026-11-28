@@ -1,0 +1,105 @@
+---
+title: "Installer Python sur Linux"
+description: "Installer Python sur Linux avec apt ou dnf, puis vérifier l'installation dans le terminal."
+---
+> Bonne nouvelle : tu es sur le système préféré des développeurs Python.
+> Il y a fort à parier que Python est déjà installé.
+
+## Vérifier ce qui existe déjà
+
+Ouvre un terminal (souvent ++ctrl+alt+t++) et lance :
+
+```bash
+python3 --version
+```
+
+La plupart des distributions Linux livrent Python 3 préinstallé. Si tu vois
+une version **3.12 ou plus**, tu n'as rien à installer : passe directement à
+la suite du cours. Sinon, ou si la commande échoue, utilise le gestionnaire
+de packages de ta distribution.
+
+## Avec apt (Debian, Ubuntu et dérivées)
+
+`apt` est le gestionnaire de packages de Debian, Ubuntu, Mint et leurs
+cousines. Lance :
+
+```bash
+sudo apt update
+sudo apt install python3 python3-pip python3-venv
+```
+
+On installe trois choses en une fois :
+
+- `python3` : l'interpréteur ;
+- `python3-pip` : le gestionnaire de packages, utilisé plus loin dans le cours ;
+- `python3-venv` : le module des environnements virtuels, indispensable plus tard.
+
+Le mot de passe de ton utilisateur te sera demandé : c'est normal, `sudo`
+signifie que tu agis avec les droits administrateur.
+
+## Avec dnf (Fedora, RHEL et dérivées)
+
+Sur Fedora, RHEL, CentOS et proches, c'est `dnf` :
+
+```bash
+sudo dnf install python3 python3-pip
+```
+
+Sur les versions récentes de ces distributions, la version installée est
+généralement à jour. Sur Arch et dérivées, l'équivalent est
+`sudo pacman -S python`.
+
+## Vérifier l'installation
+
+Dans un terminal, tape :
+
+```bash
+python3 --version
+# Python 3.12.4
+```
+
+Vérifie aussi pip, dont tu auras besoin dès la partie environnements
+virtuels :
+
+```bash
+python3 -m pip --version
+# pip 24.0 from /usr/lib/python3.12/...
+```
+
+Si les deux commandes répondent, ton installation est prête.
+
+<Tip>
+
+Sous Linux, évite d'installer des packages avec `sudo pip install` :
+cela peut entrer en conflit avec les packages du système. C'est
+exactement le problème que résolvent les environnements virtuels,
+détaillés un peu plus loin dans le cours.
+</Tip>
+
+<Warning>
+
+Ne supprime et ne remplace jamais le Python fourni par ta distribution :
+beaucoup d'outils système en dépendent. Installer une version plus
+récente à côté ne pose aucun problème ; remplacer celle du système,
+si.
+</Warning>
+
+## À retenir
+
+- Vérifie d'abord `python3 --version` : Python est souvent déjà là.
+- Debian/Ubuntu : `sudo apt install python3 python3-pip python3-venv`.
+- Fedora/RHEL : `sudo dnf install python3 python3-pip`.
+- Pas de `sudo pip install` : les environnements virtuels feront ce travail.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Découvrir VS Code" href="/prise-en-main/vscode-introduction.md" icon="file-code">
+
+Python tourne : maintenant, il lui faut un bon atelier.
+
+</Card>
+
+</CardGroup>
+

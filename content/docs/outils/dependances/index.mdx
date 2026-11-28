@@ -1,0 +1,37 @@
+---
+title: "Les dépendances"
+description: "Découvre uv, l'outil moderne qui remplace pip et les environnements virtuels manuels par un workflow de projet simple."
+---
+> Un projet Python n'est pas un simple dossier de scripts : c'est un ensemble de packages versionnés que n'importe qui (toi inclus, dans six mois) doit pouvoir réinstaller en une commande.
+
+Jusqu'ici, tu as créé des environnements virtuels à la main avec `venv`, puis installé des packages avec `pip install`. Ça fonctionne, mais tu as peut-être déjà vécu les frictions : un `requirements.txt` que tu oublies de mettre à jour, une machine où ça marche et une autre où ça casse, trois outils différents (pip, venv, pip-tools...) pour une seule tâche. Cette section te présente **uv**, l'outil moderne qui unifie tout ça.
+
+## Ce que tu vas apprendre
+
+<CardGroup cols={3}>
+
+<Card title="Pourquoi uv" href="/outils/dependances/pourquoi-uv.md" icon="scale-balanced">
+
+Les limites concrètes de pip et venv, ce qu'est uv, et ce qu'il remplace — pour comprendre avant d'adopter.
+
+</Card>
+
+<Card title="Utiliser uv au quotidien" href="/outils/dependances/utiliser-uv.md" icon="terminal">
+
+Les quatre commandes qui remplacent tout : `uv init`, `uv add`, `uv run`, `uv sync`.
+
+</Card>
+
+<Card title="Le setup complet d'un projet" href="/outils/dependances/setup-complet.md" icon="rocket">
+
+Un walkthrough de zéro : créer le projet, ajouter les dépendances, écrire le code, initialiser Git. Le schéma que tu répéteras pour chaque nouveau projet.
+
+</Card>
+
+</CardGroup>
+
+
+<Tip>
+
+Si tu viens de pip et venv, garde tes anciens projets tels quels : uv coexiste parfaitement avec eux. Utilise uv pour tes **nouveaux** projets, et migre les anciens seulement si tu en ressens le besoin.
+</Tip>

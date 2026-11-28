@@ -1,0 +1,132 @@
+---
+title: "Cloner et publier un dépôt"
+description: "Récupérer un projet avec git clone, publier son dépôt avec remote add et push, et écrire un .gitignore."
+---
+> Deux gestes à maîtriser : rapatrier un projet existant, et publier le tien.
+
+## Cloner un dépôt : git clone
+
+Le **clonage** copie un dépôt distant complet : code, historique et
+branches. Sur la page GitHub d'un projet, clique sur le bouton vert
+*Code* et copie l'URL HTTPS, puis :
+
+```bash
+git clone https://github.com/utilisateur/projet-ia.git
+cd projet-ia
+git log --oneline   # Affiche tout l'historique du projet
+```
+
+Tu obtiens un dossier prêt à l'emploi : Git connaît déjà l'origine du
+dépôt, tu peux tirer les mises à jour avec `git pull` dès le premier jour.
+
+## Publier ton dépôt : la séquence complète
+
+Scénario classique : tu as un projet local versionné avec `git init` et
+un premier commit. Pour le publier :
+
+1. Sur GitHub, crée un dépôt **vide** (bouton *New repository*, sans
+   README ni licence, pour éviter tout conflit).
+2. Relie-le à ton dépôt local et envoie ton travail :
+
+```bash
+git remote add origin https://github.com/ton-nom/mon-projet.git
+git push -u origin main
+# Affiche : Branch 'main' set up to track remote branch 'main' from 'origin'.
+```
+
+Décortiquons :
+
+- `git remote add origin <URL>` enregistre le dépôt distant sous le nom
+  conventionnel `origin` ;
+- `git push -u origin main` envoie la branche `main` vers `origin`, et
+  l'option `-u` (*upstream*) lie les deux branches : les prochains
+  `git push` et `git pull` fonctionneront sans argument.
+
+## Le fichier .gitignore
+
+Certains fichiers ne doivent **jamais** partir sur GitHub : environnements
+virtuels, caches Python, données volumineuses, secrets. Le fichier
+`.gitignore`, à la racine du dépôt, liste les chemins à ignorer :
+
+```gitignore
+# Environnement virtuel
+.venv/
+
+# Caches Python
+__pycache__/
+*.pyc
+
+# Fichiers de secrets
+.env
+
+# Données volumineuses
+data/raw/*.csv
+```
+
+Crée-le **avant** ton premier `git add` : les fichiers déjà commités
+restent suivis même s'ils sont ensuite ajoutés à `.gitignore`.
+
+```bash
+git add .gitignore
+git commit -m "Ajoute le .gitignore"
+git push
+```
+
+## Retrouver l'état de la synchronisation
+
+`git status` affiche aussi l'avance ou le retard par rapport au distant :
+
+```bash
+git status
+# Affiche : On branch main / Your branch is up to date with 'origin/main'.
+```
+
+Si tu as commité localement sans pousser, tu verras
+`Your branch is ahead of 'origin/main' by 1 commit` : un `git push`
+s'impose.
+
+<Tip>
+
+GitHub propose un gabarit de `.gitignore` pour Python lors de la
+création du dépôt (menu déroulant *Add .gitignore* → *Python*) :
+point de départ parfait, à compléter avec tes propres exclusions.
+</Tip>
+
+<Warning>
+
+Ne pousse jamais un fichier `.env` contenant des clés d'API. Si c'est
+arrivé, supprimer le fichier ne suffit pas : il reste dans
+l'historique. Révoque immédiatement la clé concernée chez son
+fournisseur.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Pour des fichiers de données volumineux (images, jeux de données),
+Git LFS (*Large File Storage*) permet de versionner de gros fichiers
+sans alourdir l'historique. GitHub l'offre avec des quotas gratuits.
+
+</Accordion>
+
+## À retenir
+
+- `git clone <URL>` copie un dépôt distant avec tout son historique.
+- Publication : `git remote add origin <URL>` puis `git push -u origin main`.
+- L'option `-u` lie la branche locale à sa branche distante pour toujours.
+- `.gitignore` exclut environnements virtuels, caches et secrets — à créer avant le premier commit.
+- `git status` indique si ta branche est en avance ou en retard sur `origin/main`.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Git dans VS Code" href="/outils/git/vscode-git.md" icon="file-code">
+
+Fini la ligne de commande ? Non — mais VS Code t'épargne la plupart
+des commandes grâce à son panneau Source Control.
+
+</Card>
+
+</CardGroup>
+

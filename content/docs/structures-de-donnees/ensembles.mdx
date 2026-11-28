@@ -1,0 +1,123 @@
+---
+title: "Les ensembles"
+description: "Élimine les doublons et teste l'appartenance avec les opérations sur les ensembles."
+---
+> Un ensemble ne garde chaque valeur qu'une seule fois : fini les doublons, sans écrire une seule boucle.
+
+## Créer un ensemble et garantir l'unicité
+
+Un ensemble (*set*) s'écrit avec des accolades `{...}`, comme un dictionnaire mais **sans paires clé/valeur** : uniquement des valeurs uniques.
+
+```python
+tags = {"python", "ia", "python", "data"}
+
+print(tags)  # Affiche : {'python', 'ia', 'data'} (le doublon a disparu)
+```
+
+Python a automatiquement éliminé le second `"python"`. L'ordre d'affichage n'est pas garanti : un ensemble est pensé pour l'appartenance, pas pour l'ordre.
+
+L'usage le plus fréquent : dédoublonner une liste en une ligne.
+
+```python
+cities = ["paris", "lyon", "paris", "toulouse", "lyon"]
+unique_cities = set(cities)
+
+print(unique_cities)  # Affiche : {'paris', 'lyon', 'toulouse'} (ordre non garanti)
+print(len(unique_cities))  # Affiche : 3
+```
+
+<Warning>
+
+Un ensemble ne peut contenir que des valeurs *immuables* : des nombres, des chaînes, des tuples. Une liste à l'intérieur d'un ensemble lève une `TypeError`.
+</Warning>
+
+## Ajouter des éléments
+
+Un ensemble est mutable : `add()` insère une valeur, mais sans effet si elle existe déjà.
+
+```python
+visited = {"paris"}
+visited.add("lyon")
+visited.add("paris")   # Ignoré : déjà présent
+
+print(visited)  # Affiche : {'paris', 'lyon'}
+```
+
+C'est exactement le comportement voulu pour collecter des catégories rencontrées au fil d'un traitement : « vues », « erreurs », « fichiers traités ».
+
+## Tester l'appartenance avec in
+
+L'opérateur `in` vérifie si une valeur appartient à l'ensemble, très rapidement même sur de grands ensembles.
+
+```python
+allowed_roles = {"admin", "analyst"}
+
+if "admin" in allowed_roles:
+    print("Accès autorisé.")    # Exécuté
+if "guest" not in allowed_roles:
+    print("Invité non reconnu.")  # Exécuté
+```
+
+C'est plus rapide et plus lisible que de chercher dans une liste : utilise un ensemble dès que tu fais beaucoup de tests d'appartenance.
+
+## Les opérations : union, intersection, différence
+
+Les ensembles se combinent avec les opérations mathématiques : `|` (union), `&` (intersection), `-` (différence).
+
+```python
+python_users = {"amina", "thierno", "lina"}
+sklearn_users = {"thierno", "lina", "sam"}
+
+print(python_users | sklearn_users)  # Tous les membres : {'amina', 'thierno', 'lina', 'sam'}
+print(python_users & sklearn_users)  # Les deux à la fois : {'thierno', 'lina'}
+print(python_users - sklearn_users)  # Seulement côté gauche : {'amina'}
+```
+
+- `|` : tous les éléments des deux ensembles, une fois chacun.
+- `&` : les éléments présents dans les deux.
+- `-` : les éléments du premier absent du second.
+
+## Exemple : comparer deux jeux de données
+
+Un cas concret classique : savoir quelles colonnes manquent entre deux fichiers.
+
+```python
+train_columns = {"age", "salary", "city", "target"}
+test_columns = {"age", "city", "target"}
+
+missing = train_columns - test_columns
+print(f"Colonnes absentes du test : {missing}")  # Affiche : Colonnes absentes du test : {'salary'}
+```
+
+<Tip>
+
+Besoin de valeurs uniques **triées** ? Combine les deux outils : `sorted(set(cities))` renvoie une liste triée sans doublons.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+L'ensemble vide s'écrit `set()` et non `{}` : les accolades seules créent un dictionnaire vide ! Il existe aussi `symmetric_difference()` (l'opérateur `^`) pour les éléments présents dans un seul des deux ensembles.
+
+</Accordion>
+
+## À retenir
+
+- Un ensemble `{a, b}` ne contient que des valeurs uniques : il dédoublonne automatiquement.
+- `set(liste)` transforme une liste en ensemble sans doublons.
+- `add()` ajoute sans créer de doublon ; `in` teste l'appartenance rapidement.
+- `|` union, `&` intersection, `-` différence : des comparaisons en une ligne.
+- Idéal pour dédoublonner, collecter des catégories et comparer des jeux de données.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les fonctions" href="/fonctions/index.md" icon="cog">
+
+Tes données sont bien rangées : il est temps d'apprendre à les traiter avec des fonctions réutilisables.
+
+</Card>
+
+</CardGroup>
+

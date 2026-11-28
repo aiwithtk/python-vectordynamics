@@ -1,0 +1,182 @@
+---
+title: "Les erreurs courantes décryptées"
+description: "Comprendre et corriger les six erreurs Python les plus fréquentes grâce à leurs tracebacks."
+---
+> Un traceback n'est pas un reproche : c'est une carte au trésor vers le bug.
+
+## Lire un traceback
+
+Quand Python plante, il affiche un *traceback* : la liste des lignes de
+code traversées avant l'erreur, puis la dernière ligne qui donne le **type**
+et le **message** de l'erreur. Prends l'habitude de lire cette dernière
+ligne en premier, puis de remonter pour trouver la ligne fautive. Voici les
+six erreurs que tu croiseras le plus souvent.
+
+## NameError : une variable inconnue
+
+```python
+print(message)
+# Traceback (most recent call last):
+#   File "script.py", line 1, in <module>
+#     print(message)
+# NameError: name 'message' is not defined
+```
+
+**Cause :** tu utilises une variable avant de l'avoir créée — souvent une
+faute d'orthographe ou une majuscule oubliée.
+
+**Correction :**
+
+```python
+message = "Bonjour !"
+print(message)  # Affiche : Bonjour !
+```
+
+## TypeError : opération sur le mauvais type
+
+```python
+age = "25"
+print(age + 1)
+# TypeError: can only concatenate str (not "int") to str
+```
+
+**Cause :** tu mélanges des types incompatibles. Ici, une chaîne et un
+entier ne s'additionnent pas.
+
+**Correction :** convertis explicitement :
+
+```python
+age = "25"
+print(int(age) + 1)  # Affiche : 26
+```
+
+## ValueError : bon type, valeur invalide
+
+```python
+n = int("douze")
+# ValueError: invalid literal for int() with base 10: 'douze'
+```
+
+**Cause :** le type convient (une chaîne de caractères pour `int()`), mais
+le contenu ne représente pas un nombre valide.
+
+**Correction :** valide la donnée avant de convertir, ou protège la
+conversion avec `try/except ValueError` :
+
+```python
+texte = "12"
+if texte.isdigit():
+    n = int(texte)
+    print(n + 1)  # Affiche : 13
+```
+
+## KeyError : clé absente d'un dictionnaire
+
+```python
+scores = {"alice": 18}
+print(scores["bob"])
+# KeyError: 'bob'
+```
+
+**Cause :** tu demandes une clé qui n'existe pas dans le dictionnaire.
+
+**Correction :** vérifie la présence ou utilise `get()` avec une valeur
+par défaut :
+
+```python
+scores = {"alice": 18}
+print(scores.get("bob", 0))     # Affiche : 0
+print("bob" in scores)          # Affiche : False
+```
+
+## IndexError : indice hors de la liste
+
+```python
+fruits = ["pomme", "poire"]
+print(fruits[2])
+# IndexError: list index out of range
+```
+
+**Cause :** les indices commencent à 0 ; une liste de 2 éléments va de
+l'indice 0 à l'indice 1.
+
+**Correction :** reste dans les limites, ou vérifie la longueur :
+
+```python
+fruits = ["pomme", "poire"]
+print(fruits[-1])                 # Affiche : poire (dernier élément)
+print(len(fruits))                # Affiche : 2
+if len(fruits) > 2:
+    print(fruits[2])
+```
+
+## FileNotFoundError : fichier introuvable
+
+```python
+with open("notes.txt") as f:
+    print(f.read())
+# FileNotFoundError: [Errno 2] No such file or directory: 'notes.txt'
+```
+
+**Cause :** le chemin n'existe pas, ou ton programme ne s'exécute pas
+depuis le dossier que tu crois. C'est l'erreur la plus fréquente avec les
+chemins relatifs.
+
+**Correction :** vérifie le nom et le dossier courant, ou crée le fichier
+s'il manque :
+
+```python
+import os
+print(os.getcwd())  # Affiche : /home/thierno/projets (dossier courant)
+
+try:
+    with open("notes.txt") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("Pas encore de notes : je repars d'une feuille blanche.")
+```
+
+<Tip>
+
+Colle le message d'erreur exact dans ta recherche : le type plus le
+message (« TypeError: can only concatenate str... ») pointe presque
+toujours vers la bonne explication.
+</Tip>
+
+<Warning>
+
+Corriger une erreur ne veut pas dire la masquer. Avant d'ajouter un
+`try/except`, demande-toi si tu ne devrais pas plutôt corriger la
+cause (une faute de frappe, un mauvais chemin).
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Le module `traceback` et `python -i script.py` (mode interactif après
+un crash) permettent d'inspecter l'état du programme au moment de
+l'erreur. Très utile quand le bug est difficile à repérer.
+
+</Accordion>
+
+## À retenir
+
+- Lis toujours la dernière ligne du traceback : type + message de l'erreur.
+- `NameError` : variable inconnue (souvent une faute d'orthographe).
+- `TypeError` : types incompatibles ; `ValueError` : type bon, contenu invalide.
+- `KeyError` et `IndexError` : clé ou indice inexistant ; vérifie avant d'accéder.
+- `FileNotFoundError` : chemin erroné ou dossier courant inattendu.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les classes" href="/avance/classes/index.md" icon="puzzle-piece">
+
+Maintenant que ton code sait tomber en douceur, découvre comment
+organiser tes données et fonctions en objets avec les classes.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,97 @@
+---
+title: "Qu'est-ce que programmer ?"
+description: "Découvrir ce qu'est un algorithme et comment la machine exécute tes instructions, ligne par ligne."
+---
+> Programmer, c'est donner des instructions précises à une machine très obéissante... et très littérale.
+
+## Une recette de cuisine
+
+Imagine que tu expliques à un ami comment préparer des œufs au plat. Tu dois
+lui donner chaque étape dans le bon ordre : « prends une poêle », « casse deux
+œufs », « fais cuire deux minutes ». Si tu oublies une étape ou tu mélanges
+l'ordre, le plat est raté.
+
+Un **algorithme**, c'est exactement cela : une suite d'instructions ordonnées
+et non ambiguës qui transforme une situation de départ en un résultat attendu.
+La différence avec ton ami ? La machine n'improvise jamais. Elle exécute
+littéralement ce que tu écris, même si ce que tu écris n'a pas de sens pour
+elle. C'est la principale source d'erreurs chez les débutants.
+
+```text
+Algorithme : saluer un utilisateur
+1. Demander le prénom de l'utilisateur
+2. Construire le message « Bonjour » suivi du prénom
+3. Afficher le message
+```
+
+Cet algorithme en trois étapes peut s'écrire dans n'importe quel langage. En
+Python, il tient en deux lignes — mais la logique resterait la même en anglais,
+en pseudocode ou dans un autre langage de programmation.
+
+## Exécution ligne par ligne
+
+Python exécute un programme **de haut en bas**, une ligne à la fois. Chaque
+ligne est lue, comprise, puis exécutée avant de passer à la suivante :
+
+```python
+name = "Thierno"           # Ligne 1 : mémorise la valeur "Thierno"
+print(f"Bonjour {name} !") # Ligne 2 : affiche le message
+length = len(name)         # Ligne 3 : compte les lettres du prénom
+print(length)              # Ligne 4 : Affiche : 7
+```
+
+Observe bien l'ordre : la ligne 1 doit s'exécuter avant la ligne 2, sinon
+`name` n'existerait pas encore et Python signalerait une erreur. Cet ordre
+strict est une excellente nouvelle : pour comprendre un programme, tu peux
+toujours le « simuler » mentalement, ligne par ligne, en suivant ce que chaque
+variable contient à ce moment précis.
+
+<Tip>
+
+Pour suivre une exécution, note sur papier la valeur de chaque variable
+après chaque ligne. Cette technique, appelée *trace* ou *exécution à la
+main*, débloque la majorité des bugs de débutant.
+</Tip>
+
+## La machine n'est pas magique
+
+Trois conséquences directes de la nature « littérale » de l'ordinateur :
+
+- Tu dois lui donner **toutes** les instructions : elle ne déduit rien.
+- Tu dois les donner **dans le bon ordre** : elle ne réordonne rien.
+- Tu dois les écrire **parfaitement** : une faute de frappe suffit à bloquer
+  l'exécution.
+
+Bonne nouvelle : en cas d'erreur, Python s'arrête et t'explique ce qui s'est
+mal passé. Apprendre à lire ces messages est une compétence à part entière,
+que nous verrons très bientôt.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Python est un langage *interprété* : un programme appelé interpréteur lit
+ton code et l'exécute directement, sans étape de compilation préalable
+comme en C ou en Rust. C'est ce qui rend le langage si accessible pour
+commencer, au prix d'une vitesse d'exécution généralement moindre.
+
+</Accordion>
+
+## À retenir
+
+- Un algorithme est une suite ordonnée d'instructions sans ambiguïté.
+- L'analogie de la recette de cuisine aide à concevoir un programme avant de l'écrire.
+- Python exécute le code de haut en bas, une ligne à la fois.
+- La machine fait exactement ce que tu écris, pas ce que tu voulais écrire.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="La syntaxe de Python" href="/bases/syntaxe.md" icon="circle-arrow-right">
+
+Maintenant que tu sais ce qu'est un programme, découvre les règles d'écriture que Python impose.
+
+</Card>
+
+</CardGroup>
+

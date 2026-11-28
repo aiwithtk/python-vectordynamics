@@ -1,0 +1,144 @@
+---
+title: "Organiser son code"
+description: "Découpe ton programme en fonctions réutilisables et modules, et comprends le rôle de if __name__ == \"__main__\" dans un projet propre."
+---
+> Un bon programme se lit comme un sommaire : chaque fonction est un chapitre, chaque module un thème.
+
+## Découper en fonctions réutilisables
+
+Quand un script grandit, son point faible se reconnaît d'un signe : des blocs de code copiés-collés, légèrement modifiés. La règle d'or est **DRY** (*Don't Repeat Yourself*) : tout ce qui apparaît deux fois mérite une fonction. Une bonne fonction fait **une seule chose**, porte un nom qui la décrit, et documente ses attentes :
+
+```python
+def charger_donnees(chemin):
+    """Lit un fichier JSON et renvoie la liste d'enregistrements."""
+    import json
+    from pathlib import Path
+
+    with open(Path(chemin), "r", encoding="utf-8") as fichier:
+        return json.load(fichier)
+
+
+def moyenne_champ(donnees, champ):
+    """Calcule la moyenne numérique d'un champ dans une liste de dicts."""
+    valeurs = [item[champ] for item in donnees if champ in item]
+    if not valeurs:
+        return None
+    return sum(valeurs) / len(valeurs)
+```
+
+Chaque fonction est désormais testable et réutilisable seule. Le programme principal devient une suite d'appels lisibles :
+
+```python
+donnees = charger_donnees("data/cours.json")
+print(f"Durée moyenne : {moyenne_champ(donnees, 'duree_min'):.0f} min")
+```
+
+<Tip>
+
+Si tu ne peux pas décrire ce que fait une fonction en une phrase courte, elle fait trop de choses : découpe-la en deux.
+</Tip>
+
+## Regrouper en modules
+
+Au-delà de quelques fonctions, un fichier unique devient ingérable. On regroupe le code par **thème** dans des modules — exactement comme les modules standards `math` ou `json` que tu importes déjà. Dans le squelette du projet, chaque fichier de `src/` est un module :
+
+```text
+src/
+├── __init__.py
+├── chargement.py    # Tout ce qui lit les données
+└── analyse.py       # Tout ce qui les traite
+```
+
+```python
+# src/chargement.py
+import json
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent.parent  # La racine du projet
+
+
+def charger_json(nom_fichier):
+    """Lit un fichier JSON du dossier data/ et renvoie son contenu."""
+    chemin = BASE_DIR / "data" / nom_fichier
+    with open(chemin, "r", encoding="utf-8") as fichier:
+        return json.load(fichier)
+```
+
+```python
+# main.py
+from src.chargement import charger_json
+from src.analyse import moyenne_champ
+
+donnees = charger_json("cours.json")
+print(moyenne_champ(donnees, "duree_min"))
+```
+
+Chaque module a une responsabilité claire : pour corriger le chargement, tu sais que tout est dans `chargement.py`.
+
+## if __name__ == "__main__"
+
+Il reste une question : un module peut à la fois être **importé** par d'autres fichiers et **exécuté** directement avec `python src/analyse.py`. Comment avoir un code qui ne s'exécute que dans le second cas ? Python met dans `__name__` la valeur `"__main__"` quand un fichier est exécuté directement, et le nom du module quand il est importé. D'où la structure canonique :
+
+```python
+# src/analyse.py
+def moyenne_champ(donnees, champ):
+    """Calcule la moyenne numérique d'un champ."""
+    valeurs = [item[champ] for item in donnees if champ in item]
+    return sum(valeurs) / len(valeurs) if valeurs else None
+
+
+if __name__ == "__main__":
+    # Ne s'exécute QUE si on lance : python src/analyse.py
+    donnees_test = [{"duree_min": 20}, {"duree_min": 40}]
+    print(moyenne_champ(donnees_test, "duree_min"))  # Affiche : 30.0
+```
+
+Ce bloc sert de **mini-zone de test** : tu peux essayer ta fonction sans déclencher d'effet quand un autre fichier importe le module. C'est aussi la norme pour les points d'entrée comme `main.py` :
+
+```python
+# main.py
+from src.chargement import charger_json
+from src.analyse import moyenne_champ
+
+
+def main():
+    donnees = charger_json("cours.json")
+    print(f"Durée moyenne : {moyenne_champ(donnees, 'duree_min'):.0f} min")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+<Warning>
+
+Évite les imports circulaires : si `analyse.py` importe `chargement.py` et que celui-ci importe `analyse.py` en retour, Python peut lever une `ImportError`. La solution est d'extraire le code partagé dans un troisième module (par exemple `utils.py`).
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Les imports relatifs (`from .chargement import charger_json`) sont une variante élégante à l'intérieur d'un package, mais ils ne fonctionnent que si le module est importé en tant que package — pas si on exécute le fichier directement. Reste avec des imports absolus (`from src.chargement import ...`) tant que tu n'en ressens pas le besoin.
+
+</Accordion>
+
+## À retenir
+
+- Une fonction fait une seule chose, porte un nom descriptif, et élimine la duplication (DRY).
+- Un module regroupe les fonctions d'un même thème dans un fichier de `src/`.
+- `if __name__ == "__main__":` sépare le code à exécuter directement du code destiné à être importé.
+- Ce bloc sert de zone de test rapide pour tes fonctions.
+- Le point d'entrée `main.py` définit une fonction `main()` puis l'appelle sous le garde-fou.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Gestion des erreurs" href="/avance/gestion-erreurs/index.md" icon="scale-balanced">
+
+Ton code est bien rangé : la prochaine étape est de le rendre solide face à l'imprévu, avec le chapitre sur les erreurs et les exceptions.
+
+</Card>
+
+</CardGroup>
+

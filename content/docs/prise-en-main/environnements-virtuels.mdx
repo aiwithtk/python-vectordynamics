@@ -1,0 +1,142 @@
+---
+title: "Environnements virtuels"
+description: "Pourquoi isoler les projets, créer et activer un environnement virtuel avec venv sur chaque système, puis le désactiver."
+---
+> Chaque projet son monde : les environnements virtuels évitent que les
+> dépendances d'un projet cassent celles d'un autre.
+
+## Pourquoi isoler les projets
+
+Imagine : ton projet A utilise la bibliothèque `requests` version 2.28,
+le projet B en exige la version 2.31. Si tout est installé au même endroit,
+installer l'une casse l'autre. C'est le cauchemar classique appelé
+« l'enfer des dépendances ».
+
+Un **environnement virtuel** est une copie isolée de Python, propre à un
+projet. Les packages que tu y installes ne concernent que lui :
+
+```text
+mon-projet-a/
+├── .venv/          ← son Python et SES packages
+└── analyse.py
+
+mon-projet-b/
+├── .venv/          ← un autre Python, D'AUTRES packages
+└── robot.py
+```
+
+C'est le standard professionnel : tout développeur Python travaille ainsi,
+et le cours utilisera un venv dans chaque projet à partir de maintenant.
+
+## Créer l'environnement
+
+Place-toi dans le dossier de ton projet (le terminal intégré de VS Code y
+est déjà) et lance :
+
+```bash
+python3 -m venv .venv
+```
+
+Décomposition : `-m venv` demande d'exécuter le module `venv`, et `.venv`
+est le nom du dossier qui sera créé — la convention quasi universelle (le
+point initial le masque dans les affichages). Ce dossier contient tout :
+ne le modifie pas à la main, ne l'envoie pas à personne.
+
+## Activer l'environnement
+
+Créer ne suffit : il faut *activer* le venv pour que le terminal l'utilise.
+La commande dépend de ton système — choisis ton onglet :
+
+<Tabs>
+<Tab title="Windows (PowerShell)">
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Si PowerShell refuse avec une erreur de « scripts désactivés », lance
+une seule fois :
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+puis réessaie.
+
+</Tab>
+<Tab title="macOS">
+
+```bash
+source .venv/bin/activate
+```
+
+</Tab>
+<Tab title="Linux">
+
+```bash
+source .venv/bin/activate
+```
+
+</Tab>
+</Tabs>
+
+Vérification : le nom `(.venv)` apparaît au début de ta ligne de terminal.
+C'est le signe que tout ce que tu installes désormais va dans le venv du
+projet, et nulle part ailleurs.
+
+```text
+(.venv) user@machine mon-premier-projet %
+```
+
+## Désactiver l'environnement
+
+Pour sortir du venv (quand tu changes de projet, par exemple) :
+
+```bash
+deactivate
+```
+
+Le préfixe `(.venv)` disparaît : tu es revenu au Python global.
+
+<Tip>
+
+Ouvre VS Code dans le dossier du projet *après* avoir créé le venv :
+VS Code le détecte et l'utilise automatiquement pour exécuter tes
+scripts et te proposer l'autocomplétion correcte.
+</Tip>
+
+<Warning>
+
+Le venv n'est pas portable : il ne se copie pas d'une machine à l'autre.
+Ce qui se transmet, c'est la *liste* des packages (fichier
+`requirements.txt`) — le sujet de la page suivante.
+</Warning>
+
+<Info>
+**L'alternative moderne**
+
+
+L'outil **uv** (docs.astral.sh/uv) crée et gère les environnements
+virtuels bien plus vite que `venv`. Une fois les bases comprises avec
+`venv`, tu pourras y passer : les concepts sont identiques.
+</Info>
+
+## À retenir
+
+- Un venv isole les packages de chaque projet : fin des conflits de versions.
+- Création : `python3 -m venv .venv`, dans le dossier du projet.
+- Activation : `.venv\Scripts\Activate.ps1` (Windows) ou `source .venv/bin/activate`.
+- Le préfixe `(.venv)` au terminal confirme l'activation ; `deactivate` en sort.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Packages avec pip" href="/prise-en-main/packages-pip.md" icon="box">
+
+Installer des bibliothèques depuis PyPI, dans ton venv propre.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,117 @@
+---
+title: "Les paramètres"
+description: "Maîtrise les arguments positionnels, nommés et les valeurs par défaut."
+---
+> Bien passer des arguments à une fonction, c'est savoir parler sa langue : position, nom, valeurs par défaut.
+
+## Arguments positionnels
+
+Le mode par défaut : les arguments sont associés aux paramètres **dans l'ordre** où tu les écris.
+
+```python
+def describe(name, accuracy):
+    print(f"{name} atteint une précision de {accuracy}")
+
+describe("tree", 0.88)   # Affiche : tree atteint une précision de 0.88
+```
+
+Le premier argument remplit le premier paramètre, le second le second. Simple, mais fragile : si tu inverses, Python ne le devine pas toujours.
+
+```python
+describe(0.88, "tree")   # Affiche : 0.88 atteint une précision de tree
+```
+
+Pas d'erreur de syntaxe, mais un résultat absurde. D'où l'intérêt des arguments nommés.
+
+## Arguments nommés
+
+En précisant `parametre=valeur` à l'appel, tu peux passer les arguments dans n'importe quel ordre, et le code devient auto-documenté.
+
+```python
+def describe(name, accuracy):
+    print(f"{name} atteint une précision de {accuracy}")
+
+describe(accuracy=0.88, name="tree")   # Affiche : tree atteint une précision de 0.88
+```
+
+Ici, aucun doute possible sur ce que signifie `0.88`. Tu rencontreras ce style partout dans les bibliothèques d'IA :
+
+```python
+# Style nommé, très lisible (exemple générique)
+train_model(model="tree", max_depth=5, verbose=True)
+```
+
+<Tip>
+
+Utilise des arguments positionnels pour les paramètres évidents et courts, et des arguments nommés dès qu'une valeur booléenne ou un nombre pourrait prêter à confusion.
+</Tip>
+
+## Valeurs par défaut
+
+Un paramètre peut avoir une valeur par défaut : si l'appelant ne la fournit pas, la valeur par défaut s'applique.
+
+```python
+def train(name, epochs=10):
+    print(f"Entraînement de {name} pendant {epochs} époques")
+
+train("knn")                # Utilise la valeur par défaut : ... pendant 10 époques
+train("knn", epochs=30)     # Surcharge : ... pendant 30 époques
+```
+
+La fonction reste simple à appeler tout en offrant des options. C'est le mécanisme que les bibliothèques utilisent pour leurs dizaines de réglages facultatifs.
+
+<Warning>
+
+Une valeur par défaut mutable (liste, dictionnaire) est partagée entre tous les appels, ce qui provoque des bugs surprenants. Préfère `None` par défaut, puis crée la structure dans le corps :
+
+```python
+def add_result(results=None):
+    if results is None:
+        results = []        # Une liste neuve à chaque appel
+    results.append("ok")
+    return results
+```
+</Warning>
+
+## L'ordre à respecter
+
+Python impose un ordre : d'abord les paramètres **positionnels**, ensuite ceux avec **valeur par défaut**. À l'appel, les arguments positionnels doivent précéder les nommés.
+
+```python
+def report(title, count=0, unit="items"):
+    print(f"{title} : {count} {unit}")
+
+report("Dataset", 120)                # OK : title positionnel, count positionnel
+report("Dataset", count=120, unit="lignes")  # OK : tout nommé après title
+# report(count=120, "Dataset")        # ERREUR : positionnel après nommé
+```
+
+En résumé : positionnel d'abord, nommé ensuite, et les paramètres à valeur par défaut toujours placés après ceux sans valeur par défaut dans la définition.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Tu verras parfois `*args` et `**kwargs` dans les signatures : ils permettent d'accepter un nombre quelconque d'arguments positionnels ou nommés. Utile surtout pour écrire des fonctions d'enrobage ; pour l'instant, des paramètres explicites restent plus lisibles.
+
+</Accordion>
+
+## À retenir
+
+- Les arguments positionnels se mappent sur les paramètres par leur ordre.
+- `parametre=valeur` à l'appel rend l'ordre libre et le code auto-documenté.
+- Une valeur par défaut rend un paramètre facultatif.
+- Évite les valeurs par défaut mutables : préfère `None` puis une création dans le corps.
+- Ordre imposé : positionnels avant nommés, sans défaut avant avec défaut.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les valeurs de retour" href="/fonctions/valeurs-retour.md" icon="arrow-up">
+
+Une fonction qui reçoit, c'est bien ; une fonction qui renvoie un résultat, c'est mieux.
+
+</Card>
+
+</CardGroup>
+

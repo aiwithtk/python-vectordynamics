@@ -1,0 +1,123 @@
+---
+title: "Analyser des données"
+description: "Exploite une liste de dictionnaires venue d'une API avec des boucles et des statistiques simples, puis découvre pandas et matplotlib en un coup d'œil."
+---
+> Récupérer des données, c'est la moitié du travail : la valeur naît quand tu arrives à en tirer des chiffres et des graphiques.
+
+## L'API renvoie une liste de dictionnaires
+
+Prenons l'exemple de la page précédente : l'API de test [JSONPlaceholder](https://jsonplaceholder.typicode.com) renvoie des utilisateurs sous forme d'une **liste de dictionnaires**. Cette structure est le pain quotidien du travail de données :
+
+```python
+import requests
+
+reponse = requests.get("https://jsonplaceholder.typicode.com/users", timeout=10)
+users = reponse.json()  # Liste de dictionnaires
+
+print(users[0])
+# Affiche : {'id': 1, 'name': 'Leanne Graham', 'username': 'Bret', ...}
+```
+
+Chaque dictionnaire représente un *enregistrement* (une ligne d'un tableau), et chaque clé représente une *colonne*. Tout ce que tu sais sur les boucles et les dictionnaires s'applique désormais à des données réelles.
+
+## Boucler et filtrer
+
+```python
+# Construire une liste simple à partir des enregistrements
+noms = [user["name"] for user in users]
+print(noms[0])  # Affiche : Leanne Graham
+
+# Filtrer avec une condition
+longs_noms = [user for user in users if len(user["name"]) > 15]
+print(f"{len(longs_noms)} noms dépassent 15 caractères.")  # Affiche : 5 noms...
+```
+
+Ici le filtrage se fait avec une compréhension de liste : pour chaque dictionnaire de la liste, on garde celui qui satisfait la condition. C'est le même mécanisme qu'avec une liste de nombres ordinaires.
+
+## Statistiques simples
+
+Pour un exemple plus parlant, imaginons une API de cours en ligne qui renvoie des articles avec un champ `price` :
+
+```python
+import requests
+
+reponse = requests.get("https://jsonplaceholder.typicode.com/posts", timeout=10)
+posts = reponse.json()
+
+# Longueur de chaque titre : une liste de nombres à analyser
+longueurs = [len(post["title"]) for post in posts]
+
+print(f"Nombre d'articles : {len(longueurs)}")   # Affiche : 100
+print(f"Maximum : {max(longueurs)}")             # Affiche : 64
+print(f"Minimum : {min(longueurs)}")             # Affiche : 16
+print(f"Total : {sum(longueurs)}")               # Affiche : 2664
+
+moyenne = sum(longueurs) / len(longueurs)  # Toujours diviser par len() !
+print(f"Moyenne : {moyenne:.1f}")                 # Affiche : 26.6
+```
+
+Le trio `max` / `min` / `sum` répond déjà à beaucoup de questions concrètes. La **moyenne** n'a pas de fonction dédiée en Python de base : tu la calcules avec `sum(...) / len(...)`, en veillant à ce que la liste ne soit pas vide.
+
+<Tip>
+
+Avant tout calcul, affiche un échantillon de tes données (`print(donnees[:2])`) et leur taille (`len(donnees)`). La moitié des surprises vient d'une structure différente de celle qu'on imaginait.
+</Tip>
+
+## Un aperçu de pandas et matplotlib
+
+Quand les données grossissent, les pros passent à deux packages dédiés : **pandas** organise les données dans un tableau intelligent (le *DataFrame*), et **matplotlib** dessine des graphiques. Un exemple minimal pour te donner un avant-goût :
+
+```bash
+pip install pandas matplotlib
+```
+
+```python
+import matplotlib.pyplot as plt
+import pandas as pd
+import requests
+
+reponse = requests.get("https://jsonplaceholder.typicode.com/posts", timeout=10)
+df = pd.DataFrame(reponse.json())       # La liste de dicts devient un tableau
+
+print(df["userId"].value_counts().head())  # Comptage par colonne
+print(df["title"].str.len().mean())         # Moyenne des longueurs de titres
+
+# Un graphique en trois lignes : longueurs des titres des 10 premiers posts
+df["title"].str.len().head(10).plot(kind="bar")
+plt.show()
+```
+
+Avec pandas, `df["userId"].value_counts()` remplace une boucle de comptage de dix lignes, et `.mean()` remplace ton calcul de moyenne manuel. Le graphique est produit par une seule ligne. Nous y reviendrons en profondeur dans la partie **Analyse de données** du cours.
+
+<Warning>
+
+Les champs d'une API peuvent être absents pour certains enregistrements. Si `post["title"]` lève une `KeyError`, utilise `post.get("title", "")` pour fournir une valeur par défaut.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Le package `statistics` de la bibliothèque standard offre aussi `statistics.mean`, `median` et `stdev`. C'est un bon compromis quand tu ne veux pas encore installer pandas mais que `sum/len` commence à te limiter.
+
+</Accordion>
+
+## À retenir
+
+- Une API renvoie typiquement une liste de dictionnaires : chaque dict est un enregistrement.
+- Les compréhensions de liste transforment et filtrent les enregistrements en une ligne.
+- `len`, `max`, `min`, `sum` et `sum/len` suffisent pour des statistiques de base.
+- pandas manipule des tableaux, matplotlib dessine : deux packages à connaître dès maintenant.
+- Utilise `dict.get(cle, defaut)` pour résister aux champs manquants.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Python pratique" href="/python-pratique/index.md" icon="folder-open">
+
+Tu sais programmer, tu sais appeler une API : place au vrai travail d'ingénieur — organiser ton code en projet propre et durable.
+
+</Card>
+
+</CardGroup>
+

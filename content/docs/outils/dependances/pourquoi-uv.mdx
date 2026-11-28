@@ -1,0 +1,75 @@
+---
+title: "Pourquoi uv"
+description: "Les limites de pip et venv, et ce qu'apporte uv, l'outil moderne de gestion de projet Python."
+---
+> pip et venv t'ont bien servi jusqu'ici. Mais ils te demandent d'orchestrer plusieurs outils pour une seule tâche : uv les réunit en un seul.
+
+Sur tes premiers projets, le rituel était le suivant : `python -m venv .venv` pour créer l'environnement, l'activer avec `source .venv/bin/activate` (ou un chemin différent sur Windows), installer `pip install requests`, puis noter les versions à la main dans un `requirements.txt` pour que quelqu'un d'autre puisse recréer le projet. Chaque étape est simple, mais leur enchaînement est fragile : il y a toujours une étape qu'on oublie, surtout quand on débute.
+
+## Les limites de pip et venv
+
+Trois frictions reviennent en permanence :
+
+- **La lenteur.** pip résout les dépendances et télécharge les packages séquentiellement. Sur un projet avec beaucoup de packages (typique en IA : numpy, pandas, bibliothèques de modèles), chaque installation prend des dizaines de secondes, voire des minutes.
+- **Les outils multiples.** Environnement virtuel, installation, gel des versions : trois outils et trois commandes pour un seul besoin. Et l'activation de l'environnement (`source .venv/bin/activate` sur macOS/Linux, `.venv\Scripts\activate` sur Windows) diffère selon le système — un piège classique.
+- **La mémoire fragile.** `pip freeze > requirements.txt` capture les versions installées, mais rien ne te force à le refaire après chaque installation. Le fichier finit souvent désynchronisé du code réel : un collègue qui l'installe obtient un projet différent du tien.
+
+Résultat : le fameux « ça marche sur ma machine ». Le problème n'est pas pip en soi — c'est que l'outillage repose sur ta discipline plutôt que sur le projet.
+
+## Ce qu'est uv
+
+**uv** est un outil unique, écrit en Rust et très rapide, qui gère le cycle de vie complet d'un projet Python : création du projet, environnement virtuel, ajout de dépendances, exécution du code, synchronisation de la machine au projet. Il est devenu en quelques années le standard monté par de nombreux projets open source.
+
+Son principe clé : le projet se **décrit** dans un fichier (`pyproject.toml`), et uv fait correspondre la machine réelle à cette description. Tu n'actives plus d'environnement à la main, tu ne maintiens plus de `requirements.txt` à la main.
+
+## Ce qu'il remplace
+
+Chaque habitude pip/venv a son équivalent uv, en plus court :
+
+| Besoin | Avec pip et venv | Avec uv |
+|---|---|---|
+| Créer le projet | mkdir + venv à la main | `uv init` |
+| Ajouter un package | `pip install X` puis freeze | `uv add X` |
+| Lancer un script | activer venv, puis `python main.py` | `uv run main.py` |
+| Installer sur une nouvelle machine | recréer venv, `pip install -r ...` | `uv sync` |
+
+L'installation d'un package passe d'une dizaine de secondes à une fraction de seconde dans la plupart des cas, grâce à un cache local et une résolution parallèle des dépendances.
+
+<Info>
+**pip reste utile**
+
+
+uv ne supprime pas pip de Python : tu le rencontreras partout (documentation, tutoriels, `pip install` dans les README). Saisir pip reste une compétence utile ; uv est simplement plus rigoureux et plus rapide pour **organiser un projet**.
+</Info>
+
+<Tip>
+
+Retiens la règle de décision : un script de quelques lignes que tu jetteras ? pip suffit. Un projet que tu vas faire évoluer, versionner sur GitHub, ou partager ? Utilise uv dès la première minute.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+uv sait aussi installer et gérer les versions de Python lui-même, et exécuter des scripts isolés avec leurs dépendances en une commande (`uv run --with requests script.py`). Ce sont des fonctions avancées : les quatre commandes de la page suivante suffisent pour démarrer.
+
+</Accordion>
+
+## À retenir
+
+- pip et venv demandent d'orchestrer plusieurs outils et de maintenir un `requirements.txt` à la main.
+- uv unifie création, dépendances, exécution et synchronisation en un outil très rapide.
+- Le projet se décrit dans `pyproject.toml` ; la machine se synchronise avec une seule commande.
+- uv coexiste avec pip : utilise-le pour tes nouveaux projets sans casser les anciens.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Utiliser uv au quotidien" href="/outils/dependances/utiliser-uv.md" icon="circle-arrow-right">
+
+Les quatre commandes de ton nouveau quotidien : `uv init`, `uv add`, `uv run`, `uv sync`.
+
+</Card>
+
+</CardGroup>
+

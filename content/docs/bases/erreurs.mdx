@@ -1,0 +1,109 @@
+---
+title: "Lire et corriger les erreurs"
+description: "Apprendre à décoder une traceback, distinguer les erreurs de syntaxe des erreurs d'exécution et déboguer méthodiquement."
+---
+> Une erreur n'est pas un échec : c'est Python qui te dit, en détail, ce qui ne va pas.
+
+## Anatomie d'une traceback
+
+Quand un programme plante, Python affiche une **traceback** (« trace d'exécution »).
+Elle se lit du bas vers le haut : la dernière ligne est l'erreur elle-même,
+les lignes au-dessus racontent le chemin parcouru pour y arriver.
+
+```text
+Traceback (most recent call last):
+  File "salaires.py", line 4, in <module>
+    total = hours * rate
+            ~~~~~ ^~~~~
+TypeError: can't multiply sequence by non-int of type 'float'
+```
+
+Trois informations essentielles à repérer :
+
+- **Le numéro de ligne** (`line 4`) : l'endroit exact où l'exécution s'est arrêtée.
+- **Le type d'erreur** (`TypeError`) : la famille du problème.
+- **Le message** : l'explication en anglais, souvent très concrète.
+
+Python t'affiche aussi la ligne fautive et, depuis les versions récentes, un
+symbole `^` pointant l'expression précise qui pose problème.
+
+## SyntaxError contre erreur d'exécution
+
+Il existe deux grandes familles d'erreurs, et elles ne se produisent pas au
+même moment :
+
+- **`SyntaxError`** : Python refuse même de démarrer, car ton code n'est pas
+  écrit dans le langage (parenthèse oubliée, mauvaise indentation). Rien ne
+  s'exécute.
+- **Erreur d'exécution** : le programme démarre, puis s'arrête à la ligne
+  fautive (`NameError`, `TypeError`, `ValueError`...). Le code est bien formé,
+  mais une opération est impossible à réaliser.
+
+```python
+print("Bonjour"        # SyntaxError : parenthèse jamais fermée
+
+print(nmae)            # NameError : la variable n'existe pas (faute de frappe)
+print("5" * 2.5)       # TypeError : types incompatibles pour l'opération
+```
+
+<Tip>
+
+Une `SyntaxError` se corrige en relisant la ligne indiquée **et celle du
+dessus** : l'oubli le plus fréquent est sur la ligne précédente (une
+parenthèse ou un `:` manquant).
+</Tip>
+
+## Les erreurs les plus courantes
+
+| Type | Cause typique | Premier réflexe |
+|---|---|---|
+| `SyntaxError` / `IndentationError` | faute d'écriture, mauvais alignement | vérifier la ligne et la précédente |
+| `NameError` | variable mal orthographiée ou pas encore créée | vérifier l'orthographe et l'ordre du code |
+| `TypeError` | opération sur des types incompatibles | afficher les types avec `type(...)` |
+| `ValueError` | valeur inappropriée (ex. `int("abc")`) | vérifier le contenu de la valeur |
+| `IndexError` | accès hors des limites d'une liste | vérifier la longueur avec `len(...)` |
+
+## La démarche de débogage
+
+Face à une erreur, applique toujours le même procédé, dans l'ordre :
+
+1. **Lis le message jusqu'au bout** — ne pars pas dans les modifications au hasard.
+2. **Va à la ligne indiquée** et affiche la valeur des variables concernées avec `print`.
+3. **Formule une hypothèse** : « je pense que `rate` est une chaîne au lieu d'un nombre ».
+4. **Teste l'hypothèse** avec un `print(type(rate))`, puis corrige.
+5. **Relance et recommence**, une erreur à la fois.
+
+<Warning>
+
+Ne corrige jamais plusieurs choses en même temps : tu ne saurais plus ce
+qui a débloqué la situation. Une hypothèse, une modification, une relance.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Quand un programme ne plante pas mais produit un mauvais résultat, on
+parle de *bug logique*. La technique du `print` sur les variables
+intermédiaires reste ton meilleur outil pour le repérer.
+
+</Accordion>
+
+## À retenir
+
+- Une traceback se lit du bas vers le haut : type, message, puis ligne.
+- `SyntaxError` empêche le démarrage ; une erreur d'exécution survient en cours de route.
+- Mémoriser les erreurs courantes (`NameError`, `TypeError`...) accélère le diagnostic.
+- Déboguer = lire, localiser, émettre une hypothèse, tester — jamais modifier au hasard.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Bien formater son code" href="/bases/formatage.md" icon="circle-arrow-right">
+
+Un code bien formaté évite déjà une bonne partie des erreurs de syntaxe.
+
+</Card>
+
+</CardGroup>
+

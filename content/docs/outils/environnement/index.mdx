@@ -1,0 +1,31 @@
+---
+title: "Variables d'environnement"
+description: "Apprends à stocker des secrets et des réglages hors de ton code, grâce aux variables d'environnement et aux fichiers .env."
+---
+> Ton code ne doit jamais contenir de mot de passe. Voici où le mettre à la place.
+
+Certaines informations ne sont pas du code : une clé d'API, un mot de passe de base de données, un chemin de dossier qui change selon la machine. Les variables d'environnement existent justement pour les garder à part. Elles vivent dans le système d'exploitation, pas dans tes fichiers, et Python sait les lire.
+
+## Ce que tu vas apprendre
+
+<CardGroup cols={2}>
+
+<Card title="Les variables d'environnement" href="/outils/environnement/variables-environnement.md" icon="key">
+
+Comprendre `os.environ`, définir une variable sur Windows, macOS et Linux, et donner une clé d'API à ton programme sans l'écrire dans le code.
+
+</Card>
+
+<Card title="Les fichiers .env" href="/outils/environnement/fichiers-env.md" icon="file-code">
+
+Aller plus loin avec `python-dotenv` : un fichier `.env` par projet, des valeurs faciles à modifier, et les bonnes pratiques pour ne rien publier sur GitHub.
+
+</Card>
+
+</CardGroup>
+
+
+<Tip>
+
+Ces deux pages se suivent : commence par les variables d'environnement pour comprendre le concept, puis passe aux fichiers `.env` pour l'utiliser tous les jours dans tes projets.
+</Tip>

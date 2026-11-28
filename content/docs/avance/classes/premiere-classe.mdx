@@ -1,0 +1,118 @@
+---
+title: "Ta première classe"
+description: "Créer une classe avec class, définir __init__, comprendre self et instancier des objets."
+---
+> Décrire une fois, créer mille fois : voilà la promesse des classes.
+
+## Le mot-clé class
+
+Une **classe** est un plan qui décrit les données (*attributs*) et les
+actions (*méthodes*) d'un objet. Par convention, son nom commence par une
+majuscule et suit le style `CapitalizeWords` :
+
+```python
+class Student:
+    pass  # Classe vide, pour l'instant
+```
+
+Créer un objet à partir d'une classe s'appelle **instancier** : on dit que
+l'objet est une *instance* de la classe.
+
+```python
+student = Student()   # Instanciation : création d'un objet
+print(type(student))  # Affiche : <class '__main__.Student'>
+```
+
+## __init__ : le constructeur
+
+La méthode `__init__` est appelée **automatiquement** à chaque
+instanciation. C'est là que tu prépares l'objet : tu lui donnes ses valeurs
+de départ.
+
+```python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name      # attribut d'instance
+        self.grade = grade    # attribut d'instance
+        self.skills = []      # chaque étudiant commence avec une liste vide
+```
+
+## self : l'objet en cours
+
+`self` représente **l'objet que l'on est en train de créer ou d'utiliser**.
+C'est le premier paramètre de chaque méthode, mais Python le remplit tout
+seul à l'appel : tu ne le passes jamais explicitement.
+
+```python
+class Student:
+    def __init__(self, name, grade):
+        self.name = name
+        self.grade = grade
+
+student_a = Student("Thierno", 14)   # self = student_a
+student_b = Student("Awa", 16)       # self = student_b
+
+print(student_a.name)  # Affiche : Thierno
+print(student_b.name)  # Affiche : Awa
+```
+
+Chaque instance possède **ses propres attributs** : modifier
+`student_a.grade` ne change pas `student_b.grade`. C'est la différence
+essentielle entre un objet et une simple variable globale.
+
+## Accéder aux attributs
+
+La syntaxe `objet.attribut` fonctionne en lecture comme en écriture :
+
+```python
+student = Student("Awa", 16)
+print(student.grade)   # Affiche : 16
+
+student.grade = 17     # Modification directe
+print(student.grade)   # Affiche : 17
+```
+
+<Tip>
+
+Si un attribut n'existe pas encore, tu peux l'ajouter après coup
+(`student.city = "Dakar"`), mais il vaut mieux déclarer tous les
+attributs dans `__init__` : le plan reste lisible.
+</Tip>
+
+<Warning>
+
+Oublier `self` dans la définition d'une méthode est l'erreur n°1 :
+`def __init__(name, grade)` provoquera un `TypeError` à
+l'instanciation, car Python passe l'objet en premier argument.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Quand tu écris `Student("Thierno", 14)`, Python appelle en réalité
+d'abord `__new__` pour créer l'objet, puis `__init__` pour
+l'initialiser. Tu n'auras presque jamais besoin de redéfinir `__new__`.
+
+</Accordion>
+
+## À retenir
+
+- `class NomClasse:` définit un plan ; l'instanciation crée un objet.
+- `__init__` initialise l'objet ; elle est appelée automatiquement.
+- `self` désigne l'instance en cours ; Python le fournit automatiquement.
+- Chaque instance possède ses propres valeurs d'attributs.
+- On accède aux attributs avec la syntaxe `objet.attribut`.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Méthodes et attributs" href="/avance/classes/methodes-attributs.md" icon="cog">
+
+Maintenant que tes objets existent, donne-leur des comportements
+avec les méthodes d'instance.
+
+</Card>
+
+</CardGroup>
+

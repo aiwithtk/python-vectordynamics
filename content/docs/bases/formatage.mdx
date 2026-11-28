@@ -1,0 +1,109 @@
+---
+title: "Bien formater son code"
+description: "Les règles essentielles de la PEP 8 — espaces, longueurs de ligne, nommage — et pourquoi la lisibilité compte autant que la fonctionnalité."
+---
+> Le code est lu bien plus souvent qu'il n'est écrit : écris-le pour un humain.
+
+## Pourquoi formater ?
+
+Python est déjà lisible par nature, mais deux développeurs peuvent écrire le
+même programme de dix façons différentes : espaces incohérents, noms imprévisibles,
+lignes kilométriques. Le jour où tu reviendras sur ton propre code trois
+semaines plus tard, ou quand tu travailleras en équipe, chaque incohérence
+coûtera du temps.
+
+La communauté Python a donc adopté une convention officielle, la **PEP 8**,
+qui décrit un style commun. En la suivant, ton code devient prévisible pour
+tout le monde — y compris pour toi.
+
+## Les espaces autour des opérateurs
+
+La règle principale : un espace de part et d'autre des opérateurs, et pas
+d'espace juste à l'intérieur des parenthèses.
+
+```python
+# Mal formaté
+total=price*quantity
+result = ( 3 + 4 ) * 2
+
+# Bien formaté
+total = price * quantity
+result = (3 + 4) * 2
+```
+
+Les mots-clés (`if`, `for`...) sont aussi séparés de leurs conditions par un
+espace : `if age >= 18:` et non `if age>=18:`.
+
+## Longueur de ligne
+
+La PEP 8 recommande de limiter les lignes à **79 caractères** ; en pratique,
+beaucoup d'équipes acceptent jusqu'à 88 ou 100. L'important est de rester
+cohérent et de rester sous la limite de ton éditeur.
+
+```python
+# Trop long : difficile à lire et à relire
+message = f"Bonjour {first_name}, votre commande {order_id} de {total_price} euros a été expédiée."
+
+# Mieux : couper en plusieurs lignes lisibles
+message = (
+    f"Bonjour {first_name}, votre commande {order_id} "
+    f"de {total_price} euros a été expédiée."
+)
+```
+
+## Le nommage
+
+Les noms sont ta première documentation. En Python, les conventions sont :
+
+- **Variables et fonctions** : `snake_case`, en minuscules avec des tirets du
+  bas (`total_price`, `send_report`).
+- **Classes** : `PascalCase`, majuscule à chaque mot (`InvoiceParser`).
+- **Constantes** : `MAJUSCULES_AVEC_TIRETS` (`MAX_RETRIES = 3`).
+
+Privilégie des noms **exprès** : `students_count` plutôt que `x`, `retry_count`
+plutôt que `rc`. Un nom clair économise un commentaire.
+
+<Tip>
+
+Dans VS Code, active le mode « format on save » : chaque enregistrement
+applique les règles automatiquement, sans effort conscient de ta part.
+</Tip>
+
+## Laisser les outils faire
+
+Personne n'apprend la PEP 8 par cœur. En pratique, tu installes un outil
+automatique qui vérifie et corrige ton style :
+
+- **Ruff**, l'outil moderne le plus rapide, détecte les violations de style et
+  corrige la plupart d'un coup : `ruff check --fix` et `ruff format`.
+- VS Code peut exécuter ces outils à chaque sauvegarde du fichier.
+
+Nous configurerons Ruff en détail dans la section sur les outils ; pour
+l'instant, retiens le principe : les machines appliquent le style, toi tu
+conçois les idées.
+
+<Warning>
+
+Le formatage automatique ne corrige pas les noms mal choisis ni le code
+confus. Le style, c'est la machine ; la clarté, c'est toi.
+</Warning>
+
+## À retenir
+
+- La PEP 8 est la convention de style officielle de Python, suivie par toute la communauté.
+- Espaces autour des opérateurs, pas d'espace à l'intérieur des parenthèses.
+- Lignes courtes, noms descriptifs : `snake_case` pour les variables et fonctions.
+- Ruff applique le style automatiquement ; ta mission reste la clarté du code.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les variables" href="/bases/variables.md" icon="circle-arrow-right">
+
+Maintenant que tu sais comment écrire du code propre, apprends à y stocker de l'information.
+
+</Card>
+
+</CardGroup>
+

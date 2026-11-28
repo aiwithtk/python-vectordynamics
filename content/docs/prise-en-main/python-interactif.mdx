@@ -1,0 +1,128 @@
+---
+title: "Le mode interactif (REPL)"
+description: "Lancer le REPL Python, tester des expressions en direct et savoir quand l'utiliser."
+---
+# Le mode interactif
+
+> Le REPL est le carnet de brouillon du développeur : une question, une
+> réponse immédiate, sans même créer un fichier.
+
+## Qu'est-ce que le REPL ?
+
+**REPL** signifie *Read-Eval-Print-Loop* : Python lit une ligne, l'évalue,
+affiche le résultat, et recommence. Tu tapes du code, il répond aussitôt.
+On l'appelle aussi le **mode interactif** ou la **console Python**.
+
+Rien à installer : il est livré avec Python. Dans ton terminal (celui de VS
+Code, idéalement), tape simplement :
+
+```bash
+python3
+```
+
+Tu reconnais le mode interactif à son invite, qui a changé :
+
+```text
+Python 3.12.4 (main, ...) ...
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+```
+
+Les trois chevrons `>>>` signifient : « Python t'écoute ».
+
+## Tester des expressions en direct
+
+Essaie, ligne après ligne — tape une ligne, ++enter++, lis la réponse :
+
+```python
+>>> 2 + 3
+5
+>>> 10 / 4
+2.5
+>>> "py" * 3
+'pypypy'
+>>> len("intelligence")
+12
+>>> name = "Ada"
+>>> f"Bonjour {name} !"
+'Bonjour Ada !'
+```
+
+Deux comportements à remarquer :
+
+- Une expression tapée directement (comme `2 + 3`) affiche son résultat
+  sans `print` : le REPL montre spontanément la valeur.
+- Une *variable* créée au REPL (`name`) reste en mémoire pendant la session :
+  tu peux construire un calcul étape par étape.
+
+Pour quitter le REPL et revenir au terminal normal :
+
+```python
+>>> exit()
+```
+
+(ou ++ctrl+d++ sur macOS/Linux, ++ctrl+z++ puis ++enter++ sur Windows).
+
+## Quand utiliser le REPL
+
+Le REPL excelle dans trois situations :
+
+- **Vérifier une syntaxe** : « comment Python arrondit-il `7 / 2` ? Une
+  seconde, je teste » — réponse en cinq secondes, sans créer de fichier.
+- **Découvrir un objet** : la fonction `dir(nom_d_objet)` liste ce qu'un
+  objet sait faire, `help(len)` affiche sa documentation.
+- **Calculer en ligne de commande** : une conversion, un pourcentage,
+  une moyenne rapide.
+
+En revanche, le REPL n'est **pas** fait pour écrire de vrais programmes :
+chaque ligne part en fumée à la fermeture. Dès qu'un code mérite d'être
+sauvegardé et modifié, il va dans un fichier `.py` — comme tu l'as fait avec
+`hello.py`.
+
+```text
+REPL              →  brouillon : tester, explorer, vérifier
+Fichier .py       →  le vrai travail : programmes qu'on garde
+```
+
+<Tip>
+
+Prends le réflexe REPL quand une question de syntaxe te traverse la tête
+pendant le cours. Tester vaut mieux que deviner : la réponse est
+fiable et instantanée.
+</Tip>
+
+<Warning>
+
+Dans le REPL, ne tape pas de commande shell comme `python3 hello.py` :
+tu es *à l'intérieur* de Python. Tape plutôt `exit()` d'abord, puis ta
+commande dans le terminal.
+</Warning>
+
+<Info>
+**L'invite améliorée**
+
+
+Tu entendras parler d'outils comme IPython ou le REPL de PyCharm, avec
+coloration et historique enrichi. Le REPL standard suffit largement
+pour ce cours ; les autres viendront naturellement plus tard.
+</Info>
+
+## À retenir
+
+- `python3` ouvre le REPL : lire, évaluer, afficher, recommencer.
+- L'invite `>>>` signale le mode interactif ; `exit()` en sort.
+- Idéal pour tester une syntaxe, explorer un objet, calculer vite.
+- Le REPL est un brouillon : un vrai programme va dans un fichier `.py`.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les bases du langage" href="/bases/index.md" icon="rocket">
+
+Les outils en main : place aux variables, conditions et boucles.
+
+</Card>
+
+</CardGroup>
+

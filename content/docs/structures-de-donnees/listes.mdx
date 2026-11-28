@@ -1,0 +1,130 @@
+---
+title: "Les listes"
+description: "Crée, modifie, trie et parcours des listes, la collection ordonnée la plus utilisée."
+---
+> La liste est le camion de déménagement de Python : elle transporte tout, dans l'ordre, et tu peux ajouter ou retirer des choses en route.
+
+## Créer et indexer une liste
+
+Une liste se définit avec des crochets `[...]` et stocke des valeurs ordonnées, séparées par des virgules. Chaque élément a une **position** appelée *index*, qui commence à **0**.
+
+```python
+models = ["knn", "tree", "svm"]
+
+print(models[0])    # Affiche : knn  (le premier élément)
+print(models[2])    # Affiche : svm  (le troisième élément)
+print(models[-1])   # Affiche : svm  (-1 = le dernier élément)
+print(len(models))  # Affiche : 3    (nombre d'éléments)
+```
+
+`len()` donne la longueur, et un index négatif compte depuis la fin : `-1` désigne toujours le dernier élément, sans avoir besoin de connaître la longueur.
+
+<Warning>
+
+Demander un index qui n'existe pas lève une `IndexError`. Avec une liste de 3 éléments, les index valides vont de `0` à `2` : `models[3]` échoue.
+</Warning>
+
+## Modifier : ajouter et retirer
+
+Une liste est *mutable* : tu peux la changer après création, sans recréer une nouvelle liste.
+
+```python
+scores = [0.82]
+
+scores.append(0.91)     # Ajoute à la fin
+scores.append(0.75)
+scores.remove(0.75)     # Retire la première occurrence de cette valeur
+scores[0] = 0.88        # Remplace l'élément d'index 0
+
+print(scores)  # Affiche : [0.88, 0.91]
+```
+
+`append()` ajoute un seul élément à la fin ; `remove()` cherche une valeur et la supprime. Pour tout vider, il existe aussi `scores.clear()`.
+
+## Trier une liste
+
+Deux façons de trier, selon que tu veux modifier la liste ou en garder une copie triée :
+
+```python
+scores = [0.91, 0.75, 0.88]
+
+scores.sort()                        # Trie la liste en place
+print(scores)                        # Affiche : [0.75, 0.88, 0.91]
+
+best_first = sorted(scores, reverse=True)  # Renvoie une NOUVELLE liste
+print(best_first)                    # Affiche : [0.91, 0.88, 0.75]
+```
+
+`sort()` modifie la liste d'origine ; `sorted()` renvoie une nouvelle liste et laisse l'originale intacte. `reverse=True` inverse l'ordre de tri.
+
+<Tip>
+
+Quand tu veux un classement (du meilleur au moins bon score), `sorted(list, reverse=True)` est la formulation la plus claire.
+</Tip>
+
+## Parcourir une liste
+
+La boucle `for` visite chaque élément, un par un, sans gérer les index :
+
+```python
+models = ["knn", "tree", "svm"]
+
+for model in models:
+    print(f"Entraînement du modèle : {model}")
+
+# Affiche :
+# Entraînement du modèle : knn
+# Entraînement du modèle : tree
+# Entraînement du modèle : svm
+```
+
+Si tu as besoin à la fois de l'index et de la valeur, `enumerate()` les fournit ensemble :
+
+```python
+for i, model in enumerate(models):
+    print(f"{i} : {model}")   # Affiche : 0 : knn  puis  1 : tree  puis  2 : svm
+```
+
+## Exemple : une liste de dictionnaires
+
+Le format que tu croiseras le plus en IA : une liste où chaque élément est un dictionnaire, comme une ligne d'un tableau de données.
+
+```python
+dataset = [
+    {"name": "iris", "rows": 150},
+    {"name": "mnist", "rows": 70000},
+]
+
+for entry in dataset:
+    print(f"{entry['name']} contient {entry['rows']} lignes.")
+# Affiche : iris contient 150 lignes.
+# Affiche : mnist contient 70000 lignes.
+```
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Le *slicing* extrait une tranche : `scores[1:3]` donne les éléments d'index 1 et 2 (le bord droit est exclu), et `scores[:2]` les deux premiers. Très pratique pour découper un jeu de données en train/test.
+
+</Accordion>
+
+## À retenir
+
+- Une liste est ordonnée et mutable : `[1, 2, 3]`, avec des index qui commencent à 0.
+- `append()` ajoute, `remove()` retire, `len()` compte.
+- `sort()` trie en place, `sorted()` renvoie une nouvelle liste.
+- La boucle `for` parcourt les éléments ; `enumerate()` ajoute l'index.
+- Une liste de dictionnaires ressemble à un tableau de données.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les dictionnaires" href="/structures-de-donnees/dictionnaires.md" icon="key">
+
+Et si tu pouvais retrouver une valeur par son nom plutôt que par sa position ? C'est exactement le rôle du dictionnaire.
+
+</Card>
+
+</CardGroup>
+

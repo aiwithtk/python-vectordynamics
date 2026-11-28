@@ -1,0 +1,41 @@
+---
+title: "Gestion des erreurs"
+description: "Comprendre les erreurs Python, lire un traceback et écrire du code robuste avec try/except."
+---
+> Un programme qui rencontre une erreur n'est pas un programme raté : c'est un programme qui te parle.
+
+## Pourquoi ce chapitre
+
+Tôt ou tard, ton code rencontrera un fichier manquant, une donnée inattendue
+ou une valeur invalide. Python ne « plante » pas par caprice : il s'arrête
+et t'explique ce qui s'est passé. Ce chapitre t'apprend à lire ses
+explications et à décider toi-même ce que ton programme doit faire quand
+quelque chose ne va pas.
+
+## Ce que tu vas apprendre
+
+<CardGroup cols={2}>
+
+<Card title="try/except : attraper les erreurs" href="/avance/gestion-erreurs/try-except.md" icon="file-code">
+
+Protéger ton code avec `try`/`except`, utiliser `else` et `finally`,
+et lever tes propres erreurs avec `raise`.
+
+</Card>
+
+<Card title="Les erreurs courantes décryptées" href="/avance/gestion-erreurs/erreurs-courantes.md" icon="magnifying-glass">
+
+NameError, TypeError, ValueError, KeyError, IndexError,
+FileNotFoundError : comprendre chaque traceback et corriger.
+
+</Card>
+
+</CardGroup>
+
+
+<Tip>
+
+Lis les erreurs de haut en bas : la dernière ligne donne le type de
+l'erreur, et les lignes au-dessus indiquent la ligne exacte du code
+fautif.
+</Tip>

@@ -1,0 +1,127 @@
+---
+title: "Les chaînes de caractères"
+description: "Le type str en détail — guillemets simples et doubles, échappements, longueur avec len() et immuabilité."
+---
+> Une chaîne de caractères est simplement du texte — mais Python lui donne des règles et des super-pouvoirs.
+
+## Le type str et ses guillemets
+
+Une chaîne (type `str`) est une suite de caractères délimitée par des
+guillemets. Python accepte trois écritures équivalentes :
+
+```python
+first = "Bonjour"       # guillemets doubles
+second = 'Bonjour'      # guillemets simples
+third = """Un texte
+sur plusieurs lignes""" # guillemets triples (multi-lignes)
+
+print(type(first))      # Affiche : <class 'str'>
+```
+
+Les deux premières sont interchangeables : choisis-en une et reste cohérent
+dans tout ton projet. L'intérêt d'avoir deux délimiteurs est de pouvoir
+embarquer l'autre sans échappement :
+
+```python
+quote = "Il a dit « merci » puis s'est tu."
+apostrophe = "L'algorithme a convergé"   # simple quote contenu dans des doubles
+```
+
+## Les échappements
+
+Certains caractères ne s'écrivent pas directement : le retour à la ligne, la
+tabulation, ou un guillemet identique au délimiteur. On les écrit avec une
+barre oblique inversée `\` :
+
+```python
+print("Ligne 1\nLigne 2")        # \n : retour à la ligne
+print("Nom\tScore")              # \t : tabulation
+print("Il a dit \"stop\"")       # Affiche : Il a dit "stop"
+print("Chemin : C:\\projets")    # Affiche : Chemin : C:\projets
+```
+
+Une chaîne brute, préfixée par `r`, traite la barre oblique littéralement —
+pratique pour les chemins Windows et les expressions régulières :
+
+```python
+print(r"C:\projets\nouveau")     # Affiche : C:\projets\nouveau
+```
+
+<Tip>
+
+Les chaînes f-strings, vues dans la section des bases, acceptent aussi les
+échappements : `f"Résultat :\n{value}"` fonctionne normalement.
+</Tip>
+
+## Mesurer avec len()
+
+La fonction `len()` (pour *length*) renvoie le nombre de caractères. Elle
+s'applique à toute valeur « mesurable » — chaînes aujourd'hui, listes
+demain :
+
+```python
+name = "Thierno"
+print(len(name))             # Affiche : 7
+print(len("bonjour\n"))      # Affiche : 8 (le \n compte comme un caractère)
+print(len(""))               # Affiche : 0 (chaîne vide)
+```
+
+## L'immuabilité
+
+Une chaîne ne se modifie **jamais** sur place. Toute opération qui semble
+modifier une chaîne (`upper()`, `replace()`...) construit en réalité une
+**nouvelle** chaîne :
+
+```python
+text = "python"
+text.upper()                 # ne modifie pas text !
+print(text)                  # Affiche : python
+
+text = text.upper()          # il faut réaffecter le résultat
+print(text)                  # Affiche : PYTHON
+```
+
+C'est pourquoi tenter d'écrire dans un caractère existant échoue :
+
+```python
+word = "chat"
+# word[0] = "r"              # TypeError : 'str' object does not support item assignment
+word = "r" + word[1:]        # la bonne approche : construire une nouvelle chaîne
+print(word)                  # Affiche : rat
+```
+
+<Warning>
+
+Oublier de réaffecter le résultat d'une méthode de chaîne est le bug le
+plus courant de cette partie : `name.strip()` tout seul ne sert à rien.
+Écris toujours `name = name.strip()`.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+L'immuabilité rend les chaînes sûres à partager : rien ne peut les corrompre
+en coulisses. Python en profite pour optimiser la mémoire en réutilisant
+certaines chaînes identiques.
+
+</Accordion>
+
+## À retenir
+
+- Une chaîne `str` se délimite avec des guillemets simples, doubles ou triples.
+- `\n`, `\t` et `\"` échappent les caractères spéciaux ; `r"..."` écrit une chaîne brute.
+- `len()` compte les caractères, y compris les échappements.
+- Les chaînes sont immuables : chaque transformation renvoie une nouvelle chaîne.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les booléens" href="/types-de-donnees/booleens.md" icon="circle-arrow-right">
+
+Dernier type fondamental avant les structures : le vrai et le faux.
+
+</Card>
+
+</CardGroup>
+

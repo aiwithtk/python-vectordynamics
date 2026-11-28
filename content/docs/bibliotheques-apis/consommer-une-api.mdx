@@ -1,0 +1,117 @@
+---
+title: "Consommer une API"
+description: "Comprends HTTP et JSON, installe requests avec pip, fais ta première requête GET et protège tes clés d'API avec une variable d'environnement."
+---
+> La plupart des données qui alimentent l'IA viennent du web : apprendre à les demander proprement, c'est ta porte d'entrée vers des projets réels.
+
+## C'est quoi une API ?
+
+Une **API** (Application Programming Interface) web est un service qui répond à des questions posées par URL. Tu demandes « donne-moi la météo de Dakar » à une adresse bien précise, et le serveur te renvoie une réponse structurée. L'échange suit le protocole **HTTP** : ton programme envoie une *requête* (le plus souvent de type `GET`), et le serveur renvoie une *réponse* avec un code de statut — `200` signifie « tout va bien », `404` « page introuvable », `401` « accès refusé ».
+
+La réponse est presque toujours en **JSON** : un format texte qui ressemble trait pour trait à nos dictionnaires Python. Le module `json` que tu connais déjà fait le pont entre les deux.
+
+## Installer requests
+
+Le package `requests` est le standard pour parler HTTP en Python. Il ne fait pas partie de la bibliothèque standard : on l'installe avec **pip**, le gestionnaire de packages.
+
+```bash
+pip install requests
+```
+
+<Tip>
+
+Installe toujours les packages dans un **environnement virtuel** dédié à ton projet. Si cette notion est floue pour toi, relis la page sur les environnements virtuels avant d'aller plus loin.
+</Tip>
+
+## Ta première requête GET
+
+```python
+import requests  # Nécessite : pip install requests
+
+url = "https://jsonplaceholder.typicode.com/users"
+reponse = requests.get(url)  # On envoie la requête GET
+
+print(reponse.status_code)  # Affiche : 200 (succès)
+users = reponse.json()      # On convertit le JSON en liste de dictionnaires
+
+for user in users[:3]:
+    print(user["name"])  # Affiche : Leanne Graham, Ervin Howell, ...
+```
+
+Trois étapes à retenir : `requests.get(url)` envoie la requête, `.status_code` te dit si le serveur a accepté, `.json()` transforme la réponse en objets Python exploitables.
+
+<Warning>
+
+Un code de statut `200` ne garantit pas que les données sont celles que tu attends : vérifie toujours la structure réelle de la réponse (avec un `print` ou dans la documentation de l'API) avant d'écrire ton code de traitement.
+</Warning>
+
+## Protéger tes clés d'API
+
+Beaucoup d'APIs exigent une **clé d'API** : un identifiant secret qui te prouve que tu as le droit d'appeler le service. La règle d'or est absolue : **une clé ne s'écrit jamais dans le code**, surtout si tu partages ton dépôt sur GitHub.
+
+La bonne pratique est de la stocker dans une **variable d'environnement**, puis de la lire avec `os.environ.get()` :
+
+```python
+import os
+import requests
+
+api_key = os.environ.get("MA_CLE_API")  # Lue depuis l'environnement
+if not api_key:
+    raise SystemExit("Définis la variable MA_CLE_API avant de lancer ce script.")
+
+reponse = requests.get(
+    "https://api.exemple.com/donnees",
+    headers={"Authorization": f"Bearer {api_key}"},  # La clé part dans l'en-tête
+)
+```
+
+Nous verrons dans le chapitre **Environnement** comment définir ces variables proprement sur ton système et comment les regrouper dans un fichier `.env` chargé automatiquement.
+
+## Gérer les erreurs de base
+
+Le web est imprévisible : serveur indisponible, URL erronée, quota dépassé. Le réflexe minimal est de vérifier le statut avant d'exploiter la réponse :
+
+```python
+import requests
+
+reponse = requests.get("https://jsonplaceholder.typicode.com/users", timeout=10)
+
+try:
+    reponse.raise_for_status()  # Lève une exception si le statut est 4xx ou 5xx
+    users = reponse.json()
+    print(f"{len(users)} utilisateurs reçus.")  # Affiche : 10 utilisateurs reçus.
+except requests.exceptions.HTTPError as erreur:
+    print(f"Le serveur a refusé : {erreur}")
+except requests.exceptions.ConnectionError:
+    print("Impossible de se connecter : vérifie ta connexion internet.")
+```
+
+Note le `timeout=10` : sans lui, un serveur qui ne répond jamais peut bloquer ton programme indéfiniment.
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+`requests` accepte aussi des **paramètres d'URL** via l'argument `params={"ville": "Dakar"}`, ce qui construit proprement les chaînes du type `?ville=Dakar`. C'est la façon recommandée de passer des filtres à une API, plutôt que d'assembler la chaîne à la main.
+
+</Accordion>
+
+## À retenir
+
+- Une API web répond à des requêtes HTTP ; `GET` est le type le plus courant.
+- Le code de statut (`200`, `404`, `401`) indique le résultat de la requête.
+- `requests.get()` puis `.json()` donnent directement des données Python.
+- Une clé d'API vit dans une variable d'environnement, jamais dans le code.
+- Vérifie le statut (`raise_for_status`) et fixe toujours un `timeout`.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Analyser des données" href="/bibliotheques-apis/analyser-donnees.md" icon="chart-line">
+
+Maintenant que tu récupères des données réelles, apprends à en extraire des chiffres qui racontent quelque chose.
+
+</Card>
+
+</CardGroup>
+

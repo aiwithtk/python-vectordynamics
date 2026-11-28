@@ -1,0 +1,142 @@
+---
+title: "Le setup complet d'un projet"
+description: "De zéro à un projet prêt à partager : uv init, dépendances, main.py, uv run, git init."
+---
+> On assemble tout ce que tu as appris en un seul walkthrough : un projet Python propre, versionné, prêt à pousser sur GitHub.
+
+Tu sais lire des variables d'environnement, garder tes secrets dans un `.env`, vérifier ton code avec Ruff et gérer tes dépendances avec uv. Il ne manque que l'ordre des opérations. Ce walkthrough crée un petit projet d'IA qui appelle une API : de la création du dossier jusqu'au premier commit Git, sans sauter d'étape.
+
+## Étape 1 : créer le projet
+
+```bash
+uv init detecteur-emoji
+cd detecteur-emoji
+```
+
+Le dossier contient déjà `pyproject.toml`, `main.py` et `.python-version`.
+
+## Étape 2 : ajouter les dépendances
+
+```bash
+uv add requests
+uv add --dev ruff
+```
+
+`requests` est une dépendance de production : ton programme en a besoin pour fonctionner. `ruff` est une dépendance de développement : elle sert à vérifier le code, mais n'est pas nécessaire à ceux qui utilisent le projet. Le `--dev` place Ruff dans le bon groupe du `pyproject.toml`.
+
+## Étape 3 : préparer les secrets
+
+Crée deux fichiers à la racine. D'abord `.gitignore`, qui liste ce que Git ne doit jamais suivre :
+
+```text
+.env
+.venv/
+__pycache__/
+```
+
+Puis `.env.example`, le modèle public des variables attendues :
+
+```text
+# Clé d'API du service de modèles (obligatoire)
+API_KEY=
+```
+
+Copie-le en `.env` et remplis une valeur de test :
+
+```bash
+cp .env.example .env
+```
+
+Puis édite `.env` avec ton contenu réel, par exemple `API_KEY=cle-de-test-123`. Ce fichier reste local grâce au `.gitignore`.
+
+## Étape 4 : écrire le code
+
+Remplace le contenu de `main.py` :
+
+```python
+import os
+import sys
+
+from dotenv import load_dotenv
+import requests
+
+load_dotenv()  # Charge .env dans os.environ
+
+
+def analyser_texte(texte):
+    """Envoie le texte à une API fictive et affiche le résultat."""
+    cle = os.environ.get("API_KEY")
+    if not cle:
+        sys.exit("Erreur : définis API_KEY dans ton fichier .env.")
+
+    reponse = requests.post(
+        "https://exemple-localhost.invalid/analyse",
+        headers={"Authorization": f"Bearer {cle}"},
+        json={"texte": texte},
+        timeout=10,
+    )
+    print(reponse.json()["sentiment"])
+
+
+if __name__ == "__main__":
+    analyser_texte("J'adore ce cours !")
+```
+
+Ce fichier montre tous les réflexes du cours : chargement du `.env` en haut, vérification de la clé avec un message clair, code principal sous `if __name__ == "__main__"`.
+
+## Étape 5 : vérifier et exécuter
+
+```bash
+uv run ruff check --fix .   # corrige les défauts
+uv run ruff format .        # uniformise le style
+uv run main.py              # exécute le projet
+```
+
+Si l'API_KEY manque dans `.env`, le script s'arrête avec son message d'instruction — exactement le comportement voulu. Avec une clé de test, tu verras l'appel partir (l'URL de démonstration n'est pas réelle : remplace-la par celle de ton vrai service).
+
+## Étape 6 : versionner avec Git
+
+```bash
+git init
+git add .
+git commit -m "Premier projet : setup uv, secrets et Ruff"
+```
+
+Avant le commit, vérifie avec `git status` que `.env` et `.venv/` n'apparaissent pas : le `.gitignore` fait son travail. Seuls le code, la configuration et les modèles sont versionnés — tout ce qu'il faut pour qu'un autre développeur reconstruise le projet avec `uv sync`.
+
+<Tip>
+
+Mémorise l'ordre des étapes plutôt que les commandes une par une : créer, dépendances, secrets, coder, vérifier, versionner. C'est le squelette de chaque nouveau projet Python que tu écriras.
+</Tip>
+
+<Warning>
+
+Crée le `.gitignore` **avant** le premier commit. Si tu commites d'abord et ignores ensuite, `.env` est déjà dans l'historique de Git et y reste. Une clé réelle déjà poussée se révoque et se remplace — elle ne se « dé-push » pas.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Pour publier sur GitHub, crée un dépôt vide sur github.com, puis `git remote add origin git@github.com:ton-compte/detecteur-emoji.git` et `git push -u origin main`. La documentation de github.com détaille les variantes (HTTPS, SSH).
+
+</Accordion>
+
+## À retenir
+
+- L'ordre du setup : init → dépendances → secrets → code → vérification → Git.
+- Le `.gitignore` se crée avant le premier commit, jamais après.
+- Les outils de développement (Ruff) s'ajoutent avec `--dev`.
+- Un projet versionné se reconstruit ailleurs avec une seule commande : `uv sync`.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Récapitulatif du cours" href="/prochaines-etapes/resume.md" icon="circle-arrow-right">
+
+Ton setup est prêt : fais le point sur tout ce que tu as appris, chapitre par chapitre.
+
+</Card>
+
+</CardGroup>
+

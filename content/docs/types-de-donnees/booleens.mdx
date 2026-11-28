@@ -1,0 +1,114 @@
+---
+title: "Les booléens"
+description: "Comprendre True et False, les valeurs considérées comme fausses et les comparaisons qui produisent des booléens."
+---
+> Le type le plus simple de Python : deux valeurs seulement — et pourtant, elles pilotent tout ton programme.
+
+## True et False
+
+Le type `bool` ne possède que deux valeurs : `True` (vrai) et `False` (faux),
+écrites avec une majuscule. On les obtient soit directement, soit — le plus
+souvent — comme résultat d'une comparaison :
+
+```python
+is_ready = True
+has_error = False
+
+age = 20
+print(age >= 18)          # Affiche : True
+print(age == 21)          # Affiche : False
+print(type(age >= 18))    # Affiche : <class 'bool'>
+```
+
+Rappelle-toi la section sur les opérateurs : les comparaisons (`==`, `!=`,
+`<`, `>=`) et les connecteurs logiques (`and`, `or`, `not`) consomment et
+produisent des booléens. Ce sont les briques de toute condition :
+
+```python
+score = 85
+is_valid = 0 <= score <= 100      # les deux bornes vérifiées d'un coup
+print(is_valid)                   # Affiche : True
+print(not is_valid)               # Affiche : False
+```
+
+## Les valeurs considérées comme fausses
+
+Python est flexible : dans un `if` ou un `while`, n'importe quelle valeur peut
+jouer le rôle d'une condition. Quelques valeurs sont alors traitées comme
+**fausses** (on dit qu'elles sont *falsy*) :
+
+- `False` elle-même ;
+- `0` et `0.0` (les nombres nuls) ;
+- `""` (la chaîne vide) ;
+- `[]`, `{}` (collections vides — listes, dictionnaires) ;
+- `None` (l'absence de valeur).
+
+Tout le reste est **vrai** (*truthy*), y compris `0.1`, `" "`, `[-1]` et `-1`.
+
+```python
+name = ""
+if name:                      # équivaut à : if name != ""
+    print(f"Bonjour {name}")
+else:
+    print("Aucun nom fourni") # Affiche : Aucun nom fourni
+
+results = []
+if results:
+    print("On a des résultats")
+else:
+    print("Liste vide")       # Affiche : Liste vide
+```
+
+Ce mécanisme rend le code très concis : tester directement une chaîne ou une
+liste remplace une comparaison explicite avec la valeur vide.
+
+## None : l'absence de valeur
+
+`None` mérite un encadré : c'est une valeur spéciale qui représente « rien ».
+Elle sert par exemple quand une fonction ne renvoie rien, ou pour marquer une
+information encore inconnue :
+
+```python
+answer = None          # pas encore de réponse
+
+if answer is None:
+    print("En attente de la réponse")   # Affiche : En attente de la réponse
+```
+
+Pour tester `None`, utilise l'opérateur `is` (et non `==`) : c'est la
+convention Python, plus sûre, car `is` vérifie l'identité de l'objet plutôt
+que sa valeur.
+
+<Tip>
+
+`bool()` convertit n'importe quelle valeur en son verdict vrai/faux :
+`bool(0)` → `False`, `bool("salut")` → `True`. Utilise-le pour vérifier
+ta compréhension des valeurs falsy.
+</Tip>
+
+<Warning>
+
+`False == 0` vaut `True` en Python (les booléens sont des nombres déguisés) :
+`True` vaut 1 et `False` vaut 0. C'est rarement gênant, mais évite de mixer
+booléens et entiers dans tes comparaisons.
+</Warning>
+
+## À retenir
+
+- `bool` n'a que deux valeurs : `True` et `False`, avec une majuscule.
+- Toute comparaison ou combinaison logique produit un booléen.
+- `0`, `""`, `[]`, `None` et `False` sont traités comme faux ; le reste comme vrai.
+- Teste l'absence de valeur avec `x is None`, jamais avec `==`.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Le flux de contrôle" href="/flux-de-controle/index.md" icon="circle-arrow-right">
+
+Tu connais maintenant les valeurs vrai et faux : leur meilleure utilisation, ce sont les conditions.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,133 @@
+---
+title: "La qualité de code"
+description: "Installe Ruff, le linter et formateur moderne qui garde ton code propre avant chaque commit."
+---
+> Un bon code ne fonctionne pas seulement : il se lit comme si quelqu'un d'autre allait le maintenir demain. Parce que quelqu'un le fera — souvent toi, dans six mois.
+
+Ton code fonctionne, mais est-il propre ? Deux problèmes surviennent dès que les projets grandissent : des erreurs que Python accepte mais qui masquent des bugs (variable inutilisée, import oublié, comparaison douteuse), et un style qui varie d'un fichier à l'autre (guillemets simples ou doubles, espaces incohérents). Le linter **Ruff** résout les deux : il analyse ton code pour trouver les défauts, et il sait aussi le reformater automatiquement. C'est un seul outil écrit en Rust, très rapide, devenu le standard dans la communauté Python.
+
+## Ce que tu vas apprendre
+
+Dans cette page, tu installes Ruff, tu lances les deux commandes qui comptent (`ruff check --fix` et `ruff format`), tu l'ajoutes à VS Code pour une vérification à la saisie, et tu ajoutes une configuration minimale dans `pyproject.toml`. En dix minutes, tu as une routine de qualité réutilisable dans tous tes projets.
+
+## Installer et lancer Ruff
+
+Installe le package dans ton environnement virtuel :
+
+```bash
+pip install ruff
+```
+
+Ruff offre deux commandes principales. La première vérifie le code :
+
+```bash
+ruff check .
+```
+
+Elle liste chaque problème détecté avec le fichier, la ligne et une explication. Ajoute `--fix` pour corriger automatiquement ce qui peut l'être :
+
+```bash
+ruff check --fix .
+```
+
+La deuxième reformate le code pour un style uniforme, comme le ferait un presse-bouton :
+
+```bash
+ruff format .
+```
+
+Un exemple concret. Ce fichier contient deux défauts classiques :
+
+```python
+import os
+import sys  # importé mais jamais utilisé
+
+def saluer(name,):
+    print(f"Bonjour {name}")
+```
+
+Après `ruff check --fix .` puis `ruff format .`, il devient :
+
+```python
+import os
+
+
+def saluer(name):
+    print(f"Bonjour {name}")  # Affiche : Bonjour Thierno
+```
+
+L'import inutile a disparu, la virgule superflue aussi, et les espacements sont normalisés. Tu n'as rien corrigé à la main.
+
+## Ruff dans VS Code
+
+Pour détecter les problèmes pendant que tu écris, ajoute l'extension **Ruff** dans VS Code : ouvre l'onglet Extensions (`Ctrl+Shift+X` / `Cmd+Shift+X`), cherche « Ruff » (éditeur Astral Software) et installe. Ouvre ensuite les réglages de VS Code, cherche « Default Formatter » et choisis Ruff pour les fichiers Python ; l'option « Format On Save » applique le formatage à chaque sauvegarde.
+
+<Tip>
+
+Vérifie que VS Code utilise l'environnement virtuel de ton projet (`Ctrl+Shift+P` puis « Python: Select Interpreter ») : sinon l'extension ne trouvera pas Ruff et la correction à la saisie ne fonctionnera pas.
+</Tip>
+
+## Configurer avec pyproject.toml
+
+Ruff fonctionne sans configuration, mais quelques réglages l'adaptent à ton projet. Ajoute ces lignes au fichier `pyproject.toml` à la racine :
+
+```toml
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # erreurs de style de base
+    "F",   # bugs probables : variables non utilisées, imports manquants
+    "I",   # imports triés et organisés
+]
+
+[tool.ruff.format]
+quote-style = "double"
+```
+
+Cette configuration dit trois choses : les lignes peuvent atteindre 100 caractères (au lieu des 88 par défaut), les familles de règles `E`, `F` et `I` sont activées, et les chaînes de caractères utilisent les guillemets doubles. Lance `ruff check .` une fois après avoir modifié la configuration pour voir ce que les nouvelles règles détectent.
+
+## La routine avant commit
+
+Voici le réflexe à ancrer : trois commandes avant chaque commit Git, toujours dans le même ordre.
+
+```bash
+ruff check --fix .   # corrige ce qui est corrigeable
+ruff format .        # uniformise le style
+git add .            # puis stage et commit comme d'habitude
+```
+
+En moins d'une seconde, ton code est vérifié, corrigé et formaté. Les commits ne contiennent plus de bruit de style, et les diffs restent lisibles : quand quelque chose change entre deux versions, c'est un vrai changement, pas un reformatage.
+
+<Warning>
+
+Ruff ne remplace pas les tests. Il détecte les défauts de forme et les bugs probables, pas les erreurs de logique : un code parfaitement formaté peut très bien calculer le mauvais résultat. Ruff s'occupe de la propreté, tes tests de l'exactitude.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Ruff propose beaucoup d'autres familles de règles (`select`) : `B` pour les pièges courants, `S` pour la sécurité, `UP` pour moderniser vers les idiomes de Python 3.12. Explore-les quand les bases seront routinières ; la famille `E`, `F`, `I` couvre déjà 90 % des besoins de débutant.
+
+</Accordion>
+
+## À retenir
+
+- `pip install ruff` donne deux commandes : `ruff check --fix .` et `ruff format .`.
+- L'extension VS Code Ruff vérifie et formate pendant que tu écris.
+- Une configuration minimale vit dans `pyproject.toml` : longueur de ligne, règles, guillemets.
+- La routine avant commit : check, format, puis `git add`.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les dépendances" href="/outils/dependances/index.md" icon="circle-arrow-right">
+
+pip et les environnements virtuels ont leurs limites : découvre uv, l'outil qui modernise toute la gestion de ton projet.
+
+</Card>
+
+</CardGroup>
+

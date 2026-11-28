@@ -1,0 +1,90 @@
+---
+title: "Structure de projet"
+description: "Organise ton code dans un squelette de projet type avec main.py, src/, data/, un environnement virtuel et un README, et comprends pourquoi chaque pièce a sa place."
+---
+> La qualité d'un projet se lit sur son arborescence : un dossier bien rangé, c'est déjà la moitié de la documentation.
+
+## Pourquoi séparer ?
+
+Quand un projet grandit, un seul fichier devient un piège : difficile de retrouver une fonction, impossible de réutiliser une partie dans un autre projet, risqué de mélanger le code avec les données qu'il traite. La solution est de **séparer les responsabilités** dans des dossiers, chacun avec un rôle clair. Voici un squelette que tu pourras réutiliser partout :
+
+```text
+mon-projet/
+├── main.py            # Point d'entrée : le script qu'on lance
+├── README.md          # Présentation et mode d'emploi du projet
+├── requirements.txt   # Liste des packages installés
+├── .venv/             # Environnement virtuel (pas dans Git !)
+├── src/               # Le code du projet
+│   ├── __init__.py
+│   ├── chargement.py  # Fonctions pour lire les données
+│   └── analyse.py     # Fonctions pour les traiter
+└── data/              # Les fichiers de données (CSV, JSON...)
+    └── cours.csv
+```
+
+## Le rôle de chaque pièce
+
+- **`main.py`** : le point d'entrée, court et lisible. Il appelle les fonctions définies dans `src/`, il ne fait pas tout lui-même.
+- **`src/`** : le cœur du projet. On y découpe le code en modules par thème (chargement, analyse, etc.).
+- **`data/`** : les fichiers que le programme lit ou écrit. Jamais de code ici.
+- **`.venv/`** : l'environnement virtuel du projet. Il est régénérable, on ne le versionne jamais dans Git — le fichier `.gitignore` du projet l'exclut.
+- **`README.md`** : la première chose qu'un visiteur de ton dépôt GitHub lit. Explique en quelques lignes à quoi sert le projet et comment le lancer.
+- **`requirements.txt`** : la liste des packages externes, produite avec `pip freeze > requirements.txt`. N'importe qui peut alors recréer ton environnement.
+
+<Tip>
+
+Nomme tes fichiers en minuscules, sans espaces ni accents (`analyse_donnees.py`, jamais `Analyse Données.py`). Les espaces et majuscules dans les noms de fichiers créent des problèmes dès qu'on scripte ou qu'on change d'OS.
+</Tip>
+
+## Un premier main.py
+
+Voilà à quoi ressemble un point d'entrée bien structuré :
+
+```python
+# main.py
+from src.chargement import charger_cours
+from src.analyse import moyenne_prix
+
+def main():
+    """Point d'entrée du programme."""
+    cours = charger_cours("data/cours.csv")
+    print(f"Moyenne des prix : {moyenne_prix(cours):.2f} €")
+
+if __name__ == "__main__":
+    main()
+```
+
+La logique vit dans `src/`, et `main.py` se contente d'assembler. Si tu dois écrire un second script qui réutilise `moyenne_prix`, tu n'as qu'un import à faire.
+
+<Warning>
+
+Crée le fichier `.gitignore` **avant** ton premier commit, avec au minimum la ligne `.venv/`. Versionner un environnement virtuel gonfle le dépôt de centaines de fichiers inutiles.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Dans `src/`, le fichier `__init__.py` (même vide) signale à Python que le dossier est un *package* importable : c'est ce qui permet d'écrire `from src.analyse import ...`. Les outils modernes comme **uv** peuvent aussi générer ce squelette automatiquement lors de la création d'un projet.
+
+</Accordion>
+
+## À retenir
+
+- Un projet type sépare le point d'entrée (`main.py`), le code (`src/`), les données (`data/`) et la documentation (`README.md`).
+- L'environnement virtuel `.venv/` ne se versionne jamais : il figure dans `.gitignore`.
+- `requirements.txt` permet à quelqu'un d'autre de recréer tes dépendances.
+- `main.py` orchestre ; la logique détaillée vit dans des modules sous `src/`.
+- Noms de fichiers en minuscules, sans espaces ni accents.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Chemins et pathlib" href="/python-pratique/chemins-python.md" icon="map">
+
+Ton projet référence `data/cours.csv` : apprends à écrire ce genre de chemin pour qu'il fonctionne depuis n'importe où.
+
+</Card>
+
+</CardGroup>
+

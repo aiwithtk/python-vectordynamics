@@ -1,0 +1,96 @@
+---
+title: "Installer VS Code"
+description: "Télécharger et installer VS Code, ajouter l'extension Python et ouvrir son premier dossier de projet."
+---
+> Cinq minutes d'installation pour des années de confort : équiper ton
+> atelier de développeur.
+
+## Télécharger et installer
+
+1. Va sur **code.visualstudio.com** : le site propose automatiquement la
+   bonne version pour ton système. Clique sur « Download ».
+2. Lance le fichier téléchargé :
+   - **Windows** : accepte les propositions par défaut, mais coche bien
+     « Ajouter l'option "Ouvrir avec Code" » au menu contextuel si elle
+     t'est proposée — très pratique ensuite.
+   - **macOS** : glisse l'icône VS Code dans le dossier Applications.
+   - **Linux** : installe le paquet `.deb` ou `.rpm` téléchargé, ou passe
+     par le store de ta distribution.
+3. Lance VS Code. Tu arrives sur la page d'accueil, avec un onglet « Bienvenue ».
+
+## Installer l'extension Python
+
+C'est l'étape qui transforme VS Code en vraie machine à Python :
+
+1. Clique sur l'icône **Extensions** dans la barre latérale gauche
+   (quatre carrés, ou ++ctrl+shift+x++).
+2. Cherche « **Python** » dans la barre de recherche.
+3. Installe l'extension **Python** publiée par **Microsoft** — la première
+   proposition, avec des dizaines de millions d'installations.
+4. Accepte si l'on te propose d'installer des extensions compagnes
+   (Pylance, débogueur) : elles apportent l'autocomplétion intelligente.
+
+<Tip>
+
+Ajoute aussi l'extension de ton choix pour la coloration, mais n'installe
+pas dix extensions d'un coup : chacune apprend à ton rythme. Tu en
+découvriras quand le besoin se présentera.
+</Tip>
+
+## Ouvrir un dossier : le réflexe de base
+
+VS Code ne travaille jamais « dans le vide » : il travaille sur un **dossier**,
+appelé aussi *workspace*. C'est dans ce dossier que vivront tes fichiers Python.
+
+1. Crée un dossier `mon-premier-projet` à l'endroit de ton choix (par
+   exemple dans `Documents`).
+2. Dans VS Code : menu **Fichier → Ouvrir le dossier** (File → Open Folder).
+3. Sélectionne ton dossier et confirme. VS Code peut te demander « Do you
+   trust the authors? » : réponds oui, c'est ton propre dossier.
+
+La barre latérale **Explorateur** (icône de fichiers) affiche maintenant le
+contenu de ton dossier : vide pour l'instant, mais pas pour longtemps.
+
+```text
+mon-premier-projet/      ← ouvert dans VS Code
+└── (bientôt : hello.py)
+```
+
+<Warning>
+
+Prends le réflexe d'**ouvrir le dossier du projet**, jamais un fichier
+isolé par double-clic. Beaucoup de fonctionnalités (terminal dans le bon
+dossier, recherche, extensions) supposent un dossier ouvert.
+</Warning>
+
+## Vérification finale
+
+Ouvre le terminal intégré (menu **Terminal → Nouveau terminal**) et tape :
+
+```bash
+python3 --version
+# Python 3.12.4
+```
+
+Si Python répond depuis le terminal de VS Code, tout ton atelier est
+connecté : installation complète.
+
+## À retenir
+
+- Télécharge VS Code sur code.visualstudio.com et installe normalement.
+- Installe l'extension **Python** de Microsoft : c'est elle qui fait tout.
+- Ouvre toujours un **dossier** de projet, jamais un fichier isolé.
+- Vérifie `python3 --version` depuis le terminal intégré de VS Code.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Créer tes projets" href="/prise-en-main/creer-projets.md" icon="folder-open">
+
+L'organisation des dossiers : une habitude professionnelle dès le jour un.
+
+</Card>
+
+</CardGroup>
+

@@ -1,0 +1,126 @@
+---
+title: "Les valeurs de retour"
+description: "Fais sortir un résultat d'une fonction avec return, seul ou en tuple."
+---
+> `print` montre un résultat à l'écran ; `return` le remet entre les mains de ton programme pour qu'il continue à l'utiliser.
+
+## return : renvoyer un résultat
+
+Le mot-clé `return` termine la fonction et transmet une valeur à l'appelant. Cette valeur peut être stockée dans une variable, comparée, passée à une autre fonction.
+
+```python
+def to_celsius(fahrenheit):
+    return (fahrenheit - 32) * 5 / 9
+
+celsius = to_celsius(98)       # La valeur renvoyée est capturée
+print(celsius)                 # Affiche : 36.666666666666664
+print(to_celsius(212))         # Affiche : 100.0
+```
+
+Sans `return`, la fonction ne renvoie rien d'exploitable : elle peut afficher, mais son résultat est perdu pour la suite du programme.
+
+```python
+def bad_celsius(f):
+    print((f - 32) * 5 / 9)    # Affiche seulement, ne renvoie rien
+
+result = bad_celsius(212)
+print(result)                  # Affiche : None
+```
+
+## None : la valeur de retour par défaut
+
+Une fonction sans `return` renvoie implicitement `None`, la valeur « rien » de Python.
+
+```python
+def log_message(text):
+    print(f"[LOG] {text}")     # Effet de bord : affiche, mais ne renvoie rien
+
+status = log_message("Début de l'entraînement")
+print(status)                  # Affiche : None
+```
+
+C'est normal et voulu : certaines fonctions existent pour leur **effet** (afficher, écrire un fichier), d'autres pour leur **résultat**. Ne mélange pas les deux rôles dans une même fonction si tu peux l'éviter.
+
+<Warning>
+
+`return` termine immédiatement la fonction : tout code écrit après un `return` dans le même bloc ne sera jamais exécuté.
+</Warning>
+
+## Plusieurs chemins de retour
+
+Une fonction peut contenir plusieurs `return` : le premier atteint est celui qui s'applique.
+
+```python
+def grade(score):
+    if score >= 0.9:
+        return "excellent"
+    elif score >= 0.7:
+        return "correct"
+    else:
+        return "à revoir"
+
+print(grade(0.95))   # Affiche : excellent
+print(grade(0.75))   # Affiche : correct
+```
+
+Chaque appel suit un seul chemin et renvoie une seule valeur. Vérifie toujours que tous les chemins renvoient quelque chose, sinon certains appels produiront `None` par surprise.
+
+## Renvoyer plusieurs valeurs avec un tuple
+
+Pour renvoyer plusieurs résultats, sépare-les par des virgules : Python construit un tuple, que l'appelant déballe.
+
+```python
+def evaluate(true_labels, predictions):
+    # ... calculs fictifs ...
+    precision = 0.91
+    recall = 0.84
+    return precision, recall        # Renvoie le tuple (0.91, 0.84)
+
+p, r = evaluate([], [])             # Déballage du tuple
+print(f"Précision : {p}, rappel : {r}")
+# Affiche : Précision : 0.91, rappel : 0.84
+```
+
+Le déballage donne des noms clairs aux deux résultats, sans intermédiaire. Si tu veux tout garder ensemble, capture simplement le tuple : `metrics = evaluate([], [])` puis `metrics[0]`, `metrics[1]`.
+
+<Tip>
+
+Enchaîne les fonctions comme des étapes de pipeline : chaque fonction renvoie son résultat, que la suivante consomme en argument. Ton code devient une chaîne lisible.
+</Tip>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+`return` peut aussi sortir tôt d'une fonction pour signaler un cas particulier :
+
+```python
+def safe_divide(a, b):
+    if b == 0:
+        return None           # Cas impossible : on sort tout de suite
+    return a / b
+```
+
+L'appelant teste alors `if result is None:` avant de continuer.
+
+</Accordion>
+
+## À retenir
+
+- `return` renvoie une valeur à l'appelant, qui peut la stocker et la réutiliser.
+- Sans `return`, une fonction renvoie `None` : pense « effet » ou « résultat », pas les deux.
+- Le premier `return` atteint termine la fonction ; tout code après est ignoré.
+- `return a, b` renvoie plusieurs valeurs via un tuple, déballé avec `x, y = f()`.
+- Des fonctions qui renvoient des résultats s'enchaînent comme un pipeline.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les bibliothèques et les API" href="/bibliotheques-apis/index.md" icon="rocket">
+
+Tu sais écrire tes propres fonctions : découvre maintenant comment exploiter celles des milliers de packages disponibles.
+
+</Card>
+
+</CardGroup>
+

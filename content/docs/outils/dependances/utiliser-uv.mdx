@@ -1,0 +1,106 @@
+---
+title: "Utiliser uv au quotidien"
+description: "Les quatre commandes uv qui remplacent venv, pip et requirements.txt : uv init, uv add, uv run, uv sync."
+---
+> Quatre commandes, et ton projet est reproductible : `uv init`, `uv add`, `uv run`, `uv sync`.
+
+Une fois uv installé, tout ton workflow tient en quatre commandes. Elles remplacent l'environnement virtuel manuel, pip et le `requirements.txt` à la main. Cette page les présente une par une ; la suivante les assemble dans un projet complet de zéro.
+
+## uv init : créer le projet
+
+```bash
+uv init mon-projet
+cd mon-projet
+```
+
+uv crée un dossier avec tout ce qu'il faut :
+
+```text
+mon-projet/
+├── pyproject.toml    # la carte d'identité du projet
+├── main.py           # un point d'entrée de départ
+├── .python-version   # la version de Python attendue
+└── README.md
+```
+
+Le fichier `pyproject.toml` est le cœur du système : il décrit le nom du projet, la version de Python requise et la liste des dépendances. Tu le liras souvent, tu ne l'édites presque jamais à la main : uv le tient à jour pour toi.
+
+## uv add : ajouter une dépendance
+
+```bash
+uv add requests
+```
+
+Cette commande unique fait trois choses : elle résout la version compatible, elle installe le package dans l'environnement virtuel (créé automatiquement, sans activation), et elle enregistre la dépendance dans `pyproject.toml` avec une version exacte dans `uv.lock`. L'équivalent pip demanderait `pip install requests` puis `pip freeze` puis un nettoyage manuel du fichier.
+
+Retirer un package se fait avec `uv remove requests`, qui désinstalle et met à jour les fichiers en même temps.
+
+<Tip>
+
+Consulte le fichier `uv.lock` dans le dossier mais ne l'édite jamais : c'est le journal exact des versions installées. C'est lui qui garantit que deux machines obtiennent exactement les mêmes packages. Il se versionne dans Git, tout comme `pyproject.toml`.
+</Tip>
+
+## uv run : exécuter le code
+
+```bash
+uv run main.py
+```
+
+`uv run` vérifie d'abord que l'environnement correspond à la description du projet (il le crée ou le met à jour si besoin), puis lance ton script dedans. Tu n'actives plus jamais l'environnement à la main — fini le `source .venv/bin/activate` et ses variantes selon le système.
+
+Cela fonctionne aussi pour les outils en ligne de commande :
+
+```bash
+uv run ruff check .   # lance Ruff dans l'environnement du projet
+```
+
+## uv sync : synchroniser une machine
+
+Quand tu récupères un projet depuis GitHub, ou que tu changes d'ordinateur :
+
+```bash
+uv sync
+```
+
+Cette commande installe la version de Python attendue si nécessaire, crée l'environnement virtuel, et installe exactement les versions listées dans `uv.lock`. Une commande, aucune étape oubliée : c'est la fin du « ça marche sur ma machine ».
+
+## Le workflow en un coup d'œil
+
+```bash
+uv init mon-projet        # une seule fois, à la création
+uv add requests           # à chaque nouvelle dépendance
+uv run main.py            # à chaque exécution
+uv sync                   # à chaque récupération ou changement de machine
+```
+
+<Warning>
+
+N'installe plus les packages de ton projet avec `pip install` à la main : cela contournait la résolution et désynchronisait le fichier de verrouillage. La règle est simple : les packages du projet passent par `uv add`, le reste du temps tu utilises `uv run`.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+`uv add` accepte des groupes de dépendances : `uv add --dev ruff` ajoute un outil réservé au développement (tests, formatage) sans l'imposer à ceux qui installent ton projet. Utile dès que tu partages ton code.
+
+</Accordion>
+
+## À retenir
+
+- `uv init` crée un projet complet avec son `pyproject.toml` et son point d'entrée.
+- `uv add` et `uv remove` gèrent les dépendances et tiennent `pyproject.toml` et `uv.lock` à jour.
+- `uv run` exécute ton code dans le bon environnement, sans activation manuelle.
+- `uv sync` reconstruit l'environnement exact du projet sur n'importe quelle machine.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Le setup complet d'un projet" href="/outils/dependances/setup-complet.md" icon="circle-arrow-right">
+
+Tous les morceaux ensemble : de `uv init` au premier commit Git, le walkthrough que tu répéteras pour chaque nouveau projet.
+
+</Card>
+
+</CardGroup>
+

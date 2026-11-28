@@ -1,0 +1,163 @@
+---
+title: "try/except : attraper les erreurs"
+description: "Protéger son code avec try, except, else, finally et raise pour gérer les erreurs proprement."
+---
+> Un bon programme anticipe les problèmes au lieu de subir leur crash.
+
+## Le principe de base
+
+Quand Python rencontre une erreur grave (une *exception*), il arrête tout
+et affiche un *traceback*. Parfois, tu veux continuer malgré l'erreur :
+par exemple, un fichier absent ne devrait pas effacer tout le travail de
+l'utilisateur. Le bloc `try/except` sert exactement à cela : tu essaies
+(`try`) une opération risquée, et tu décides quoi faire (`except`) si elle
+échoue.
+
+```python
+try:
+    nombre = int("douze")
+except ValueError:
+    print("Ce texte n'est pas un nombre valide.")
+    # Affiche : Ce texte n'est pas un nombre valide.
+```
+
+Sans le `except`, ce programme aurait planté avec un `ValueError`. Ici,
+Python exécute le bloc `try`, rencontre l'erreur, puis saute dans le bloc
+`except` correspondant. Le programme continue normalement après.
+
+## Attraper le bon type d'erreur
+
+Écris toujours le type d'exception que tu attends. Un `except` seul
+attrape *tout*, y compris les fautes de frappe dans ton propre code :
+c'est comme mettre un seau sous une fuite sans savoir d'où elle vient.
+
+```python
+try:
+    with open("notes.txt", "r") as f:
+        contenu = f.read()
+except FileNotFoundError:
+    print("Fichier introuvable, je crée une note vide.")
+    contenu = ""
+```
+
+Tu peux aussi gérer plusieurs cas en une fois :
+
+```python
+try:
+    valeur = int(saisie)
+except (ValueError, TypeError):
+    print("Je n'ai pas réussi à convertir cette valeur en nombre.")
+```
+
+## Accéder au message d'erreur
+
+Avec `as`, tu récupères l'exception dans une variable pour l'analyser
+ou l'enregistrer :
+
+```python
+try:
+    with open("data.csv") as f:
+        lignes = f.readlines()
+except FileNotFoundError as err:
+    print(f"Problème : {err}")
+    # Affiche par exemple : Problème : [Errno 2] No such file or directory: 'data.csv'
+```
+
+## else et finally
+
+- `else` s'exécute **si aucune erreur n'a eu lieu** : c'est le chemin du
+  succès, séparé du code risqué.
+- `finally` s'exécute **dans tous les cas**, erreur ou pas : idéal pour
+  nettoyer (fermer une connexion, libérer une ressource).
+
+```python
+try:
+    age = int("25")
+except ValueError:
+    print("Saisie invalide.")
+else:
+    print(f"Dans 5 ans tu auras {age + 5} ans.")  # Affiche : Dans 5 ans tu auras 30 ans.
+finally:
+    print("Fin de la vérification.")  # Affiche toujours : Fin de la vérification.
+```
+
+<Tip>
+
+Garde le bloc `try` le plus court possible : seulement la ou les
+lignes vraiment risquées. Un `try` géant masque l'origine réelle
+des erreurs.
+</Tip>
+
+## raise : lever tes propres erreurs
+
+Ton code peut aussi signaler qu'une situation est inacceptable :
+
+```python
+def set_price(price):
+    if price < 0:
+        raise ValueError("Le prix ne peut pas être négatif.")
+    print(f"Prix fixé à {price} €")
+
+set_price(-10)  # Traceback : ValueError : Le prix ne peut pas être négatif.
+```
+
+C'est une façon honnête de dire à l'appelant : « cette entrée est
+invalide, corrige-la » plutôt que de laisser passer un mauvais résultat
+qui explosera plus loin.
+
+## Ne jamais avaler une erreur silencieusement
+
+Le pire des bugs est celui qui ne dit rien : ton programme continue avec
+des données fausses et personne ne sait pourquoi. Évite à tout prix :
+
+```python
+try:
+    result = compute()
+except Exception:  # À BANNIR : on ne sait rien de ce qui a échoué
+    pass           # ... et result n'existe même pas ici !
+```
+
+Si tu n'arrives pas à traiter l'erreur de façon utile, laisse-la
+se propager : le traceback t'indiquera exactement où est le problème.
+Un log explicite vaut mieux qu'un `pass` muet.
+
+<Warning>
+
+`except Exception` intercepte aussi les erreurs que tu aurais dû
+corriger (une variable mal orthographiée, par exemple). Utilise-le
+uniquement dans un tout dernier filet de sécurité qui *enregistre*
+l'erreur avant de quitter.
+</Warning>
+
+<Accordion title="Pour aller plus loin (facultatif)">
+
+
+Python permet aussi de définir tes propres classes d'exceptions en
+héritant de `Exception`. On verra les classes dans le prochain
+chapitre ; pour l'instant, les exceptions intégrées comme
+`ValueError` couvrent la plupart des besoins.
+
+</Accordion>
+
+## À retenir
+
+- `try/except` exécute du code risqué et décide quoi faire en cas d'erreur.
+- Toujours préciser le type d'exception attendu (`ValueError`, `FileNotFoundError`...).
+- `else` s'exécute sans erreur, `finally` dans tous les cas.
+- `raise` permet de signaler une entrée invalide toi-même.
+- Ne jamais utiliser `except: pass` : une erreur avalée silencieusement
+  cache un bug.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Les erreurs courantes décryptées" href="/avance/gestion-erreurs/erreurs-courantes.md" icon="magnifying-glass">
+
+Tu sais attraper les erreurs ; maintenant, apprends à lire chaque
+traceback classique et à corriger la cause.
+
+</Card>
+
+</CardGroup>
+

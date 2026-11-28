@@ -1,0 +1,118 @@
+---
+title: "Ressources et fiches récapitulatives"
+description: "Fiches des commandes essentielles (venv, pip, git), checklist de démarrage d'un projet et astuces pour garder ses snippets."
+---
+> Personne ne retient tout par cœur. Les pros consultent leurs fiches :
+> voici les tiennes.
+
+## Fiche : environnements virtuels (venv)
+
+Détail complet dans la page suivante ; voici l'essentiel à portée de main :
+
+```bash
+# Créer un environnement virtuel dans le projet
+python3 -m venv .venv
+
+# Activer (macOS / Linux)
+source .venv/bin/activate
+
+# Activer (Windows PowerShell)
+.venv\Scripts\Activate.ps1
+
+# Désactiver
+deactivate
+```
+
+## Fiche : packages avec pip
+
+```bash
+# Installer un package (après activation du venv)
+pip install requests
+
+# Lister les packages installés
+pip list
+
+# Sauvegarder les dépendances du projet
+pip freeze > requirements.txt
+
+# Réinstaller les dépendances d'un projet existant
+pip install -r requirements.txt
+```
+
+## Fiche : Git et GitHub (pour la suite du cours)
+
+```bash
+# Démarrer l'historique dans un projet
+git init
+
+# Enregistrer une version du code
+git add .
+git commit -m "Message décrivant le changement"
+
+# Récupérer un projet depuis GitHub
+git clone https://github.com/utilisateur/projet.git
+```
+
+## Checklist de démarrage d'un projet
+
+À chaque nouveau projet, parcours cette liste dans l'ordre :
+
+- [ ] Créer un dossier aux nommage propre (`mon-nouveau-projet`).
+- [ ] L'ouvrir dans VS Code (Fichier → Ouvrir le dossier).
+- [ ] Créer l'environnement virtuel : `python3 -m venv .venv`.
+- [ ] Activer le venv dans le terminal intégré.
+- [ ] Installer les packages nécessaires avec `pip install`.
+- [ ] Créer le premier fichier `.py` et exécuter un `print` de test.
+
+Les cinq premières fois, suis la checklist à la lettre. Ensuite, elle
+deviendra un réflexe de trente secondes.
+
+## Où garder tes snippets
+
+Un **snippet** est un petit morceau de code réutilisable. Trois options,
+de la plus simple à la plus durable :
+
+1. **Un fichier `snippets.py` par projet** : tes essais et utilitaires du
+   moment, avec des commentaires.
+2. **Un fichier `snippets.md` global** : un carnet de notes regroupant tes
+   découvertes, triées par thème. Simple et efficace.
+3. **Les *gists* de GitHub** : des fichiers hébergés en ligne, accessibles
+   depuis n'importe quelle machine. Idéal quand tu codes sur plusieurs
+   ordinateurs.
+
+L'important est moins l'outil que l'habitude : réécrire un snippet dans tes
+notes le fait mémoriser.
+
+<Tip>
+
+Chaque fois que tu corriges une erreur qui t'a coûté plus de dix minutes,
+note le problème et sa solution dans tes snippets. Dans six mois, ce
+fichier sera ta bibliothèque personnelle.
+</Tip>
+
+<Warning>
+
+Ne colle jamais de mots de passe ou de clés d'API dans tes snippets,
+surtout s'ils sont sur GitHub. On verra plus tard comment garder les
+secrets hors du code.
+</Warning>
+
+## À retenir
+
+- Les fiches venv, pip et git regroupent les commandes que tu utiliseras sans arrêt.
+- La checklist « nouveau projet » devient un réflexe en trente secondes.
+- Garde tes snippets dans un fichier dédié, trié par thème.
+- Jamais de secrets dans tes notes de code.
+
+## Et après ?
+
+<CardGroup cols={2}>
+
+<Card title="Environnements virtuels" href="/prise-en-main/environnements-virtuels.md" icon="puzzle-piece">
+
+Pourquoi isoler chaque projet, et comment faire avec venv.
+
+</Card>
+
+</CardGroup>
+
