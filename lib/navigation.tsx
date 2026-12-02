@@ -346,11 +346,13 @@ export function buildCoursePageTree(): PageTree.Root {
     const folderChildren: PageTree.Node[] = [];
     for (const group of tab.groups) {
       folderChildren.push({
+        $id: `${tab.id}:sep:${group.label}`,
         type: 'separator',
         name: group.label,
       });
       for (const p of group.pages) {
         folderChildren.push({
+          $id: `${tab.id}:page:${p.url}`,
           type: 'page',
           name: p.title,
           url: p.url,
@@ -360,12 +362,14 @@ export function buildCoursePageTree(): PageTree.Root {
     }
 
     return {
+      $id: `tab:${tab.id}`,
       type: 'folder',
       root: true,
       name: tab.name,
       description: tab.description,
       icon: tab.icon,
       index: {
+        $id: `${tab.id}:index`,
         type: 'page',
         name: tab.name,
         url: tab.indexUrl,
@@ -375,6 +379,7 @@ export function buildCoursePageTree(): PageTree.Root {
   });
 
   return {
+    $id: 'course-root',
     name: "Vector Dynamics · Python pour l'IA",
     children,
   };

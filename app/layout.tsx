@@ -30,6 +30,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <DocsLayout
             tree={courseTree}
             tabMode="navbar"
+            tabs={{
+              transform(option, node) {
+                return {
+                  ...option,
+                  title: (
+                    <span className="inline-flex items-center gap-1.5">
+                      {node.icon}
+                      <span>{option.title}</span>
+                    </span>
+                  ),
+                };
+              },
+            }}
             nav={{
               mode: 'top',
               title: (
@@ -41,7 +54,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   />
                   <span className="h-4 w-px bg-fd-border" aria-hidden="true" />
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-fd-border bg-fd-muted/70 px-2.5 py-0.5 text-xs font-semibold text-fd-foreground">
-                    <PythonIcon className="size-3.5 shrink-0" />
+                    <PythonIcon className="size-4 shrink-0" />
                     <span>Python pour l&apos;IA</span>
                   </span>
                 </span>
