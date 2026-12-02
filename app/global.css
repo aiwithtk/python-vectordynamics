@@ -3,11 +3,29 @@
 @import 'fumadocs-ui/css/preset.css';
 
 :root {
-  /* Identité Vector Dynamics (vert du projet original) */
+  /* Identité Python pour l'IA — palette émeraude inspirée de python.datalumina.com */
   --color-fd-primary: #16a34a;
   --color-fd-primary-foreground: #ffffff;
 }
 
 .dark {
+  --color-fd-background: #0b0f10;
+  --color-fd-card: #101618;
+  --color-fd-popover: #101618;
+  --color-fd-muted: #151d20;
   --color-fd-primary: #07c983;
+  --color-fd-primary-foreground: #052e16;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+.diagram-grid {
+  background-image: radial-gradient(hsl(152 45% 40% / 0.12) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.dark .diagram-grid {
+  background-image: radial-gradient(hsl(152 65% 60% / 0.1) 1px, transparent 0);
 }

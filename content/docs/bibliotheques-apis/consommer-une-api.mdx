@@ -4,6 +4,8 @@ description: "Comprends HTTP et JSON, installe requests avec pip, fais ta premi�
 ---
 > La plupart des données qui alimentent l'IA viennent du web : apprendre à les demander proprement, c'est ta porte d'entrée vers des projets réels.
 
+<CourseDiagram name="api-flow" />
+
 ## C'est quoi une API ?
 
 Une **API** (Application Programming Interface) web est un service qui répond à des questions posées par URL. Tu demandes « donne-moi la météo de Dakar » à une adresse bien précise, et le serveur te renvoie une réponse structurée. L'échange suit le protocole **HTTP** : ton programme envoie une *requête* (le plus souvent de type `GET`), et le serveur renvoie une *réponse* avec un code de statut — `200` signifie « tout va bien », `404` « page introuvable », `401` « accès refusé ».
@@ -107,7 +109,7 @@ Note le `timeout=10` : sans lui, un serveur qui ne répond jamais peut bloquer t
 
 <CardGroup cols={2}>
 
-<Card title="Analyser des données" href="/bibliotheques-apis/analyser-donnees.md" icon="chart-line">
+<Card title="Analyser des données" href="/bibliotheques-apis/analyser-donnees" icon="chart-line">
 
 Maintenant que tu récupères des données réelles, apprends à en extraire des chiffres qui racontent quelque chose.
 
