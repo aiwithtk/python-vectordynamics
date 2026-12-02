@@ -51,9 +51,10 @@ import { Card as FumadocsCard, Cards } from 'fumadocs-ui/components/card';
 import { Step as FumadocsStep, Steps as FumadocsSteps } from 'fumadocs-ui/components/steps';
 import { Tab as TabItem, Tabs as FumadocsTabs } from 'fumadocs-ui/components/tabs';
 import { CourseDiagram, HeroBanner } from '@/components/course-diagrams';
+import { PythonIcon } from '@/components/python-icon';
 
 const icons: Record<string, ReactNode> = {
-  python: <FileCode2 />,
+  python: <PythonIcon className="size-4" />,
   robot: <Bot />,
   cog: <Settings />,
   flag: <Flag />,

@@ -2,19 +2,46 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
-:root {
-  /* Identité Python pour l'IA — palette émeraude inspirée de python.datalumina.com */
-  --color-fd-primary: #16a34a;
-  --color-fd-primary-foreground: #ffffff;
+/*
+ * Identité officielle Vector Dynamics
+ * Navy #002147 · Navy clair #003366 · Crème #FAF6F0 · Accent Bleu #3B82F6 / #60A5FA
+ */
+@theme {
+  --color-fd-background: #faf6f0;
+  --color-fd-foreground: #002147;
+  --color-fd-muted: #f1eadd;
+  --color-fd-muted-foreground: hsl(212 42% 34%);
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #002147;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #002147;
+  --color-fd-border: hsl(212 58% 20% / 14%);
+  --color-fd-primary: #002147;
+  --color-fd-primary-foreground: #faf6f0;
+  --color-fd-secondary: #f1eadd;
+  --color-fd-secondary-foreground: #002147;
+  --color-fd-accent: hsl(212 60% 30% / 9%);
+  --color-fd-accent-foreground: #002147;
+  --color-fd-ring: #1d5fa7;
 }
 
 .dark {
-  --color-fd-background: #0b0f10;
-  --color-fd-card: #101618;
-  --color-fd-popover: #101618;
-  --color-fd-muted: #151d20;
-  --color-fd-primary: #07c983;
-  --color-fd-primary-foreground: #052e16;
+  --color-fd-background: #002147;
+  --color-fd-foreground: #faf6f0;
+  --color-fd-muted: #082952;
+  --color-fd-muted-foreground: hsl(210 50% 76%);
+  --color-fd-popover: #092b54;
+  --color-fd-popover-foreground: #faf6f0;
+  --color-fd-card: #082952;
+  --color-fd-card-foreground: #faf6f0;
+  --color-fd-border: hsl(208 80% 82% / 15%);
+  --color-fd-primary: #7dd3fc;
+  --color-fd-primary-foreground: #002147;
+  --color-fd-secondary: #0a2e5c;
+  --color-fd-secondary-foreground: #faf6f0;
+  --color-fd-accent: hsl(205 85% 70% / 13%);
+  --color-fd-accent-foreground: #faf6f0;
+  --color-fd-ring: #7dd3fc;
 }
 
 html {
@@ -22,10 +49,12 @@ html {
 }
 
 .diagram-grid {
-  background-image: radial-gradient(hsl(152 45% 40% / 0.12) 1px, transparent 0);
+  background-color: #f4eee4;
+  background-image: radial-gradient(hsl(212 55% 24% / 0.13) 1px, transparent 0);
   background-size: 16px 16px;
 }
 
 .dark .diagram-grid {
-  background-image: radial-gradient(hsl(152 65% 60% / 0.1) 1px, transparent 0);
+  background-color: #052042;
+  background-image: radial-gradient(hsl(205 85% 75% / 0.11) 1px, transparent 0);
 }

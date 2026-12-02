@@ -31,6 +31,8 @@ import {
   Wrench,
 } from 'lucide-react';
 
+import { PythonIcon } from '@/components/python-icon';
+
 export type DiagramName =
   | 'roadmap'
   | 'variables'
@@ -56,11 +58,17 @@ function DiagramFrame({
 }) {
   return (
     <figure className="not-prose my-7 overflow-hidden rounded-2xl border border-fd-border bg-fd-card shadow-xs">
-      <div className="border-b border-fd-border bg-fd-muted/40 px-5 py-3">
-        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-fd-primary">
-          {eyebrow}
-        </p>
-        <p className="mt-0.5 text-sm font-semibold text-fd-foreground">{title}</p>
+      <div className="flex items-start justify-between gap-3 border-b border-fd-border bg-fd-muted/45 px-5 py-3">
+        <div>
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-fd-primary">
+            {eyebrow}
+          </p>
+          <p className="mt-0.5 text-sm font-semibold text-fd-foreground">{title}</p>
+        </div>
+        <span className="hidden shrink-0 items-center gap-1.5 rounded-full border border-fd-border bg-fd-card px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-fd-muted-foreground sm:inline-flex">
+          <PythonIcon className="size-3" />
+          Vector Dynamics
+        </span>
       </div>
       <div className="diagram-grid p-5 sm:p-6">{children}</div>
       {caption && (
@@ -233,8 +241,8 @@ function ControlFlowDiagram() {
             if score &gt;= 80:
           </div>
           <div className="grid grid-cols-2 gap-2 text-center font-mono text-xs">
-            <div className="rounded-lg border border-emerald-500/35 bg-emerald-500/10 p-2.5">
-              <p className="font-semibold text-emerald-600 dark:text-emerald-400">True (Oui)</p>
+            <div className="rounded-lg border border-fd-primary/35 bg-fd-primary/10 p-2.5">
+              <p className="font-semibold text-fd-primary">True (Oui)</p>
               <p className="mt-1 text-[11px] text-fd-muted-foreground">→ Validé</p>
             </div>
             <div className="rounded-lg border border-fd-border bg-fd-muted/60 p-2.5">
@@ -363,8 +371,8 @@ function FunctionsDiagram() {
           </p>
         </div>
         <ArrowRight className="mx-auto size-4 shrink-0 rotate-90 text-fd-primary sm:rotate-0" />
-        <div className="flex-1 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-4 text-center">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+        <div className="flex-1 rounded-xl border border-fd-primary/35 bg-fd-primary/10 p-4 text-center">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-fd-primary">
             3. Valeur retournée
           </p>
           <p className="mt-1.5 font-mono text-xs font-semibold text-fd-foreground">120.0</p>
